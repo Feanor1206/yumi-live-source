@@ -1,0 +1,23 @@
+:root{color-scheme:light;--ink:#103d34;--ink-muted:#39544a;--paper:#f8f3e5;--surface:#fffdf5;--border:#dacdae;--green:#095748;--alert:#922d2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green);text-underline-offset:.18em}
+:focus-visible{outline:3px solid #006557;outline-offset:3px}
+.top{min-height:3.75rem;padding:.75rem clamp(1rem,4vw,2.5rem);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:bold 1.8rem/1 Georgia,serif;text-decoration:none}.brand span{color:#b8362a}
+.top nav{display:flex;gap:.8rem;align-items:center}.top [aria-current]{font-weight:700}
+main{max-width:36rem;margin:clamp(1.3rem,4vw,3.25rem) auto;padding:0 1rem 2rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:1.35rem;padding:clamp(1.3rem,4vw,2.4rem);box-shadow:0 12px 30px #4e3a1614}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--green)}
+h1{font:700 clamp(2rem,6vw,2.8rem)/1.08 Georgia,serif;margin:.35rem 0 .55rem;letter-spacing:-.025em}
+.intro{color:var(--ink-muted);margin:0 0 1.25rem}
+fieldset{display:grid;gap:.8rem;margin:0;border:0;padding:0;min-width:0}
+label{display:grid;gap:.24rem;font-weight:650}
+label small{color:var(--ink-muted);font-weight:400}
+input,button{font:inherit}
+input{width:100%;padding:.66rem .76rem;min-height:2.85rem;color:var(--ink);background:white;border:1px solid #867c67;border-radius:.68rem}
+button{padding:.66rem .9rem;min-height:2.95rem;border:0;border-radius:.75rem;background:var(--green);color:white;font-weight:700;cursor:pointer}
+button:hover:not(:disabled){background:#064538}button:disabled{opacity:.72;cursor:wait}
+.status{margin:.55rem 0;color:var(--alert);font-weight:580}.status:empty{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:1rem}
+@media(max-width:330px){.top{padding-inline:.7rem}main{padding-inline:.65rem}.panel{padding:1rem}.links{flex-direction:column}}

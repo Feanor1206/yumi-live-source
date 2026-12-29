@@ -1,0 +1,65 @@
+server:
+  port: '${PORT:8083}'
+  shutdown: graceful
+spring:
+  application:
+    name: session
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: '${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/session_db}'
+    username: '${SPRING_DATASOURCE_USERNAME:session_user}'
+    password: '${SPRING_DATASOURCE_PASSWORD:}'
+    hikari:
+      maximum-pool-size: 10
+  data:
+    redis:
+      url: '${REDIS_URL:redis://localhost:6379/0}'
+      connect-timeout: 2s
+      timeout: 2s
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    deserialization:
+      accept-float-as-int: false
+session:
+  content-base-url: '${CONTENT_BASE_URL:http://localhost:8082}'
+  learner-base-url: '${LEARNER_BASE_URL:http://localhost:8091}'
+  speech-base-url: '${SPEECH_BASE_URL:http://localhost:8092}'
+  speech-enabled: '${SPEECH_ENABLED:true}'
+  ttl-minutes: '${SESSION_TTL_MINUTES:120}'
+  size-min: '${SESSION_SIZE_MIN:12}'
+  size-max: '${SESSION_SIZE_MAX:15}'
+  review-share-max: '${REVIEW_SHARE_MAX:0.3}'
+  internal-api-token: '${INTERNAL_API_TOKEN:}'
+  nats-url: '${NATS_URL:nats://localhost:4222}'
+  jwks-url: '${JWKS_URL:http://localhost:8081/v1/.well-known/jwks.json}'
+  jwt-issuer: '${JWT_ISSUER:bislama-learn-identity}'
+  jwt-audience: '${JWT_AUDIENCE:bislama-learn}'
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  tracing:
+    sampling:
+      probability: '${TRACING_SAMPLING_PROBABILITY:1.0}'
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: '${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}/v1/traces'
+logging:
+  level:
+    root: '${LOG_LEVEL:INFO}'
+  structured:
+    format:
+      console: logstash
+    json:
+      rename:
+        '@timestamp': ts
+        message: msg
+        traceId: trace_id
+        spanId: span_id
+      add:
+        service: '${SERVICE_NAME:session}'

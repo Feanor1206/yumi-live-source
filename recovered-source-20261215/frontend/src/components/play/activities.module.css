@@ -1,0 +1,85 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  align-items: center;
+  align-content: center;
+  gap: .45rem 1rem;
+  padding: .65rem clamp(.85rem, 3vw, 1.8rem);
+  border-block: 1px solid #16453638;
+  background: #f7f1df;
+  color: #164536;
+}
+.hero h1 {
+  align-self: end;
+  margin: 0;
+  font: 700 clamp(1.55rem, 4vw, 2.5rem)/1.12 var(--font-display);
+  text-wrap: balance;
+}
+.hero p {
+  align-self: start;
+  margin: 0;
+  max-width: 47ch;
+  line-height: 1.5;
+}
+.hero img {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 34rem) {
+  .hero { column-gap: .45rem; }
+  .hero img { grid-row: 1; }
+  .hero h1 { align-self: center; }
+  .hero p { grid-column: 1 / -1; font-size: .9rem; }
+}
+.shelf h2 { font: 700 1.35rem/1.25 var(--font-display); }
+.shelf ul {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .8rem;
+  list-style: none;
+  padding: 0;
+  margin: .85rem 0 0;
+}
+.choice {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  background: #fffdf7;
+  border: 1px solid #16453638;
+  border-radius: .85rem;
+  color: #164536;
+  text-decoration: none;
+  overflow: hidden;
+}
+.choice img {
+  width: 100%;
+  height: 7.1rem;
+  padding: .4rem;
+  object-fit: contain;
+  background: #f8ecd3;
+}
+.shelf li:nth-child(3n+2) img { background: #e4efe5; }
+.shelf li:nth-child(3n) img { background: #f5e1d5; }
+.choice span { padding: .8rem; }
+.choice strong { display: block; font: 700 1.12rem/1.25 var(--font-display); }
+.choice small { display: block; margin-top: .25rem; color: #455e52; font-size: .85rem; line-height: 1.42; }
+.choice:hover { border-color: #2c827d; }
+.choice:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: .18em; }
+.choice:focus-visible { outline: 3px solid #164536; outline-offset: 2px; }
+@media (max-width: 36rem) {
+  .shelf ul { grid-template-columns: 1fr; gap: .6rem; }
+  .choice { grid-template-columns: 33% minmax(0,1fr); grid-template-rows: auto; align-items: center; }
+  .choice img { height: 100%; min-height: 5.5rem; padding: .15rem; }
+  .choice span { padding: .65rem; }
+}
+
+@media (max-width: 36rem) and (max-height: 41rem) {
+  .hero + :global(.memory-setup) { gap: .4rem; }
+  .hero + :global(.memory-setup) :global(.between) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+  }
+}

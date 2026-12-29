@@ -1,0 +1,10 @@
+
+.yumi-browse{min-width:0;gap:.85rem}.yumi-browse-head,.yumi-browse-controls,.yumi-browse-pages{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.yumi-browse-head h2{font-size:clamp(1.24rem,3vw,1.75rem);margin:0 0 .28rem}.yumi-browse-head p,.yumi-browse-pages p{margin:0}.yumi-browse-count{font-variant-numeric:tabular-nums}
+.yumi-browse-controls .field{min-width:min(100%,13rem);max-width:100%;flex:1}.yumi-browse-controls .control{width:100%;min-width:0}
+.yumi-browse-modes{display:flex;gap:.45rem;flex-wrap:wrap}.yumi-browse .concept-action-chip{min-height:44px}.yumi-browse .concept-action-chip[aria-pressed=true]{background:#0b5145;color:#fff;border-color:#0b5145}
+.yumi-browse-grid{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));list-style:none;padding:0;margin:0}
+.yumi-browse-grid li{border:1px solid #ded6be;border-radius:.65rem;background:#f9f5e7;padding:.62rem .72rem;display:grid;gap:.18rem;min-width:0;overflow-wrap:anywhere}
+.yumi-browse-grid strong{line-height:1.35;color:#173c33}.yumi-browse-grid li span{font-size:.88rem;color:#39544a;line-height:1.4}
+.yumi-browse-pages{font-variant-numeric:tabular-nums}.yumi-browse-pages button:disabled{opacity:.55;cursor:default}
+@media(max-width:480px){.yumi-browse{gap:.55rem}.yumi-browse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.yumi-browse-grid li{padding:.47rem .55rem}.yumi-browse-pages{gap:.3rem}.yumi-browse-pages button{padding-inline:.45rem;font-size:.82rem}}

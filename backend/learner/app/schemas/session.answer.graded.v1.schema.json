@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session.answer.graded.v1.schema.json",
+  "title": "session.answer.graded.v1",
+  "description": "NATS subject: evt.session.answer.graded. Producer: session.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "session"
+    },
+    "type": {
+      "const": "session.answer.graded.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "session_id",
+        "course_id",
+        "exercise_id",
+        "exercise_type",
+        "verdict",
+        "items",
+        "response_ms",
+        "hints_used",
+        "requeued",
+        "answered_at"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "course_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "exercise_id": {
+          "type": "string"
+        },
+        "exercise_type": {
+          "type": "string",
+          "enum": [
+            "multiple_choice",
+            "match_pairs",
+            "word_bank",
+            "translate_typing",
+            "listen_type",
+            "speak"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "correct",
+            "almost",
+            "incorrect"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "description": "One entry per concept practiced (match_pairs has several)",
+          "items": {
+            "type": "object",
+            "required": [
+              "concept_id",
+              "skill",
+              "grade"
+            ],
+            "properties": {
+              "concept_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "skill": {
+                "type": "string",
+                "enum": [
+                  "recognize",
+                  "produce",
+                  "listen"
+                ]
+              },
+              "grade": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "response_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hints_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requeued": {
+          "type": "boolean"
+        },
+        "answered_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "client_tz": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,60 @@
+/* Register composition using the existing Yumi auth palette, layout, and image layers. */
+.signup-layout{gap:clamp(1.5rem,5vw,5rem)}
+.signup-layout .auth-art{isolation:isolate}
+.signup-layout .auth-art .yumi-art-backdrop,
+.signup-layout .auth-art [data-layer=background]{position:absolute;inset:0;width:100%;height:100%}
+.signup-layout .signup-panel{
+  justify-self:end;width:100%;margin:0;display:grid;gap:1.2rem;
+  padding:clamp(1.4rem,3.2vw,2.3rem);border-radius:1.25rem;
+}
+.signup-copy{display:grid;gap:.55rem}
+.signup-copy h1{
+  font-size:clamp(2.05rem,3.25vw,3.15rem);line-height:1.02;letter-spacing:-.035em;
+  margin:0;text-wrap:balance;
+}
+.signup-copy p{color:var(--muted);margin:0;max-width:37ch}
+.signup-invite-note{
+  color:var(--accent);font-size:.75rem;font-weight:740;letter-spacing:.075em;
+  text-transform:uppercase;display:flex;align-items:center;gap:.45rem;
+}
+.signup-invite-note::before{content:"";width:.44rem;height:.44rem;border-radius:100%;background:#bd4837}
+.signup-form,.signup-fields{display:grid;gap:.82rem;min-width:0;margin:0}
+.signup-fields{border:0;padding:0}
+.signup-field.field{display:grid;gap:.25rem;min-width:0}
+.signup-field .control{min-width:0;width:100%;min-height:2.75rem;border-radius:.62rem;font-size:1rem}
+.signup-field small{display:block;color:var(--muted);font-size:.77rem;font-weight:400;margin:0}
+.signup-fields .signup-submit{
+  justify-content:center;width:100%;margin-top:.2rem;min-height:2.8rem;touch-action:manipulation;
+}
+.signup-status{color:#8f2f29;margin:0;font-size:.86rem;font-weight:600}
+.signup-status:empty{display:none}
+.signup-footer{
+  margin:0;padding-top:.85rem;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
+  color:var(--muted);font-size:.86rem;
+}
+.signup-footer a{color:var(--accent);font-weight:680;text-underline-offset:.22em;text-decoration:underline}
+.signup-footer a:hover{text-decoration-thickness:2px}
+.signup-footer p{margin:0}
+.signup-noscript{margin:0;color:var(--muted);font-size:.86rem}
+@media (max-width:48rem){
+  .signup-layout{grid-template-columns:minmax(0,1fr);align-content:start;gap:1rem;padding-block:1rem 1.6rem}
+  .signup-layout .auth-art{height:clamp(8.5rem,38vw,17rem);min-height:0;border-radius:1rem}
+  .signup-layout .auth-art [data-layer=background]{object-position:59% 63%}
+  .signup-layout .auth-art[data-yumi-scene=welcome] .yumi-art-bird{
+    width:clamp(6.2rem,34%,12rem);left:56%;bottom:2%;
+  }
+  .signup-layout .signup-panel{justify-self:center;max-width:36rem;padding:1.25rem;gap:1rem}
+}
+@media (max-width:24rem){
+  .signup-layout .auth-art{height:7.8rem}
+  .signup-layout .signup-panel{padding:1rem}
+  .signup-copy h1{font-size:2rem}
+  .signup-copy p,.signup-footer{font-size:.85rem}
+  .signup-form,.signup-fields{gap:.66rem}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .signup-submit{transition:translate .17s ease,background-color .17s ease}
+  .signup-submit:hover:not(:disabled){translate:0 -1px}
+  .signup-submit:active:not(:disabled){translate:0 1px}
+}

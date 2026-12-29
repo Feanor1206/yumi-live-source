@@ -1,0 +1,273 @@
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(35rem, calc(100svh - 4.6rem), 48rem);
+}
+
+.landing-art {
+  position: absolute;
+  inset: 0 max(var(--wrap-gutter), calc((100% - var(--wrap-max)) / 2)) 0 30%;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 0 1.4rem 1.4rem 0;
+  background: #bfe9e9;
+}
+
+.landing-art [data-layer="background"] {
+  object-fit: cover;
+  object-position: 70% 58%;
+}
+
+.landing-art[data-yumi-scene="welcome"] .yumi-art-bird { width: min(59%, 33rem); left: 34%; bottom: 5%; }
+.landing-art[data-yumi-scene="welcome"] .yumi-art-prop { width: min(31%, 17rem); right: -2%; top: -9%; }
+
+.landing-art::after {
+  content: '';
+  position: absolute;
+  inset: 0 58% 0 0;
+  z-index: 3;
+  background: linear-gradient(90deg, var(--background), transparent);
+}
+
+.landing-content {
+  padding-block: clamp(2rem, 5vw, 5.5rem);
+}
+
+.landing-copy {
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  gap: 1.35rem;
+  max-width: clamp(29rem, 47vw, 39rem);
+}
+
+.landing-copy h1 {
+  font-size: clamp(3.2rem, 6.35vw, 6.2rem);
+  line-height: .99;
+}
+
+.landing-copy h1 span {
+  display: block;
+  color: var(--lagoon-ink);
+}
+
+.landing-copy h1 span::after {
+  content: '';
+  display: block;
+  width: clamp(5rem, 15vw, 12rem);
+  height: .085em;
+  margin-block-start: .14em;
+  border-radius: 90% 58% 82% 30% / 100% 78% 68% 57%;
+  background: var(--sunlight);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.landing-copy > p,
+.landing-lesson-copy > p {
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+
+.landing-actions svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+}
+
+.landing-lesson {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.landing-lesson-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.landing-lesson h2 {
+  font-size: clamp(2rem, 4.2vw, 3.85rem);
+  line-height: 1.05;
+}
+
+.landing-courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.15rem;
+  color: var(--ink);
+}
+
+.landing-courses li {
+  padding-block: .4rem;
+  border-block-end: 2px solid var(--sunlight);
+  font-weight: 700;
+}
+
+.landing-word {
+  display: grid;
+  grid-template-columns: minmax(6rem, 40%) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: var(--surface-warm);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.landing-word img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.landing-word-copy {
+  display: grid;
+  gap: .28rem;
+  padding: clamp(.8rem, 3vw, 2rem);
+}
+
+.landing-word-copy p:first-child {
+  color: var(--accent-dark);
+  font: 750 clamp(1.8rem, 4vw, 3.8rem)/1 var(--font-display);
+}
+
+.landing-word-copy p + p { color: var(--muted); }
+
+.landing-trial { border-top: 1px solid var(--line); padding-block: clamp(1.6rem, 4vw, 3.25rem) clamp(2.6rem, 6vw, 5rem); }
+.landing-trial h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); }
+.landing-trial-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; margin-top: 1rem; }
+.landing-trial-links a {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: .7rem;
+  min-height: 3.95rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+.landing-trial-links a:nth-child(2) { background: var(--surface-warm); }
+.landing-trial-links a:nth-child(2) > svg:first-child { color: var(--coral); }
+.landing-trial-links a:nth-child(3) { background: var(--accent-soft); }
+.landing-trial-links a:nth-child(4) { background: #edf6f5; }
+.landing-trial-links a:nth-child(4) > svg:first-child { color: var(--lagoon-ink); }
+.landing-trial-links a:hover { border-color: var(--accent); }
+.landing-trial-links svg { width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-copy h1 { animation: landing-hero-rise 280ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  .landing-copy > p { animation: landing-fade-rise 280ms cubic-bezier(.22, 1, .36, 1) 60ms backwards; }
+  .landing-actions { animation: landing-fade-rise 280ms cubic-bezier(.22, 1, .36, 1) 115ms backwards; }
+  .landing-copy h1 span::after { animation: yumi-title-mark 460ms cubic-bezier(.22, 1, .36, 1) 160ms both; }
+  .landing-word { transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
+  .landing-word img { transition: transform 200ms cubic-bezier(.22, 1, .36, 1); }
+  .landing-trial-links a {
+    animation: landing-fade-rise 260ms ease-out backwards;
+    transition: transform 160ms ease-out;
+  }
+  .landing-trial-links a:nth-child(2) { animation-delay: 40ms; }
+  .landing-trial-links a:nth-child(3) { animation-delay: 80ms; }
+  .landing-trial-links a:nth-child(4) { animation-delay: 120ms; }
+  .landing-trial-links a > svg:first-child,
+  .landing-trial-links a > svg:last-child { transition: transform 170ms cubic-bezier(.22, 1, .36, 1); }
+  .landing-trial-links a:is(:hover, :focus-visible) > svg:first-child { transform: scale(1.1) rotate(-6deg); }
+  .landing-trial-links a:is(:hover, :focus-visible) > svg:last-child { transform: translate3d(4px, 0, 0); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing-word:hover { transform: translate3d(0, -3px, 0); }
+  .landing-word:hover img { transform: scale(1.04) rotate(-1.6deg); }
+  .landing-trial-links a:hover { transform: translate3d(0, -2px, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-trial-links a:active { transform: scale(.97); }
+}
+
+@keyframes landing-hero-rise {
+  from { transform: translate3d(0, 10px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes landing-fade-rise {
+  from { opacity: .01; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes yumi-title-mark {
+  from { transform: rotate(-2deg) scaleX(0); }
+  to { transform: rotate(-2deg) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-copy h1,
+  .landing-copy > p,
+  .landing-actions,
+  .landing-copy h1 span::after,
+  .landing-word,
+  .landing-word img,
+  .landing-trial-links a,
+  .landing-trial-links a > svg {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .landing-trial-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1000px) {
+  .landing-hero { min-height: 0; }
+
+  .landing-art {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 1.58;
+    max-height: min(26rem, 45svh);
+    border-radius: 0;
+  }
+
+  .landing-art [data-layer="background"] { object-position: 63% 56%; }
+  .landing-art[data-yumi-scene="welcome"] .yumi-art-bird { width: min(48%, 22rem); left: 38%; bottom: 3%; }
+
+  .landing-art::after {
+    inset: auto 0 0;
+    height: 22%;
+    background: linear-gradient(0deg, var(--background), transparent);
+  }
+
+  .landing-content { padding-block: .45rem 2.2rem; }
+  .landing-copy { max-width: 43rem; gap: 1rem; }
+  .landing-copy h1 { font-size: clamp(2.6rem, 9.5vw, 4.6rem); }
+}
+
+@media (max-width: 760px) {
+  .landing-lesson { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; border-top: 1px solid var(--line); }
+  .landing-trial-links { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+}
+
+@media (max-width: 360px) {
+  .landing-actions { width: 100%; }
+  .landing-actions > * { width: 100%; }
+}

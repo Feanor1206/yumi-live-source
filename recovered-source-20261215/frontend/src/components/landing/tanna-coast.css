@@ -1,0 +1,65 @@
+.type-hero .tanna-plate {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+  pointer-events: none;
+  --plate-edge: clamp(.85rem, 2.2vw, 2rem);
+}
+.tanna-picture {
+  position: absolute;
+  inset: 0;
+}
+.tanna-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 66% at 22% 38%, rgba(12, 18, 44, .24), transparent 70%),
+    linear-gradient(180deg, rgba(10, 15, 38, .18) 0%, transparent 24%, transparent 82%, rgba(10, 14, 30, .28) 100%);
+  pointer-events: none;
+}
+.tanna-art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  pointer-events: none;
+}
+.tanna-motion-switch, .tanna-motion-mark { display: none; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .tanna-motion-switch, .tanna-motion-mark {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inset-inline-end: var(--plate-edge);
+    inset-block-end: var(--plate-edge);
+    margin: 0;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+  }
+  .tanna-motion-switch { z-index: 3; opacity: 0; cursor: pointer; pointer-events: auto; }
+  .tanna-motion-mark {
+    color: #fff5e8;
+    background: rgba(15, 22, 50, .74);
+    border: 1px solid rgba(255, 234, 212, .52);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(7, 11, 28, .42);
+    transition: transform .18s ease, background-color .18s ease;
+  }
+  .tanna-motion-switch:focus-visible + .tanna-motion-mark { outline: 3px solid #fff5e8; outline-offset: 3px; }
+  .tanna-motion-switch:hover + .tanna-motion-mark { background: rgba(26, 36, 76, .9); transform: scale(1.05); }
+  .tanna-motion-switch:active + .tanna-motion-mark { transform: scale(.96); }
+  .tanna-motion-switch:checked + .tanna-motion-mark path:last-child,
+  .tanna-motion-switch:not(:checked) + .tanna-motion-mark path:first-child { display: none; }
+}
+@media (max-width: 850px) {
+  .tanna-picture::after {
+    background: linear-gradient(180deg, rgba(11, 17, 42, .42) 0%, rgba(11, 17, 42, .22) 56%, rgba(11, 17, 42, .16) 100%);
+  }
+  .tanna-motion-switch, .tanna-motion-mark { inset-inline-end: max(1rem, env(safe-area-inset-right)); }
+}
+@media (forced-colors: active) {
+  .type-hero .tanna-plate { display: none; }
+}

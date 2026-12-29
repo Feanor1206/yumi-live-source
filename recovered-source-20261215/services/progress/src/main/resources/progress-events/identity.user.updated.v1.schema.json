@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "identity.user.updated.v1.schema.json",
+  "title": "identity.user.updated.v1",
+  "description": "NATS subject: evt.identity.user.updated. Producer: identity.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "identity"
+    },
+    "type": {
+      "const": "identity.user.updated.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "display_name",
+        "timezone",
+        "ui_lang",
+        "daily_goal_xp",
+        "roles",
+        "updated_at"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "ui_lang": {
+          "type": "string",
+          "enum": [
+            "vi",
+            "en"
+          ]
+        },
+        "daily_goal_xp": {
+          "type": "integer",
+          "enum": [
+            10,
+            20,
+            30,
+            50
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

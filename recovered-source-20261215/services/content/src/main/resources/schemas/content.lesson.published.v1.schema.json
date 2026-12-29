@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content.lesson.published.v1.schema.json",
+  "title": "content.lesson.published.v1",
+  "description": "NATS subject: evt.content.lesson.published. Producer: content.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "content"
+    },
+    "type": {
+      "const": "content.lesson.published.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "lesson_id",
+        "course_id",
+        "lesson_version",
+        "course_path_version",
+        "concept_ids",
+        "published_at"
+      ],
+      "properties": {
+        "lesson_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "course_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lesson_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "course_path_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,106 @@
+.print {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.heading {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(6rem, 26%, 18rem);
+  gap: .6rem 1rem;
+  align-items: center;
+  padding-block: .2rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.heading::after {
+  position: absolute;
+  content: '';
+  inset-inline-start: 0;
+  bottom: -1px;
+  width: 2.6rem;
+  height: 3px;
+  background: #c96045;
+}
+
+.heading h1 {
+  font-size: clamp(1.9rem, 4vw, 3.15rem);
+  font-weight: 620;
+  letter-spacing: -.035em;
+  line-height: 1.13;
+}
+
+.heading p {
+  color: var(--muted);
+  max-width: 50ch;
+}
+
+.heading .print {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+}
+
+.heading:has(.actions) .print {
+  grid-row-end: span 3;
+}
+
+.actions {
+  justify-self: start;
+  max-width: 100%;
+  margin-top: .15rem;
+}
+
+/* The lookup and result stay in their original positions. A spot belongs
+   only to an unsubmitted archive suggestion or a resolved empty result. */
+.aside:has(.print) {
+  grid-template-columns: minmax(0, 1fr) clamp(5rem, 16%, 9rem);
+  align-items: center;
+  column-gap: 1rem;
+}
+
+.aside .print {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .heading {
+    gap: .45rem .6rem;
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 27vw, 8rem);
+    padding-bottom: .9rem;
+  }
+
+  .heading h1 {
+    font-size: clamp(1.5rem, 6.8vw, 2.1rem);
+  }
+
+  .heading p,
+  .heading .actions {
+    grid-column: 1 / -1;
+  }
+
+  .heading .print,
+  .heading:has(.actions) .print {
+    grid-row: 1;
+  }
+
+  .aside:has(.print) {
+    grid-template-columns: minmax(0, 1fr) clamp(4rem, 21vw, 6.25rem);
+    column-gap: .5rem;
+    row-gap: .4rem;
+  }
+
+  .aside .print {
+    grid-row: 1;
+  }
+
+  .aside > :last-child:not(.print) {
+    grid-column: 1 / -1;
+  }
+}

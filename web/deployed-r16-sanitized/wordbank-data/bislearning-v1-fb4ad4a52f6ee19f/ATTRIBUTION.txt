@@ -1,0 +1,4 @@
+Bộ ngữ liệu Việt – Bislama của dự án Yumi / BisLearning.
+Tập mở rộng do nhóm dự án và các cộng tác viên biên soạn, dùng trong Yumi theo phạm vi đã xác nhận.
+Có thể còn sai sót; không dùng bản dịch để quyết định y tế, an toàn hoặc xử lý khẩn cấp.
+Bộ bài khởi động P6 có nguồn và giấy phép riêng; xem mục Nguồn của bài học.

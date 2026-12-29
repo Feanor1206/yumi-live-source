@@ -1,0 +1,128 @@
+openapi: 3.1.0
+info:
+  title: bislama-learn common components
+  version: 1.0.0
+  description: Shared schemas referenced by every service contract. Not a service.
+paths: {}
+components:
+  schemas:
+    Uuid:
+      type: string
+      format: uuid
+      description: UUID v7
+    Timestamp:
+      type: string
+      format: date-time
+      description: RFC 3339, UTC
+    Lang:
+      type: string
+      enum: [bi, vi]
+      description: bi = Bislama, vi = Vietnamese
+    UiLang:
+      type: string
+      enum: [vi, en]
+    Role:
+      type: string
+      enum: [learner, native_speaker, reviewer, admin]
+    Skill:
+      type: string
+      enum: [recognize, produce, listen]
+    ExerciseType:
+      type: string
+      enum: [multiple_choice, match_pairs, word_bank, translate_typing, listen_type, speak]
+    Verdict:
+      type: string
+      enum: [correct, almost, incorrect, skipped]
+    FieldError:
+      type: object
+      required: [field, message]
+      properties:
+        field: {type: string}
+        message: {type: string}
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Machine-readable error code, e.g. VALIDATION_FAILED
+        detail: {type: string}
+        instance: {type: string}
+        errors:
+          type: array
+          items: {$ref: '#/components/schemas/FieldError'}
+        trace_id: {type: string}
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded, down]
+        checks:
+          type: object
+          additionalProperties:
+            type: string
+            enum: [ok, down]
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema: {type: string}
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      schema: {type: string}
+  responses:
+    Unauthorized:
+      description: Missing or invalid token (code UNAUTHENTICATED)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    Forbidden:
+      description: Authenticated but lacks role (code FORBIDDEN)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    NotFound:
+      description: Resource not found (code NOT_FOUND)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    Conflict:
+      description: State conflict (code CONFLICT or service-specific)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    ValidationFailed:
+      description: Request body or parameters invalid (code VALIDATION_FAILED)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    RateLimited:
+      description: Too many requests (code RATE_LIMITED)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    DependencyUnavailable:
+      description: A required dependency is down (code DEPENDENCY_UNAVAILABLE or service-specific)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    NotModified:
+      description: ETag matched
+    Healthy:
+      description: Health status
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Health'}

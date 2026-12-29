@@ -1,0 +1,1172 @@
+openapi: 3.1.0
+info:
+  title: content service
+  version: 1.0.0
+  description: |
+    Courses, units, lessons, concepts, expressions (bi/vi), approved audio, orthography variants, import/export, CMS.
+    External base path: /api/content. Service listens on :8082.
+    Roles: read endpoints need any authenticated user (dictionary and courses list are public).
+    /v1/admin/* write endpoints need native_speaker or admin; publish and audio approval need reviewer or admin.
+servers:
+  - url: http://localhost:8080/api/content
+  - url: http://content:8082
+security:
+  - bearerAuth: []
+paths:
+  /healthz:
+    get:
+      security: []
+      tags: [ops]
+      operationId: healthz
+      responses:
+        '200': {$ref: './common.yaml#/components/responses/Healthy'}
+  /readyz:
+    get:
+      security: []
+      tags: [ops]
+      operationId: readyz
+      responses:
+        '200': {$ref: './common.yaml#/components/responses/Healthy'}
+        '503': {$ref: './common.yaml#/components/responses/Healthy'}
+
+  # ---------------- learner-facing ----------------
+  /v1/courses:
+    get:
+      security: []
+      tags: [learn]
+      operationId: listCourses
+      description: Published courses only.
+      responses:
+        '200':
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Course'}
+
+  /v1/courses/{course_id}/path:
+    get:
+      tags: [learn]
+      operationId: getCoursePath
+      description: Units and lessons of a course (published only). Supports ETag / If-None-Match.
+      parameters:
+        - $ref: '#/components/parameters/CourseId'
+        - $ref: './common.yaml#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: Course path
+          headers:
+            ETag: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CoursePath'}
+        '304': {$ref: './common.yaml#/components/responses/NotModified'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+
+  /v1/lessons/{lesson_id}:
+    get:
+      tags: [learn]
+      operationId: getLesson
+      description: Lesson preview (tips + vocabulary list) shown before starting.
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      responses:
+        '200':
+          description: Lesson detail
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LessonDetail'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+
+  /v1/concepts:
+    get:
+      tags: [learn]
+      operationId: lookupConcepts
+      description: Resolve published concepts by id (used by the "my words" screen). Unknown ids are omitted.
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          style: form
+          explode: false
+          schema:
+            type: array
+            minItems: 1
+            maxItems: 100
+            items: {$ref: './common.yaml#/components/schemas/Uuid'}
+      responses:
+        '200':
+          description: Concepts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/BundleConcept'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+
+  /v1/dictionary:
+    get:
+      security: []
+      tags: [learn]
+      operationId: searchDictionary
+      description: Search published expressions in both languages (trigram on normalized text, diacritics-insensitive).
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 100}
+        - name: lang
+          in: query
+          required: false
+          description: Restrict matching to one language; omit for both.
+          schema: {$ref: './common.yaml#/components/schemas/Lang'}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+      responses:
+        '200':
+          description: Matches
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/BundleConcept'}
+
+  # ---------------- CMS: courses / units / lessons ----------------
+  /v1/admin/courses:
+    get:
+      tags: [admin]
+      operationId: adminListCourses
+      responses:
+        '200':
+          description: All courses incl. drafts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Course'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+    post:
+      tags: [admin]
+      operationId: adminCreateCourse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CourseInput'}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Course'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '409': {$ref: './common.yaml#/components/responses/Conflict'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/courses/{course_id}:
+    patch:
+      tags: [admin]
+      operationId: adminUpdateCourse
+      parameters:
+        - $ref: '#/components/parameters/CourseId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CoursePatch'}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Course'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/courses/{course_id}/units:
+    post:
+      tags: [admin]
+      operationId: adminCreateUnit
+      parameters:
+        - $ref: '#/components/parameters/CourseId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UnitInput'}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Unit'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/units/{unit_id}:
+    patch:
+      tags: [admin]
+      operationId: adminUpdateUnit
+      parameters:
+        - $ref: '#/components/parameters/UnitId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UnitInput'}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Unit'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/units/{unit_id}/lessons:
+    post:
+      tags: [admin]
+      operationId: adminCreateLesson
+      parameters:
+        - $ref: '#/components/parameters/UnitId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LessonInput'}
+      responses:
+        '201':
+          description: Created (status draft)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminLesson'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/lessons/{lesson_id}:
+    get:
+      tags: [admin]
+      operationId: adminGetLesson
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      responses:
+        '200':
+          description: Lesson incl. items
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminLesson'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+    patch:
+      tags: [admin]
+      operationId: adminUpdateLesson
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LessonInput'}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminLesson'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/lessons/{lesson_id}/items:
+    put:
+      tags: [admin]
+      operationId: adminReplaceLessonItems
+      description: Replace the ordered item list of a draft lesson.
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items:
+                  type: array
+                  maxItems: 30
+                  items: {$ref: '#/components/schemas/LessonItem'}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminLesson'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/lessons/{lesson_id}/publish:
+    post:
+      tags: [admin]
+      operationId: adminPublishLesson
+      description: |
+        Requires reviewer or admin. All referenced concepts must be published and have a primary expression
+        in both course languages. Increments lesson version, precomputes distractor pool, emits evt.content.lesson.published.
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      responses:
+        '200':
+          description: Published
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminLesson'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '409':
+          description: code LESSON_NOT_PUBLISHABLE; errors[] lists offending concept ids
+          content:
+            application/problem+json:
+              schema: {$ref: './common.yaml#/components/schemas/Problem'}
+
+  # ---------------- CMS: concepts / expressions / audio ----------------
+  /v1/admin/concepts:
+    get:
+      tags: [admin]
+      operationId: adminListConcepts
+      parameters:
+        - name: q
+          in: query
+          schema: {type: string, maxLength: 100}
+        - name: status
+          in: query
+          schema: {$ref: '#/components/schemas/PublishStatus'}
+        - name: kind
+          in: query
+          schema: {$ref: '#/components/schemas/ConceptKind'}
+        - name: missing_lang
+          in: query
+          description: Only concepts with no primary expression in this language (translation backlog).
+          schema: {$ref: './common.yaml#/components/schemas/Lang'}
+        - $ref: './common.yaml#/components/parameters/Limit'
+        - $ref: './common.yaml#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next_cursor]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/AdminConcept'}
+                  next_cursor: {type: [string, 'null']}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+    post:
+      tags: [admin]
+      operationId: adminCreateConcept
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConceptInput'}
+      responses:
+        '201':
+          description: Created (draft)
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminConcept'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/concepts/{concept_id}:
+    get:
+      tags: [admin]
+      operationId: adminGetConcept
+      parameters:
+        - $ref: '#/components/parameters/ConceptId'
+      responses:
+        '200':
+          description: Concept
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminConcept'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+    patch:
+      tags: [admin]
+      operationId: adminUpdateConcept
+      description: |
+        Status transitions: draft→in_review (native_speaker+), in_review→published|draft (reviewer+),
+        published→archived (admin). Invalid transition → 409 INVALID_TRANSITION.
+        Any change to a published concept emits evt.content.concept.updated.
+      parameters:
+        - $ref: '#/components/parameters/ConceptId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConceptPatch'}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminConcept'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '409': {$ref: './common.yaml#/components/responses/Conflict'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/concepts/{concept_id}/expressions:
+    post:
+      tags: [admin]
+      operationId: adminAddExpression
+      parameters:
+        - $ref: '#/components/parameters/ConceptId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ExpressionInput'}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Expression'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '409': {$ref: './common.yaml#/components/responses/Conflict'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/expressions/{expression_id}:
+    patch:
+      tags: [admin]
+      operationId: adminUpdateExpression
+      parameters:
+        - $ref: '#/components/parameters/ExpressionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ExpressionInput'}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Expression'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+    delete:
+      tags: [admin]
+      operationId: adminDeleteExpression
+      description: Only allowed while concept is draft; otherwise 409.
+      parameters:
+        - $ref: '#/components/parameters/ExpressionId'
+      responses:
+        '204': {description: Deleted}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '409': {$ref: './common.yaml#/components/responses/Conflict'}
+
+  /v1/admin/expressions/{expression_id}/audio:
+    post:
+      tags: [admin]
+      operationId: adminAttachAudio
+      description: |
+        Attach an uploaded source file (uploaded via speech POST /v1/uploads with purpose content_audio_src).
+        Content calls speech /internal/v1/transcode; audio starts as processing, becomes candidate when done.
+      parameters:
+        - $ref: '#/components/parameters/ExpressionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source_key]
+              properties:
+                source_key: {type: string, maxLength: 300}
+                speaker_label: {type: string, maxLength: 60, description: 'Pseudonymous label, e.g. "native-1"'}
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ExpressionAudio'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/audio/{audio_id}:
+    patch:
+      tags: [admin]
+      operationId: adminReviewAudio
+      description: Requires reviewer or admin. Approving audio of a published concept emits evt.content.concept.updated (reason audio_changed).
+      parameters:
+        - name: audio_id
+          in: path
+          required: true
+          schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: {type: string, enum: [approved, rejected]}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ExpressionAudio'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+        '409': {$ref: './common.yaml#/components/responses/Conflict'}
+
+  /v1/admin/audio:
+    get:
+      tags: [admin]
+      operationId: adminListAudio
+      description: Review queue.
+      parameters:
+        - name: status
+          in: query
+          schema: {type: string, enum: [processing, candidate, approved, rejected], default: candidate}
+        - $ref: './common.yaml#/components/parameters/Limit'
+        - $ref: './common.yaml#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next_cursor]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/ExpressionAudio'}
+                  next_cursor: {type: [string, 'null']}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+
+  /v1/admin/orthography-variants:
+    get:
+      tags: [admin]
+      operationId: adminGetOrthographyVariants
+      responses:
+        '200':
+          description: Full table
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/OrthographyVariant'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+    put:
+      tags: [admin]
+      operationId: adminReplaceOrthographyVariants
+      description: Replace the whole table. Emits evt.content.concept.updated with reason orthography_changed and empty concept_ids.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items:
+                  type: array
+                  maxItems: 5000
+                  items: {$ref: '#/components/schemas/OrthographyVariant'}
+      responses:
+        '200':
+          description: Replaced
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/OrthographyVariant'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '422': {$ref: './common.yaml#/components/responses/ValidationFailed'}
+
+  /v1/admin/import:
+    post:
+      tags: [admin]
+      operationId: adminImport
+      description: |
+        Requires admin. Upsert by external_id in a single transaction. With dry_run=true nothing is written.
+        Imported concepts/lessons keep the status given in the document (default draft).
+      parameters:
+        - name: dry_run
+          in: query
+          schema: {type: boolean, default: false}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '../fixtures/import-format.schema.json'}
+      responses:
+        '200':
+          description: Report
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ImportReport'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '422':
+          description: code IMPORT_INVALID; report included in errors[]
+          content:
+            application/problem+json:
+              schema: {$ref: './common.yaml#/components/schemas/Problem'}
+
+  /v1/admin/export:
+    get:
+      tags: [admin]
+      operationId: adminExport
+      description: Export a course in import format (round-trip).
+      parameters:
+        - name: course_id
+          in: query
+          required: true
+          schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+      responses:
+        '200':
+          description: Document
+          content:
+            application/json:
+              schema: {$ref: '../fixtures/import-format.schema.json'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '403': {$ref: './common.yaml#/components/responses/Forbidden'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+
+  # ---------------- internal ----------------
+  /internal/v1/lessons/{lesson_id}/bundle:
+    get:
+      security: [{internalToken: []}]
+      tags: [internal]
+      operationId: internalGetLessonBundle
+      description: Everything session needs to build exercises for one lesson. Only published data; only approved audio.
+      parameters:
+        - $ref: '#/components/parameters/LessonId'
+      responses:
+        '200':
+          description: Bundle
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LessonBundle'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+        '404': {$ref: './common.yaml#/components/responses/NotFound'}
+
+  /internal/v1/concepts/batch:
+    post:
+      security: [{internalToken: []}]
+      tags: [internal]
+      operationId: internalGetConceptsBatch
+      description: For review sessions (concepts outside any single lesson). Unknown/unpublished ids are omitted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [concept_ids, course_id]
+              properties:
+                concept_ids:
+                  type: array
+                  maxItems: 100
+                  items: {$ref: './common.yaml#/components/schemas/Uuid'}
+                course_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+                include_distractors: {type: boolean, default: true}
+      responses:
+        '200':
+          description: Concepts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [course, concepts, distractor_pool, orthography_variants]
+                properties:
+                  course: {$ref: '#/components/schemas/BundleCourse'}
+                  concepts:
+                    type: array
+                    items: {$ref: '#/components/schemas/BundleConcept'}
+                  distractor_pool:
+                    type: array
+                    items: {$ref: '#/components/schemas/BundleConcept'}
+                  orthography_variants:
+                    type: array
+                    items: {$ref: '#/components/schemas/OrthographyVariant'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+
+  /internal/v1/expressions/sample:
+    get:
+      security: [{internalToken: []}]
+      tags: [internal]
+      operationId: internalSampleExpressions
+      description: Keyset-paginated published expressions, used by contribution to fill its prompt pool.
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema: {$ref: './common.yaml#/components/schemas/Lang'}
+        - name: kind
+          in: query
+          schema: {$ref: '#/components/schemas/ConceptKind'}
+        - name: after_id
+          in: query
+          schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 500, default: 200}
+      responses:
+        '200':
+          description: Expressions
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [expression_id, concept_id, lang, text, kind]
+                      properties:
+                        expression_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+                        concept_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+                        lang: {$ref: './common.yaml#/components/schemas/Lang'}
+                        text: {type: string}
+                        kind: {$ref: '#/components/schemas/ConceptKind'}
+        '401': {$ref: './common.yaml#/components/responses/Unauthorized'}
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    internalToken:
+      type: apiKey
+      in: header
+      name: X-Internal-Token
+  parameters:
+    CourseId:
+      name: course_id
+      in: path
+      required: true
+      schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+    UnitId:
+      name: unit_id
+      in: path
+      required: true
+      schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+    LessonId:
+      name: lesson_id
+      in: path
+      required: true
+      schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+    ConceptId:
+      name: concept_id
+      in: path
+      required: true
+      schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+    ExpressionId:
+      name: expression_id
+      in: path
+      required: true
+      schema: {$ref: './common.yaml#/components/schemas/Uuid'}
+  schemas:
+    PublishStatus:
+      type: string
+      enum: [draft, in_review, published, archived]
+    ConceptKind:
+      type: string
+      enum: [word, phrase, sentence]
+    LocalizedText:
+      type: object
+      description: At least one of vi/en should be present.
+      properties:
+        vi: {type: string}
+        en: {type: string}
+    Course:
+      type: object
+      required: [id, slug, learner_lang, target_lang, title, status]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        slug: {type: string, pattern: '^[a-z0-9-]{3,40}$'}
+        learner_lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        target_lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        description: {$ref: '#/components/schemas/LocalizedText'}
+        status: {$ref: '#/components/schemas/PublishStatus'}
+    CourseInput:
+      type: object
+      required: [slug, learner_lang, target_lang, title]
+      properties:
+        slug: {type: string, pattern: '^[a-z0-9-]{3,40}$'}
+        learner_lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        target_lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        description: {$ref: '#/components/schemas/LocalizedText'}
+    CoursePatch:
+      type: object
+      minProperties: 1
+      properties:
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        description: {$ref: '#/components/schemas/LocalizedText'}
+        status: {$ref: '#/components/schemas/PublishStatus'}
+    Unit:
+      type: object
+      required: [id, course_id, position, title]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        course_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        position: {type: integer, minimum: 1}
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        description: {$ref: '#/components/schemas/LocalizedText'}
+    UnitInput:
+      type: object
+      required: [position, title]
+      properties:
+        position: {type: integer, minimum: 1}
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        description: {$ref: '#/components/schemas/LocalizedText'}
+    CoursePath:
+      type: object
+      required: [course, version, units]
+      properties:
+        course: {$ref: '#/components/schemas/Course'}
+        version: {type: integer, description: Increments on every lesson publish in this course}
+        units:
+          type: array
+          items:
+            type: object
+            required: [id, position, title, lessons]
+            properties:
+              id: {$ref: './common.yaml#/components/schemas/Uuid'}
+              position: {type: integer}
+              title: {$ref: '#/components/schemas/LocalizedText'}
+              description: {$ref: '#/components/schemas/LocalizedText'}
+              lessons:
+                type: array
+                items:
+                  type: object
+                  required: [id, position, title, concept_count, has_tip]
+                  properties:
+                    id: {$ref: './common.yaml#/components/schemas/Uuid'}
+                    position: {type: integer}
+                    title: {$ref: '#/components/schemas/LocalizedText'}
+                    concept_count: {type: integer}
+                    has_tip: {type: boolean}
+    LessonDetail:
+      type: object
+      required: [id, course_id, unit_id, title, version, vocabulary]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        course_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        unit_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        tip_markdown: {$ref: '#/components/schemas/LocalizedText'}
+        version: {type: integer}
+        vocabulary:
+          type: array
+          description: role=new concepts only
+          items: {$ref: '#/components/schemas/BundleConcept'}
+    LessonItem:
+      type: object
+      required: [concept_id, role, position]
+      properties:
+        concept_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        role: {type: string, enum: [new, reinforce]}
+        position: {type: integer, minimum: 1}
+    LessonInput:
+      type: object
+      required: [position, title]
+      properties:
+        position: {type: integer, minimum: 1}
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        tip_markdown: {$ref: '#/components/schemas/LocalizedText'}
+    AdminLesson:
+      type: object
+      required: [id, unit_id, course_id, position, title, status, version, items]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        unit_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        course_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        position: {type: integer}
+        title: {$ref: '#/components/schemas/LocalizedText'}
+        tip_markdown: {$ref: '#/components/schemas/LocalizedText'}
+        status: {$ref: '#/components/schemas/PublishStatus'}
+        version: {type: integer}
+        published_at: {type: [string, 'null'], format: date-time}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/LessonItem'}
+    ConceptInput:
+      type: object
+      required: [kind]
+      properties:
+        external_id: {type: string, maxLength: 100}
+        kind: {$ref: '#/components/schemas/ConceptKind'}
+        pos: {type: string, maxLength: 20, description: 'noun, verb, adj, adv, pron, prep, conj, interj, num, phrase...'}
+        level: {type: integer, minimum: 1, maximum: 10, default: 1}
+        gloss_en: {type: string, maxLength: 200}
+        tags:
+          type: array
+          maxItems: 20
+          items: {type: string, maxLength: 40}
+        image_key: {type: string, maxLength: 300}
+        linked_concept_ids:
+          type: array
+          description: For sentences - word concepts contained in it.
+          items: {$ref: './common.yaml#/components/schemas/Uuid'}
+    ConceptPatch:
+      type: object
+      minProperties: 1
+      properties:
+        pos: {type: string, maxLength: 20}
+        level: {type: integer, minimum: 1, maximum: 10}
+        gloss_en: {type: string, maxLength: 200}
+        tags:
+          type: array
+          items: {type: string, maxLength: 40}
+        image_key: {type: [string, 'null'], maxLength: 300}
+        linked_concept_ids:
+          type: array
+          items: {$ref: './common.yaml#/components/schemas/Uuid'}
+        status: {$ref: '#/components/schemas/PublishStatus'}
+    AdminConcept:
+      type: object
+      required: [id, kind, level, tags, status, expressions, linked_concept_ids, updated_at]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        external_id: {type: [string, 'null']}
+        kind: {$ref: '#/components/schemas/ConceptKind'}
+        pos: {type: [string, 'null']}
+        level: {type: integer}
+        gloss_en: {type: [string, 'null']}
+        tags:
+          type: array
+          items: {type: string}
+        image_key: {type: [string, 'null']}
+        status: {$ref: '#/components/schemas/PublishStatus'}
+        expressions:
+          type: array
+          items: {$ref: '#/components/schemas/Expression'}
+        linked_concept_ids:
+          type: array
+          items: {$ref: './common.yaml#/components/schemas/Uuid'}
+        updated_at: {$ref: './common.yaml#/components/schemas/Timestamp'}
+    ExpressionInput:
+      type: object
+      required: [lang, text]
+      properties:
+        lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        text: {type: string, minLength: 1, maxLength: 300}
+        is_primary: {type: boolean, default: false}
+        accepted_variants:
+          type: array
+          maxItems: 20
+          items: {type: string, maxLength: 300}
+        tokens:
+          type: array
+          description: Tiles for word_bank. Joined with single spaces must equal text (case/punctuation-insensitive).
+          maxItems: 40
+          items: {type: string, maxLength: 60}
+        register: {type: string, enum: [neutral, formal, informal, regional], default: neutral}
+        notes: {type: string, maxLength: 1000}
+    Expression:
+      type: object
+      required: [id, concept_id, lang, text, is_primary, accepted_variants, register, audio]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        concept_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        text: {type: string}
+        is_primary: {type: boolean}
+        accepted_variants:
+          type: array
+          items: {type: string}
+        tokens:
+          type: [array, 'null']
+          items: {type: string}
+        register: {type: string, enum: [neutral, formal, informal, regional]}
+        notes: {type: [string, 'null']}
+        audio:
+          type: array
+          items: {$ref: '#/components/schemas/ExpressionAudio'}
+    ExpressionAudio:
+      type: object
+      required: [id, expression_id, status, created_at]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        expression_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        status: {type: string, enum: [processing, candidate, approved, rejected, failed]}
+        url: {type: [string, 'null'], description: '/media/content-audio/<key> when transcoded'}
+        duration_ms: {type: [integer, 'null']}
+        speaker_label: {type: [string, 'null']}
+        origin: {type: string, enum: [cms, contribution], default: cms}
+        created_at: {$ref: './common.yaml#/components/schemas/Timestamp'}
+    OrthographyVariant:
+      type: object
+      required: [lang, variant, canonical]
+      properties:
+        lang: {type: string, const: bi}
+        variant: {type: string, minLength: 1, maxLength: 60, description: Single token, lowercase}
+        canonical: {type: string, minLength: 1, maxLength: 60}
+    BundleCourse:
+      type: object
+      required: [id, learner_lang, target_lang]
+      properties:
+        id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        learner_lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        target_lang: {$ref: './common.yaml#/components/schemas/Lang'}
+    BundleExpression:
+      type: object
+      required: [expression_id, lang, text, is_primary, accepted_variants, audio]
+      properties:
+        expression_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        lang: {$ref: './common.yaml#/components/schemas/Lang'}
+        text: {type: string}
+        is_primary: {type: boolean}
+        accepted_variants:
+          type: array
+          items: {type: string}
+        tokens:
+          type: [array, 'null']
+          items: {type: string}
+        audio:
+          type: array
+          description: Approved audio only
+          items:
+            type: object
+            required: [audio_id, url, duration_ms]
+            properties:
+              audio_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+              url: {type: string}
+              duration_ms: {type: integer}
+    BundleConcept:
+      type: object
+      required: [concept_id, kind, level, expressions]
+      properties:
+        concept_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        kind: {$ref: '#/components/schemas/ConceptKind'}
+        pos: {type: [string, 'null']}
+        level: {type: integer}
+        gloss_en: {type: [string, 'null']}
+        image_url: {type: [string, 'null']}
+        linked_concept_ids:
+          type: array
+          description: For sentences - word concepts it contains (used for hints). Linked concepts that are published are included in the bundle's distractor_pool or concepts.
+          items: {$ref: './common.yaml#/components/schemas/Uuid'}
+        expressions:
+          type: array
+          items: {$ref: '#/components/schemas/BundleExpression'}
+    LessonBundle:
+      type: object
+      required: [lesson_id, lesson_version, course, items, concepts, distractor_pool, orthography_variants]
+      properties:
+        lesson_id: {$ref: './common.yaml#/components/schemas/Uuid'}
+        lesson_version: {type: integer}
+        course: {$ref: '#/components/schemas/BundleCourse'}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/LessonItem'}
+        concepts:
+          type: array
+          items: {$ref: '#/components/schemas/BundleConcept'}
+        distractor_pool:
+          type: array
+          maxItems: 60
+          description: Up to 40 precomputed distractors + linked word concepts of sentences in the lesson
+          items: {$ref: '#/components/schemas/BundleConcept'}
+        orthography_variants:
+          type: array
+          items: {$ref: '#/components/schemas/OrthographyVariant'}
+    ImportReport:
+      type: object
+      required: [dry_run, created, updated, unchanged, errors]
+      properties:
+        dry_run: {type: boolean}
+        created:
+          type: object
+          additionalProperties: {type: integer}
+          description: 'Counts per entity type: courses, units, lessons, concepts, expressions'
+        updated:
+          type: object
+          additionalProperties: {type: integer}
+        unchanged:
+          type: object
+          additionalProperties: {type: integer}
+        errors:
+          type: array
+          items:
+            type: object
+            required: [path, message]
+            properties:
+              path: {type: string, description: JSON pointer into the document}
+              message: {type: string}

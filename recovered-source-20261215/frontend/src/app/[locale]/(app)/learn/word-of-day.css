@@ -1,0 +1,113 @@
+.yumi-word-card .yumi-word-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.yumi-word-body:has(.yumi-audio-btn) .yumi-word-copy {
+  padding-inline-end: 8px;
+}
+
+.yumi-word-flip-row {
+  padding-inline-end: 66px;
+}
+
+/* An indexed pair of paper slips. The answer sheet does not exist before reveal. */
+.yumi-word-deck { max-width: 22rem; margin: 3px 5px 5px 1px; }
+.yumi-word-top { position: relative; isolation: isolate; }
+.yumi-word-top::before,
+.yumi-word-top::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px 1px -2px;
+  border: 1px solid #b4ab8d;
+  border-radius: 3px;
+  background: #e8d8b6;
+  transform: translate(1px, 2px) rotate(.8deg);
+  transform-origin: 12% 86%;
+  pointer-events: none;
+}
+.yumi-word-top::before { background: #f4e6c8; transform: translate(2px, 4px) rotate(1.7deg); }
+.yumi-word-sheet,
+.yumi-word-slip {
+  position: relative;
+  border: 1px solid #b6bba2;
+  border-radius: 3px;
+  padding: 7px 10px 9px;
+  background: #f8fae9;
+  overflow-wrap: anywhere;
+}
+.yumi-word-index {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  color: #3f594d;
+  font: 700 .66rem/1.35 var(--font-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.yumi-word-index i { padding-right: 6px; border-right: 1px solid #91a28a; font: 600 .63rem/1 ui-monospace, monospace; }
+.yumi-word-slip {
+  margin: 8px 0 0 9px;
+  border-color: #c7af80;
+  border-left: 3px solid #b57937;
+  background: #fff3d9;
+}
+.yumi-word-slip .yumi-word-index { color: #70502a; }
+.yumi-word-slip .yumi-word-meaning { max-width: none; color: var(--ink); }
+.yumi-word-card .yumi-audio-btn { position: relative; }
+.yumi-word-led {
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 3px;
+  color: currentColor;
+  background: radial-gradient(circle at 2px 1.5px, currentColor 1.2px, transparent 1.55px) 0 0 / 4px 3px;
+  opacity: .36;
+}
+.yumi-word-card .yumi-audio-btn[aria-pressed='true'] .yumi-word-led { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .yumi-word-top::before, .yumi-word-top::after { transition: transform 320ms cubic-bezier(.2, .8, .2, 1); }
+  .yumi-word-deck[data-open='true'] .yumi-word-top::before { transform: translate(-2px, 3px) rotate(-1.2deg); }
+  .yumi-word-deck[data-open='true'] .yumi-word-top::after { transform: translate(2px, 1px) rotate(.7deg); }
+  .yumi-word-slip { transform-origin: top left; animation: yumi-study-slip 330ms cubic-bezier(.2, .8, .2, 1) both; }
+  .yumi-word-slip .yumi-word-meaning { animation: none; }
+  .yumi-audio-btn[aria-pressed='true'] .yumi-word-led { animation: yumi-led-travel 1.3s linear infinite; }
+}
+@keyframes yumi-study-slip {
+  from { transform: translate(-8px, -12px) rotate(-2deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes yumi-led-travel { to { background-position-x: 4px; } }
+
+.yumi-word-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-dark);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+  white-space: nowrap;
+  transition: border-color var(--motion-fast) ease-out, background-color var(--motion-fast) ease-out;
+}
+
+.yumi-word-flip-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yumi-word-flip-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,55 @@
+/* The footage is decorative; the lesson remains the first interaction. */
+.type-hero .ocean-film {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: var(--shore-size);
+  pointer-events: none;
+  --film-edge: clamp(.5rem, 2.2vw, 2rem);
+}
+.ocean-film-media {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  object-fit: cover;
+  object-position: 50% 47%;
+  mask-image: linear-gradient(transparent, #000 20%, #000 94%, transparent);
+  pointer-events: none;
+}
+.ocean-film-control { display: none; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .ocean-film[data-film-ready] .ocean-film-control {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inset-inline-end: var(--film-edge);
+    inset-block-end: var(--film-edge);
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 1px solid #fff9e9;
+    border-radius: 50%;
+    color: #fff9e9;
+    background: #153e37;
+    box-shadow: 0 2px 6px #17433935;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .ocean-film-control:hover { background: #286350; }
+  .ocean-film-control:focus-visible { outline: 3px solid #112f2a; outline-offset: 2px; }
+}
+@media (min-width: 851px) {
+  .type-hero:has([data-ocean-film]) .type-jump {
+    background: #fbf3e5;
+    border-radius: .3rem;
+    padding-inline: .65rem;
+  }
+}
+@media (max-width: 850px) {
+  .type-hero .ocean-film { position: relative; inset: auto; inline-size: 100vw; margin-inline: calc(50% - 50vw); }
+  .ocean-film-media { mask-image: linear-gradient(transparent, #000 13%, #000 91%, transparent); }
+  .ocean-film[data-film-ready] .ocean-film-control { inset-inline-end: max(1rem, env(safe-area-inset-right)); }
+}
+@media (forced-colors: active) {
+  .type-hero .ocean-film { display: none; }
+}

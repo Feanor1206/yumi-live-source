@@ -1,0 +1,178 @@
+{
+  "compiled_only_java_withheld": {
+    "content": {
+      "bytes": 87924198,
+      "editable_source_in_this_mac_bundle": false,
+      "included": false,
+      "sha256": "d95168ff9da56ae5ecd7e0f2e799a9039c3a61e0ac2669e28a0785b36bd81590"
+    },
+    "identity (live username candidate)": {
+      "bytes": 96284234,
+      "editable_source_in_this_mac_bundle": false,
+      "included": false,
+      "sha256": "0e393600b0954b430253cc64452bb24727da677ac1ad72f87546ccac9ecef100"
+    },
+    "progress": {
+      "bytes": 62577308,
+      "editable_source_in_this_mac_bundle": false,
+      "included": false,
+      "sha256": "56e095d51bb9fbf58d02ca8824f39a9b3e6959bc45dca0382b6bb3ef453fda53"
+    },
+    "session": {
+      "bytes": 63699450,
+      "editable_source_in_this_mac_bundle": false,
+      "included": false,
+      "sha256": "5cb3c933447a00b5c7002078cca9af08c7a36efb3f9b120547d1a5fd46a5c334"
+    }
+  },
+  "contains_no_operational_proofs_or_data": true,
+  "documentation_files": {
+    "docs/local-backend-build.md": {
+      "bytes": 2207,
+      "provenance": "new sanitized documentation",
+      "sha256": "a40361025dc5f5b1b0a53559876c30a18a5dfb52d6d33350e160980303a8f5bb"
+    },
+    "docs/mac-live-source-provenance.md": {
+      "bytes": 2076,
+      "provenance": "new sanitized documentation",
+      "sha256": "3ed60bb0844f93d58605fed18a0753b2006c2850a9fe79b480e9ad2f5bd2fd07"
+    }
+  },
+  "production_changes": false,
+  "schema": "yumi.mac-exact-live-source-export.v1",
+  "source_bytes": 321183,
+  "source_count": 24,
+  "source_files": {
+    "backend/edge-adapter/adapter-loopback.mjs": {
+      "bytes": 13002,
+      "provenance": "exact installed Node origin edge/idempotency implementation",
+      "sha256": "4e548a3481bd5c26e9734e20e56379742d2e15862d9497453627bb92a6d4ba75"
+    },
+    "backend/edge-adapter/contract.mjs": {
+      "bytes": 4492,
+      "provenance": "exact installed Node origin edge/idempotency implementation",
+      "sha256": "3b40f75e2492c6f0232fd9e7a57e081a5ba15df4e6ee5c42d2669aab32fb98f8"
+    },
+    "backend/edge-adapter/session-ledger.mjs": {
+      "bytes": 15008,
+      "provenance": "exact installed Node origin edge/idempotency implementation",
+      "sha256": "69278b532fb9f75c390363ec5b9fc0691780b7e8711d3640a7a45284ffeec1d3"
+    },
+    "backend/edge-adapter/session-start-gate.mjs": {
+      "bytes": 13641,
+      "provenance": "exact installed Node origin edge/idempotency implementation",
+      "sha256": "928629eb7d8f52957788129c79f85a3e62812969453824baa5d9a833fd209461"
+    },
+    "backend/learner/alembic.ini": {
+      "bytes": 89,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "e7955a0ffb9c32a9c5067d7885ee9197328f17a4a12fb4a5bb556c2b85763aa2"
+    },
+    "backend/learner/app/__init__.py": {
+      "bytes": 46,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "5d932ecbfb1aea254f63af1087e3899add56e38287f4e16ab0eda079bd20d4b6"
+    },
+    "backend/learner/app/__main__.py": {
+      "bytes": 306,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "52381e6158c9f443078b78d0bfffd19655a360683caead6bd2565ae08384ba2a"
+    },
+    "backend/learner/app/api/routes.py": {
+      "bytes": 8475,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "6c1e7a47893fdd7129703ff785a20129d4a22e3114f2fe306ba39c02d2684442"
+    },
+    "backend/learner/app/core/http.py": {
+      "bytes": 3315,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "d16cced81c9204eb3badfdb049eeb5e0dc6ad536c90c60f2bc2f761ca2653906"
+    },
+    "backend/learner/app/core/settings.py": {
+      "bytes": 1881,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "9c120addcc651ccc3854d7ad7c432ea6d65e5bf8b7ad209f091fb6ecc3c1b714"
+    },
+    "backend/learner/app/core/telemetry.py": {
+      "bytes": 1919,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "2378a6baf2d64dab314263cb9ad1bb977ca27fd194fbae82849752980a7c69cd"
+    },
+    "backend/learner/app/domain/fsrs_adapter.py": {
+      "bytes": 2549,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "04c84045fc69cbf4526b620d39da424712f7cbfe33415c8fb88728fcce2486d1"
+    },
+    "backend/learner/app/domain/memory.py": {
+      "bytes": 6055,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "36b765c2bd6461efc9eaba8f77d0f383f924d12b28e22ecf3f906aa56baa6139"
+    },
+    "backend/learner/app/infra/database.py": {
+      "bytes": 793,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "55cb72e22223c57d15a15568c1e0302e7ed8d14e533088f5af3d1bcea08ead9b"
+    },
+    "backend/learner/app/infra/store.py": {
+      "bytes": 11128,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "235c6b42f9ec178a435d5e893ef7e32fe2aa1d932a1e7fd91c7b91371798a4d7"
+    },
+    "backend/learner/app/main.py": {
+      "bytes": 5676,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "32d452da07777bd96828b44b5ce90f0cfd443caf26d116aecd3430c3f500f05d"
+    },
+    "backend/learner/app/schemas/envelope.schema.json": {
+      "bytes": 1067,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "eea633ce335c3f6166669d0f12e6a858c5dd12bffccff8f1fc8f625c84883b69"
+    },
+    "backend/learner/app/schemas/session.answer.graded.v1.schema.json": {
+      "bytes": 2854,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "f228c49fffe7473490b4964832e14aea94a038699e0210d7459b1c12347fba50"
+    },
+    "backend/learner/app/workers/graded.py": {
+      "bytes": 7690,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "8aa61c8e90deaf83fe6fb703423263cae2066a5d92d9d55818f4c563be380f98"
+    },
+    "backend/learner/app/workers/optimize_parameters.py": {
+      "bytes": 124,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "380f6c26409d7f770dbcd49c23bf4a05777ce76f392001036a8f4e3041b9bda3"
+    },
+    "backend/learner/migrations/env.py": {
+      "bytes": 916,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "a85dbf989ee772783986ac85b66974fc8776d00c775d5de1fe67610b1e79258d"
+    },
+    "backend/learner/migrations/versions/0001_memory.py": {
+      "bytes": 2291,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "23fc65ecd0b8e7346207c3505826c986cd668647c8aca70dd4da6b0456907abe"
+    },
+    "backend/learner/pyproject.toml": {
+      "bytes": 1389,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "1ec1904dfda4bb99bbeae77eb47a76d3158f02bd6682d6a2ecae55efb87aa522"
+    },
+    "backend/learner/uv.lock": {
+      "bytes": 216477,
+      "provenance": "exact installed portable learner editable source, legacy 0001",
+      "sha256": "39bad6f45731b5249d50113a4ea9a8bb3e516b1459009454baef69b52b1b05ca"
+    }
+  },
+  "source_verification": {
+    "bounded_static_secret_scan_matches": 0,
+    "exact_deployed_hash_match": true,
+    "json_toml_parse": true,
+    "no_services_or_external_network_used": true,
+    "node_syntax_check": true,
+    "node_version": "v24.24.0",
+    "python_ast_parse": true,
+    "python_version_family": "3.12"
+  },
+  "status": "SOURCE_ONLY_REVIEWED_HANDOFF_NOT_DEPLOYMENT"
+}

@@ -1,0 +1,56 @@
+[project]
+name = "bislama-learner-model"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.16,<2",
+    "asyncpg>=0.30,<1",
+    "fastapi>=0.116,<1",
+    "fsrs==6.3.4",
+    "jsonschema[format]>=4.25,<5",
+    "nats-py>=2.11,<3",
+    "numpy>=2.4,<3",
+    "opentelemetry-exporter-otlp-proto-http>=1.36,<2",
+    "opentelemetry-instrumentation-fastapi>=0.57b0,<1",
+    "prometheus-fastapi-instrumentator>=7.1,<8",
+    "pydantic-settings>=2.10,<3",
+    "pyjwt[crypto]>=2.10,<3",
+    "referencing>=0.37,<1",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
+    "tzdata>=2025.2",
+    "uvicorn[standard]>=0.35,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "mypy>=1.17,<3",
+    "pytest>=8.4,<10",
+    "pytest-asyncio>=1.1,<2",
+    "pytest-cov>=6,<8",
+    "respx>=0.22,<1",
+    "ruff>=0.12,<1",
+    "schemathesis>=4.34,<5",
+    "testcontainers>=4.10,<5",
+    "types-jsonschema>=4.25,<5",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["nats.*", "opentelemetry.exporter.otlp.proto.http.*", "prometheus_fastapi_instrumentator.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["integration: requires Docker", "performance: opt-in benchmark with 10000 cards"]

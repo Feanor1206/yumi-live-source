@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: ${SERVICE_NAME:identity}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/identity_db}
+    username: ${SPRING_DATASOURCE_USERNAME:identity_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 2000
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379/0}
+      connect-timeout: 1s
+      timeout: 1s
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 100
+  servlet:
+    multipart:
+      enabled: false
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+server:
+  port: ${PORT:8081}
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:1.0}
+  opentelemetry:
+    resource-attributes:
+      service.name: ${OTEL_SERVICE_NAME:identity}
+    tracing:
+      export:
+        otlp:
+          endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}/v1/traces
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+  structured:
+    format:
+      console: logstash
+    json:
+      rename:
+        "@timestamp": ts
+        message: msg
+        traceId: trace_id
+        spanId: span_id
+      add:
+        service: ${SERVICE_NAME:identity}
+
+identity:
+  issuer: ${JWT_ISSUER:bislama-learn-identity}
+  audience: ${JWT_AUDIENCE:bislama-learn}
+  access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:900}
+  refresh-ttl-days: ${JWT_REFRESH_TTL_DAYS:30}
+  key-encryption-secret: ${KEY_ENCRYPTION_SECRET:}
+  cookie-secure: ${COOKIE_SECURE:true}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-password: ${ADMIN_PASSWORD:}
+  nats-url: ${NATS_URL:nats://localhost:4222}
+  auth-limit-per-minute: 10

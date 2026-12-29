@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contribution.reviewed.v1.schema.json",
+  "title": "contribution.reviewed.v1",
+  "description": "NATS subject: evt.contribution.reviewed. Producer: contribution.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "contribution"
+    },
+    "type": {
+      "const": "contribution.reviewed.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "contribution_id",
+        "user_id",
+        "type",
+        "status",
+        "lang",
+        "prompt_id",
+        "prompt_lang",
+        "prompt_expression_id",
+        "audio_key",
+        "decided_by",
+        "decided_at"
+      ],
+      "properties": {
+        "contribution_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "translate",
+            "record"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "lang": {
+          "type": "string",
+          "enum": [
+            "bi",
+            "vi"
+          ]
+        },
+        "prompt_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "prompt_lang": {
+          "type": "string",
+          "enum": [
+            "bi",
+            "vi"
+          ]
+        },
+        "prompt_expression_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid",
+          "description": "Set when the prompt came from a content expression; content uses it to attach accepted recordings as candidate audio"
+        },
+        "audio_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decided_by": {
+          "type": "string",
+          "enum": [
+            "votes",
+            "reviewer"
+          ]
+        },
+        "decided_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

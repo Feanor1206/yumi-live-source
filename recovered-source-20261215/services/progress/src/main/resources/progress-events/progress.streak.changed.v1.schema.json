@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "progress.streak.changed.v1.schema.json",
+  "title": "progress.streak.changed.v1",
+  "description": "NATS subject: evt.progress.streak.changed. Producer: progress.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "progress"
+    },
+    "type": {
+      "const": "progress.streak.changed.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "change",
+        "previous",
+        "streak_current",
+        "streak_longest",
+        "day",
+        "changed_at"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "change": {
+          "type": "string",
+          "enum": [
+            "started",
+            "extended",
+            "reset"
+          ]
+        },
+        "previous": {
+          "type": "integer"
+        },
+        "streak_current": {
+          "type": "integer"
+        },
+        "streak_longest": {
+          "type": "integer"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "changed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

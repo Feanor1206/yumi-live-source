@@ -1,0 +1,40 @@
+.board [data-state='open'][data-ebb] :global(.memory-front) {
+  background: var(--warning-soft);
+  border-color: #af6b2f;
+}
+.board [data-state='matched'] :global(.memory-front) {
+  gap: .14rem;
+}
+@keyframes recede {
+  from { opacity: .84; transform: scaleX(.98); }
+  to { opacity: 0; transform: scaleX(.12); }
+}
+@keyframes resolve {
+  from { transform: scale(1); }
+  55% { transform: scale(.975); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Replace the default whole-card bounce with a shallow press behind the seal. */
+  .board button[data-state='matched'][aria-disabled] { animation: resolve .24s ease-out .12s; }
+  .board [data-state='open'][data-ebb] :global(.memory-front)::after {
+    content: '';
+    position: absolute;
+    inset: auto 10% .15rem;
+    height: 3px;
+    border-radius: 3px;
+    background: #ae662b;
+    opacity: 0;
+    animation: recede .74s ease-in .18s backwards;
+  }
+  .board [data-state='hidden'][aria-disabled='false']:active :global(.memory-back) svg {
+    transform: scale(.83) rotate(-12deg);
+  }
+  .board :global(.memory-back) svg { transition: transform .13s ease-out; }
+}
+
+/* Reserve the ink line on narrow trays, including long multi-line translations. */
+@media (max-width: 600px) {
+  .board button[data-state] { min-height: 6.1rem; }
+  .board[data-pairs='6'] button[data-state] { min-height: clamp(6.4rem, 12rem - 24vw, 7.2rem); }
+}

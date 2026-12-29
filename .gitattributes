@@ -1,0 +1,2 @@
+# Preserve exact deployed/source bytes in Git; no line-ending conversion.
+* -text

@@ -1,0 +1,168 @@
+.yumi-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  background: #c6e7dc;
+  pointer-events: none;
+}
+
+.yumi-art-backdrop { position: absolute; inset: 0; }
+.yumi-art-backdrop img { object-fit: cover; object-position: center 59%; }
+.yumi-art-bird, .yumi-art-prop { position: absolute; height: auto; max-width: none; }
+.yumi-art-bird { z-index: 1; width: 58%; left: 2%; bottom: 6%; transform-origin: 66% 93%; }
+.yumi-art-prop { z-index: 2; width: 34%; left: 57%; bottom: 3%; transform-origin: 54% 85%; }
+.yumi-art[data-yumi-scene="welcome"] .yumi-art-bird { width: 65%; left: 19%; bottom: 3%; }
+.yumi-art[data-yumi-scene="welcome"] .yumi-art-prop { width: 33%; left: auto; right: -6%; top: -5%; bottom: auto; transform-origin: 90% 12%; }
+.yumi-art[data-yumi-scene="trail"] .yumi-art-prop { width: 30%; left: 58%; bottom: 5%; }
+.yumi-art[data-yumi-scene="reward"] .yumi-art-prop { width: 29%; left: 59%; bottom: 10%; }
+
+.yumi-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .59fr);
+  min-height: clamp(9rem, 20vw, 13.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: var(--surface-warm);
+  box-shadow: var(--card-shadow);
+}
+
+.yumi-cover-copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: .65rem;
+  padding: clamp(1rem, 4.1vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.yumi-cover-copy h1 { font-size: clamp(1.65rem, 5vw, 2.8rem); }
+.yumi-cover-copy p { max-width: 43ch; color: var(--muted); }
+.yumi-cover[data-cover="community"] { background: #f9ead5; }
+.yumi-cover[data-cover="reward"], .yumi-cover[data-cover="trail"] { background: var(--accent-soft); }
+.yumi-cover .yumi-art-bird { width: min(64%, 17rem); }
+.yumi-cover .yumi-art-prop { width: min(37%, 8rem); }
+
+.yumi-inline-feedback { position: relative; padding-inline-end: 4.9rem; min-height: 3.6rem; }
+.feedback.yumi-inline-feedback, .mistake-reveal.yumi-inline-feedback { padding-inline-end: 4.9rem; }
+.yumi-inline-feedback [data-yumi-prop] {
+  position: absolute;
+  width: 3.25rem;
+  height: auto;
+  inset-inline-end: .75rem;
+  inset-block-start: .4rem;
+}
+.yumi-sent { display: flex; align-items: center; gap: .75rem; color: var(--accent-dark); }
+.yumi-sent [data-yumi-prop] { width: 3rem; height: auto; flex: none; }
+
+@keyframes yumi-art-enter {
+  from { transform: translate3d(8%, 17%, 0) scale(.88); opacity: .75; }
+  62% { transform: translate3d(0, -2%, 0) scale(1.015); }
+  to { transform: none; opacity: 1; }
+}
+@keyframes yumi-bird-idle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1); }
+  36% { transform: translate3d(0, -3.5px, 0) rotate(-1.1deg) scaleY(1.016); }
+  72% { transform: translate3d(0, -1.5px, 0) rotate(.75deg) scaleY(1.008); }
+}
+@keyframes yumi-prop-breeze {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  42% { transform: translate3d(0, -2.5px, 0) rotate(-2.5deg); }
+  74% { transform: translate3d(0, -1px, 0) rotate(1.6deg); }
+}
+@keyframes yumi-art-sway {
+  0%, 100% { transform: rotate(0); }
+  46% { transform: rotate(-8deg); }
+  74% { transform: rotate(3deg); }
+}
+@keyframes yumi-art-note {
+  0%, 100% { transform: none; }
+  40% { transform: translate3d(0, -8%, 0) rotate(-8deg); }
+  73% { transform: translate3d(0, 1%, 0) rotate(3deg); }
+}
+@keyframes yumi-art-press {
+  from { transform: scale(1.22) rotate(-9deg); opacity: .45; }
+  68% { transform: scale(.96) rotate(2deg); }
+  to { transform: none; opacity: 1; }
+}
+@keyframes yumi-art-post {
+  from { transform: translate3d(-12%, 11%, 0) rotate(-9deg); opacity: .5; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes yumi-art-card {
+  0%, 100% { transform: none; }
+  52% { transform: translate3d(0, -12%, 0) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yumi-art .yumi-art-bird { animation: yumi-art-enter .76s cubic-bezier(.22,.75,.25,1) backwards; }
+  .yumi-art[data-yumi-scene="journal"]:not([data-beat="true"]) .yumi-art-prop {
+    animation: yumi-art-post .52s cubic-bezier(.22,.75,.25,1) .21s backwards;
+  }
+  .yumi-art[data-yumi-scene="welcome"] .yumi-art-bird {
+    animation: yumi-art-enter .78s ease-out backwards, yumi-bird-idle 1.93s ease-in-out .82s;
+  }
+  .yumi-art[data-yumi-scene="welcome"] .yumi-art-prop {
+    animation: yumi-art-sway 1.3s ease-in-out .14s backwards;
+  }
+  .yumi-art[data-yumi-scene="trail"]:not([data-beat="true"]) .yumi-art-prop,
+  .yumi-art[data-yumi-scene="cards"]:not([data-beat="true"]) .yumi-art-prop,
+  .yumi-art[data-yumi-scene="community"]:not([data-beat="true"]) .yumi-art-prop,
+  .yumi-art[data-yumi-scene="reward"]:not([data-beat="true"]) .yumi-art-prop {
+    animation: yumi-prop-breeze 1.32s ease-in-out .23s;
+  }
+  .yumi-art[data-in-view="false"] .yumi-art-bird,
+  .yumi-art[data-in-view="false"] .yumi-art-prop {
+    animation-play-state: paused;
+  }
+  .yumi-art[data-beat="true"] .yumi-art-prop, .yumi-inline-feedback [data-yumi-prop="notes"] { animation: yumi-art-note 460ms ease-out; }
+  .yumi-art[data-beat="true"][data-yumi-scene="cards"] .yumi-art-prop { animation: yumi-art-card 410ms ease-out; }
+  .yumi-art[data-beat="true"][data-yumi-scene="trail"] .yumi-art-prop { animation: yumi-art-sway 520ms ease-out; }
+  .yumi-art[data-beat="true"][data-yumi-scene="community"] .yumi-art-prop { animation: yumi-art-post 360ms ease-out both; }
+  .yumi-art[data-beat="true"][data-yumi-scene="reward"] .yumi-art-prop,
+  .yumi-inline-feedback [data-yumi-prop="stamp"], .yumi-sent [data-yumi-prop="stamp"] { animation: yumi-art-press 360ms ease-out; }
+  .yumi-sent [data-yumi-prop="letter"] { animation: yumi-art-post 360ms ease-out both; }
+  .yumi-admin-mark { animation: yumi-art-note 380ms ease-out; }
+  .yumi-word-parrot[data-listening="true"] { animation: yumi-art-sway 580ms ease-in-out 2; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .yumi-cover {
+    transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .yumi-cover .yumi-art-bird,
+  .yumi-cover .yumi-art-prop {
+    transition: rotate 200ms cubic-bezier(.22, 1, .36, 1), translate 200ms cubic-bezier(.22, 1, .36, 1), scale 200ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .yumi-cover:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+  .yumi-cover:hover .yumi-art-bird {
+    scale: 1.025;
+    rotate: -1.4deg;
+  }
+  .yumi-cover:hover .yumi-art-prop {
+    translate: 0 -3px;
+    rotate: -5deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yumi-cover,
+  .yumi-art-bird,
+  .yumi-art-prop,
+  .yumi-inline-feedback [data-yumi-prop],
+  .yumi-sent [data-yumi-prop],
+  .yumi-admin-mark,
+  .yumi-word-parrot {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .yumi-cover { grid-template-columns: minmax(0, 1fr); }
+  .yumi-cover > .yumi-art { aspect-ratio: 2.6; grid-row: 1; }
+  .yumi-cover .yumi-art-bird { width: 35%; left: 17%; bottom: 1%; }
+  .yumi-cover .yumi-art-prop { width: 23%; left: 56%; bottom: 1%; }
+}

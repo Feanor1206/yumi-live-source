@@ -1,0 +1,74 @@
+/* Animate the artwork without moving the lesson links or labels. */
+@keyframes atlas-arrive {
+  from { transform: scale(1.055) translateY(-1.4%); }
+  to { transform: none; }
+}
+@keyframes chart-route {
+  from { transform: scaleX(.05); opacity: .12; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes chart-land {
+  from { transform: translateY(-15px) scale(.78); opacity: .65; }
+  58% { transform: translateY(2px) scale(1.07,.92); }
+  78% { transform: translateY(-2px) scale(.99,1.03); }
+  to { transform: none; opacity: 1; }
+}
+@keyframes chart-ring {
+  0% { opacity: 0; transform: scale(.9); }
+  16% { opacity: .92; }
+  100% { opacity: 0; transform: scale(1.22,1.48); }
+}
+@keyframes chart-check {
+  from { transform: scale(.5); opacity: .52; }
+  68% { transform: scale(1.17); }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yumi-map-frame .yumi-map-bg {
+    transform-origin: 50% 60%;
+    animation: atlas-arrive 1.48s cubic-bezier(.19,.65,.23,1) backwards;
+  }
+  .yumi-map-canvas .yumi-map-trail {
+    transform-origin: 10% 50%;
+    animation: chart-route .76s cubic-bezier(.22,.68,.25,1) .08s backwards;
+  }
+  [data-lesson-stop][data-state='available'] [data-lesson-marker] svg {
+    animation: chart-land .62s cubic-bezier(.26,.64,.36,1) .3s backwards;
+  }
+  [data-lesson-stop][data-state='available'] [data-lesson-marker]::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 2px solid #fff9e9;
+    border-radius: inherit;
+    box-shadow: 0 0 0 1px #164536;
+    opacity: 0;
+    pointer-events: none;
+    animation: chart-ring .94s ease-out .68s 2;
+  }
+  [data-lesson-stop][data-state='done'] [data-lesson-marker] svg {
+    animation: chart-check .4s ease-out .12s backwards;
+  }
+  [data-mobile-practice-islands] [data-motion-plate] img,
+  [data-mobile-practice-islands] img[src*='/yumi-islands/'],
+  a img[src*='/yumi-atlas/activity-'] {
+    transition: transform .34s cubic-bezier(.22,.7,.24,1);
+  }
+  [data-mobile-practice-islands] a:focus-visible [data-motion-plate] img,
+  a:focus-visible img[src*='/yumi-atlas/activity-'] {
+    transform: scale(1.035);
+  }
+  [data-mobile-practice-islands] a:focus-visible img[src*='/yumi-islands/'] {
+    transform: translateY(-2px) scale(1.1);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-mobile-practice-islands] a:hover [data-motion-plate] img,
+  a:hover img[src*='/yumi-atlas/activity-'] {
+    transform: scale(1.035);
+  }
+  [data-mobile-practice-islands] a:hover img[src*='/yumi-islands/'] {
+    transform: translateY(-2px) scale(1.1);
+  }
+}

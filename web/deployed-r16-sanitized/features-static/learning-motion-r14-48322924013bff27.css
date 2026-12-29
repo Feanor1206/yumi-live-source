@@ -1,0 +1,94 @@
+/* Yumi motion: one quiet route transition, responsive controls; no per-row entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-fast: 160ms;
+    --motion-panel: 200ms;
+    --motion-enter: 220ms;
+    --motion-hover: 180ms;
+    --motion-tap: 100ms;
+    --motion-stagger: 200ms;
+    --yumi-motion-ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  /* Repeated/query-driven content must be visible at the first frame, not a staggered flash.
+     Preserve deliberate exercise feedback and message/turn animations. */
+  #main-content .panel:not(.yumi-inline-feedback):not(.feedback):not(.assistant-coach-card):not(.assistant-turn):not(.memory-setup):not(.memory-table),
+  #main-content .panel.divide > li,
+  #main-content .review-secondary-stats > div,
+  #main-content .score-grid > div,
+  #main-content .yumi-unit-card,
+  #main-content .yumi-island-stop,
+  #main-content .yumi-hero-content,
+  #main-content .dictionary-form,
+  #main-content [data-yumi-full-reference],
+  #main-content [data-yumi-full-reference] li {
+    animation: none;
+  }
+
+  @keyframes yumi-enter {
+    from { opacity: .94; transform: translate3d(0,4px,0); }
+    to   { opacity: 1; transform: translate3d(0,0,0); }
+  }
+  @keyframes yumi-stagger-in {
+    from { opacity: .96; transform: translate3d(0,3px,0); }
+    to   { opacity: 1; transform: translate3d(0,0,0); }
+  }
+  @keyframes yumi-reveal {
+    from { opacity: .94; transform: translate3d(0,2px,0); }
+    to   { opacity: 1; transform: translate3d(0,0,0); }
+  }
+  @keyframes yumi-r14-menu {
+    from { opacity: .94; transform: translate3d(0,-3px,0) scale(.99); }
+    to   { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  }
+
+  .auth-layout > section { animation: yumi-enter 220ms var(--yumi-motion-ease) both; }
+  .yumi-dropdown { animation: yumi-r14-menu 200ms var(--yumi-motion-ease) both; }
+
+  /* Compositor-only micro-motion. Color and focus indicators update immediately. */
+  .yumi-nav-link,
+  .yumi-locale-pill a,
+  .yumi-user-pill,
+  .yumi-ref-header nav a,
+  .words-segmented button,
+  .assistant-tabs [role="tab"],
+  [data-yumi-full-reference] [role="group"] button {
+    transition: transform 180ms var(--yumi-motion-ease), opacity 180ms var(--yumi-motion-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .yumi-nav-link:hover,
+    .yumi-locale-pill a:hover,
+    .yumi-user-pill:hover,
+    .yumi-ref-header nav a:hover,
+    .words-segmented button:hover:not(:disabled),
+    .assistant-tabs [role="tab"]:hover:not([aria-disabled="true"]),
+    [data-yumi-full-reference] [role="group"] button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+  }
+  .yumi-nav-link:active,
+  .yumi-locale-pill a:active,
+  .yumi-user-pill:active,
+  .yumi-ref-header nav a:active,
+  .words-segmented button:active:not(:disabled),
+  .assistant-tabs [role="tab"]:active:not([aria-disabled="true"]),
+  [data-yumi-full-reference] [role="group"] button:active:not(:disabled) {
+    transition-duration: 100ms;
+    transform: scale(.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yumi-nav-link,
+  .yumi-locale-pill a,
+  .yumi-user-pill,
+  .yumi-ref-header nav a,
+  .words-segmented button,
+  .assistant-tabs [role="tab"],
+  [data-yumi-full-reference] [role="group"] button,
+  .yumi-dropdown,
+  .auth-layout > section {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

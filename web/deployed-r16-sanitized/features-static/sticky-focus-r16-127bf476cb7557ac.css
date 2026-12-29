@@ -1,0 +1,3 @@
+@media(max-width:860px){
+  html:has(.yumi-shell){scroll-padding-block-start:calc(8.5rem + env(safe-area-inset-top))}
+}

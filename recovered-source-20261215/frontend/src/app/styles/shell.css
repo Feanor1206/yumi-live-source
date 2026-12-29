@@ -1,0 +1,642 @@
+/* Public header and sign-in pages */
+.site-header { border-bottom: 1px solid var(--line); background: var(--background); }
+.header-inner { min-height: 4.65rem; padding-block: .45rem; }
+.site-header .line { gap: .38rem; }
+.site-header .button { padding-inline: .8rem; }
+.yumi-brand-light { color: var(--ink); }
+.yumi-brand-light .yumi-brand-word { color: var(--ink); }
+.yumi-brand-light .yumi-brand-sub { color: var(--muted); }
+.locale-switch { display: inline-flex; padding: .15rem; border: 1px solid var(--control-border); border-radius: 999px; background: var(--surface-warm); }
+.locale-switch a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: .18rem .5rem; color: var(--muted); font-size: .82rem; font-weight: 700; border-radius: 999px; text-decoration: none; }
+.locale-switch a[aria-current='true'] { background: var(--accent); color: #fff; }
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(1.4rem, 5vw, 5rem);
+  min-height: calc(100svh - 4.65rem);
+  padding-block: clamp(1.2rem, 5vw, 3rem);
+}
+
+.auth-art { position: relative; min-height: 29rem; align-self: stretch; overflow: hidden; border-radius: 1.55rem; background: #bfe9e9; }
+.auth-art [data-layer="background"] { object-fit: cover; object-position: 60% center; }
+.auth-layout .auth-art[data-yumi-scene="welcome"] .yumi-art-bird { width: min(68%, 26rem); left: 24%; bottom: 3%; }
+.auth-layout > section { max-width: 30rem; padding: clamp(1.3rem, 4vw, 2.7rem); }
+
+@media (max-width: 760px) {
+  .auth-layout { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .auth-art { min-height: 0; aspect-ratio: 2.2; }
+  .auth-art [data-layer="background"] { object-position: 65% 53%; }
+  .auth-layout .auth-art[data-yumi-scene="welcome"] .yumi-art-bird { width: min(47%, 13rem); left: 41%; }
+}
+
+/* Layout after sign-in
+ * Layer order: pet 40, navigation 55, menus 60, skip link 100.
+ */
+.skip-link { z-index: 100; }
+
+.yumi-shell {
+  display: grid;
+  grid-template-columns: clamp(168px, 15vw, 228px) minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--background);
+}
+
+.yumi-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: var(--sidebar-bg);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  z-index: 55;
+}
+
+.yumi-sidebar-top {
+  padding: 24px 18px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.yumi-brand {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  text-decoration: none;
+  color: #ffffff;
+  gap: 2px;
+}
+
+.yumi-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+}
+
+.yumi-brand-word {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 850;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: #fffef9;
+}
+
+.yumi-brand-flower {
+  width: 24px;
+  height: 24px;
+  color: #ef4b42;
+  margin-top: -10px;
+  margin-left: -2px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .25));
+}
+
+.yumi-brand-sub {
+  font-size: .7rem;
+  font-weight: 500;
+  color: rgba(255, 252, 242, .82);
+  letter-spacing: .01em;
+}
+
+.yumi-mobile-utilities { display: none; }
+.yumi-mobile-menu { display: none; }
+
+.yumi-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 13px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.yumi-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  min-height: 44px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .88);
+  transition: background-color var(--motion-fast) ease-out, color var(--motion-fast) ease-out;
+  white-space: nowrap;
+}
+
+.yumi-nav-link:hover {
+  background: rgba(255, 255, 255, .11);
+  color: #ffffff;
+}
+
+.yumi-nav-active {
+  background: var(--sidebar-active);
+  color: var(--ink);
+  font-weight: 750;
+  box-shadow: 0 3px 10px rgba(3, 30, 24, .22);
+}
+
+.yumi-nav-active:hover {
+  background: var(--sidebar-active);
+  color: var(--ink);
+}
+
+.yumi-nav-open {
+  background: rgba(255, 255, 255, .16);
+  color: #ffffff;
+}
+
+.yumi-nav-open:hover {
+  background: rgba(255, 255, 255, .2);
+  color: #ffffff;
+}
+
+.yumi-mobile-chevron {
+  transition: transform 160ms ease-out;
+}
+
+.yumi-mobile-menu > .yumi-nav-link[aria-expanded='true'] .yumi-mobile-chevron {
+  transform: rotate(180deg);
+}
+
+.yumi-sidebar :focus-visible {
+  outline-color: var(--sunlight);
+  outline-offset: 2px;
+}
+
+.yumi-sidebar .yumi-dropdown :focus-visible { outline-color: var(--lagoon-ink); }
+
+.yumi-nav-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.yumi-sidebar-divider {
+  height: 1px;
+  margin: 10px 14px 0;
+  background: rgba(255, 255, 255, .14);
+  position: relative;
+  z-index: 2;
+}
+
+.yumi-sidebar-art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.yumi-sidebar-art::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44%;
+  background: linear-gradient(to bottom, var(--sidebar-bg) 0%, rgba(7, 69, 57, .65) 45%, rgba(7, 69, 57, 0) 100%);
+  z-index: 1;
+}
+
+.yumi-sidebar-art-img {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Main content and toolbar */
+.yumi-stage {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+
+.yumi-topbar {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 60px;
+  padding: 12px 18px 4px;
+  z-index: 55;
+}
+
+.yumi-topbar-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  padding: 10px 16px;
+  pointer-events: none;
+}
+
+.yumi-topbar-overlay > * { pointer-events: auto; }
+
+.yumi-utilities {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yumi-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  color: var(--ink);
+  border: 1px solid rgba(11, 59, 49, .14);
+  box-shadow: var(--pill-shadow);
+  text-decoration: none;
+  transition: transform .12s ease, background-color .15s ease;
+}
+
+.yumi-icon-btn:hover { background: #ffffff; }
+.yumi-icon-18 { width: 17px; height: 17px; }
+
+.yumi-locale-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(11, 59, 49, .14);
+  box-shadow: var(--pill-shadow);
+}
+
+.yumi-locale-pill a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 750;
+  line-height: 1;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.yumi-locale-pill a[aria-current='true'] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.yumi-user-menu-wrap { position: relative; }
+
+.yumi-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  height: 44px;
+  padding: 3px 10px 3px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 59, 49, .14);
+  background: rgba(255, 255, 255, .95);
+  box-shadow: var(--pill-shadow);
+  color: var(--ink);
+}
+
+.yumi-user-pill:hover { background: #ffffff; }
+
+.yumi-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .14);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.yumi-user-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.12;
+  max-width: 96px;
+}
+
+.yumi-user-name {
+  font-size: .74rem;
+  font-weight: 750;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.yumi-user-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: .72rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.yumi-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 160ms ease-out;
+}
+
+.yumi-user-pill[aria-expanded='true'] .yumi-chevron {
+  transform: rotate(180deg);
+}
+
+@keyframes yumi-dropdown-in {
+  from { opacity: 0; transform: translate3d(0, -4px, 0) scale(.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.yumi-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 244px;
+  max-width: min(296px, calc(100vw - 1.5rem));
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 34px rgba(12, 46, 37, .16), 0 2px 6px rgba(12, 46, 37, .06);
+  transform-origin: top right;
+  display: grid;
+  gap: 2px;
+  z-index: 60;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yumi-dropdown {
+    animation: yumi-dropdown-in 160ms ease-out both;
+  }
+}
+
+.yumi-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 4px;
+  border-radius: 11px;
+  background: var(--surface-warm);
+  border: 1px solid rgba(225, 216, 197, .8);
+}
+
+.yumi-dropdown-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: .84rem;
+}
+
+.yumi-dropdown-identity {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.yumi-dropdown-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.yumi-dropdown-name {
+  font-size: .86rem;
+  font-weight: 750;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.yumi-dropdown-xp {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: .72rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.yumi-dropdown-email {
+  font-size: .75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yumi-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: .86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--motion-fast) ease-out;
+}
+
+.yumi-dropdown-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.yumi-dropdown-kbd {
+  margin-inline-start: auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-warm);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.yumi-dropdown-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--line);
+}
+
+.yumi-dropdown-item:hover { background: var(--accent-soft); }
+.yumi-dropdown-item[aria-current='page'] {
+  background: var(--accent-soft);
+  box-shadow: none;
+  font-weight: 750;
+}
+.yumi-dropdown-item[aria-current='page'] .yumi-dropdown-icon { color: var(--accent-dark); }
+.yumi-dropdown-danger { color: var(--danger); }
+.yumi-dropdown-danger .yumi-dropdown-icon { color: var(--danger); }
+.yumi-dropdown-danger:hover { background: var(--error-soft); }
+
+.yumi-stage-home {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-bottom: calc(116px + env(safe-area-inset-bottom));
+}
+.yumi-stage-inner {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: min(100%, 66rem);
+  margin-inline: auto;
+  padding: 12px clamp(16px, 3vw, 32px) calc(116px + env(safe-area-inset-bottom));
+}
+.yumi-guest-main {
+  width: min(calc(100% - 2 * var(--wrap-gutter)), 66rem);
+  margin-inline: auto;
+  padding-bottom: calc(116px + env(safe-area-inset-bottom));
+}
+.yumi-stage-notice { padding: 20px; }
+
+@media (min-width: 1240px) {
+  .yumi-nav-link { min-height: 45px; font-size: .93rem; padding: 8px 15px; }
+}
+
+@media (max-width: 860px) {
+  .yumi-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .yumi-sidebar {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding-top: env(safe-area-inset-top);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    overflow: visible;
+    box-shadow: 0 4px 16px rgba(5, 42, 34, .22);
+  }
+
+  .yumi-sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px 4px;
+  }
+
+  .yumi-brand-word { font-size: 1.25rem; }
+  .yumi-brand-flower { width: 20px; height: 20px; margin-top: -7px; }
+  .yumi-brand-sub { display: none; }
+
+  .yumi-mobile-utilities { display: block; }
+  .yumi-topbar { display: none; }
+  .yumi-sidebar-divider, .yumi-sidebar-art { display: none; }
+
+  .yumi-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px 12px 10px;
+  }
+
+  .yumi-nav > .yumi-nav-link,
+  .yumi-mobile-menu > .yumi-nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 50px;
+    padding: 5px 3px;
+    font-size: .76rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .yumi-nav > .yumi-nav-desktop-link { display: none; }
+  .yumi-mobile-menu { display: block; position: relative; }
+  .yumi-mobile-menu > .yumi-nav-link { width: 100%; height: 100%; }
+  .yumi-mobile-menu .yumi-dropdown { min-width: 212px; max-height: min(28rem, 72dvh); overflow-y: auto; }
+  .yumi-mobile-menu .yumi-dropdown-item { gap: 10px; }
+  .yumi-mobile-menu .yumi-dropdown-item .yumi-nav-icon { color: var(--muted); }
+  .yumi-mobile-menu .yumi-dropdown-item[aria-current='page'] .yumi-nav-icon { color: var(--accent-dark); }
+
+  .yumi-utilities { gap: 6px; }
+  .yumi-user-pill { padding-right: 8px; }
+  .yumi-user-meta { max-width: 72px; }
+
+  #main-content { scroll-margin-top: 8.5rem; }
+}
+
+@media (max-width: 639px) {
+  .yumi-stage-home,
+  .yumi-stage-inner,
+  .yumi-guest-main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 540px) {
+  .site-header .yumi-brand-word { font-size: 1.45rem; }
+  .site-header .yumi-brand-flower { width: 20px; height: 20px; margin-top: -7px; }
+  .site-header .yumi-brand-sub { font-size: .68rem; }
+}
+
+@media (max-width: 440px) {
+  .yumi-user-meta { display: none; }
+  .yumi-user-pill { min-width: 44px; padding: 3px 7px 3px 4px; gap: 4px; }
+}
+
+@media (max-width: 360px) {
+  .yumi-sidebar-top { padding-inline: 10px; }
+  .yumi-utilities { gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yumi-dropdown { animation: none; }
+  .yumi-chevron,
+  .yumi-mobile-chevron,
+  .yumi-dropdown-item { transition: none; }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "progress.xp.awarded.v1.schema.json",
+  "title": "progress.xp.awarded.v1",
+  "description": "NATS subject: evt.progress.xp.awarded. Producer: progress.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "progress"
+    },
+    "type": {
+      "const": "progress.xp.awarded.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "amount",
+        "source",
+        "source_id",
+        "day",
+        "xp_today",
+        "xp_total",
+        "awarded_at"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "session",
+            "contribution",
+            "vote"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "xp_today": {
+          "type": "integer"
+        },
+        "xp_total": {
+          "type": "integer"
+        },
+        "awarded_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

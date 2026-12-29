@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "import-format.schema.json",
+  "title": "Content import/export document",
+  "description": "Upsert by external_id. Concepts are shared between courses; lessons reference concepts by external_id. See docs/domain.md §1 and §8.",
+  "type": "object",
+  "required": ["format_version", "concepts"],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {"const": 1},
+    "note": {"type": "string"},
+    "orthography_variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["variant", "canonical"],
+        "additionalProperties": false,
+        "properties": {
+          "lang": {"const": "bi"},
+          "variant": {"type": "string", "minLength": 1, "maxLength": 60},
+          "canonical": {"type": "string", "minLength": 1, "maxLength": 60}
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["external_id", "kind", "expressions"],
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {"type": "string", "pattern": "^[a-z0-9_.-]{1,100}$"},
+          "kind": {"enum": ["word", "phrase", "sentence"]},
+          "pos": {"type": "string", "maxLength": 20},
+          "level": {"type": "integer", "minimum": 1, "maximum": 10},
+          "gloss_en": {"type": "string", "maxLength": 200},
+          "tags": {"type": "array", "items": {"type": "string", "maxLength": 40}},
+          "status": {"enum": ["draft", "in_review", "published"]},
+          "links": {"type": "array", "description": "external_ids of word concepts contained in this sentence", "items": {"type": "string"}},
+          "expressions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["lang", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "lang": {"enum": ["bi", "vi"]},
+                "text": {"type": "string", "minLength": 1, "maxLength": 300},
+                "is_primary": {"type": "boolean"},
+                "accepted_variants": {"type": "array", "items": {"type": "string", "maxLength": 300}},
+                "tokens": {"type": "array", "items": {"type": "string", "maxLength": 60}},
+                "register": {"enum": ["neutral", "formal", "informal", "regional"]},
+                "notes": {"type": "string", "maxLength": 1000}
+              }
+            }
+          }
+        }
+      }
+    },
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["external_id", "slug", "learner_lang", "target_lang", "title", "units"],
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {"type": "string", "pattern": "^[a-z0-9_.-]{1,100}$"},
+          "slug": {"type": "string", "pattern": "^[a-z0-9-]{3,40}$"},
+          "learner_lang": {"enum": ["bi", "vi"]},
+          "target_lang": {"enum": ["bi", "vi"]},
+          "title": {"$ref": "#/$defs/localized"},
+          "description": {"$ref": "#/$defs/localized"},
+          "status": {"enum": ["draft", "in_review", "published"]},
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["external_id", "position", "title", "lessons"],
+              "additionalProperties": false,
+              "properties": {
+                "external_id": {"type": "string", "pattern": "^[a-z0-9_.-]{1,100}$"},
+                "position": {"type": "integer", "minimum": 1},
+                "title": {"$ref": "#/$defs/localized"},
+                "description": {"$ref": "#/$defs/localized"},
+                "lessons": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["external_id", "position", "title", "items"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "external_id": {"type": "string", "pattern": "^[a-z0-9_.-]{1,100}$"},
+                      "position": {"type": "integer", "minimum": 1},
+                      "title": {"$ref": "#/$defs/localized"},
+                      "tip_markdown": {"$ref": "#/$defs/localized"},
+                      "status": {"enum": ["draft", "in_review", "published"]},
+                      "items": {
+                        "type": "array",
+                        "maxItems": 30,
+                        "items": {
+                          "type": "object",
+                          "required": ["concept", "role"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "concept": {"type": "string", "description": "concept external_id"},
+                            "role": {"enum": ["new", "reinforce"]}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"vi": {"type": "string"}, "en": {"type": "string"}}
+    }
+  }
+}

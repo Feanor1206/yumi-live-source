@@ -1,0 +1,89 @@
+.mark {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  flex: none;
+  inline-size: 1.56rem;
+  aspect-ratio: 1;
+  color: var(--accent);
+  pointer-events: none;
+  transform: rotate(-7deg);
+}
+.mark[data-tide-mark='almost'] { color: #8b5214; }
+.mark[data-tide-mark='incorrect'] { color: var(--danger); }
+.mark[data-pair-seal] { inline-size: 1.2rem; }
+.mark[data-tide-mark] > svg:only-child {
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+.mark:not([data-pair-seal])::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0;
+}
+.landfall {
+  pointer-events: none;
+  display: block;
+  width: min(100%, 19rem);
+  height: auto;
+}
+.check, .returning, .sun, .canoe { transform-box: fill-box; transform-origin: 50% 80%; }
+
+@keyframes press {
+  0% { transform: scale(1.65) rotate(-24deg); opacity: 0; }
+  46% { transform: scale(.88) rotate(-6deg); opacity: 1; }
+  72% { transform: scale(1.04) rotate(-8deg); }
+  to { transform: rotate(-7deg); }
+}
+@keyframes wake {
+  0% { opacity: .6; transform: scale(.9); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+@keyframes confirm {
+  from { transform: scale(.15); opacity: 0; }
+  70% { transform: scale(1.1); }
+  to { transform: none; opacity: 1; }
+}
+@keyframes recover {
+  from { transform: rotate(63deg); opacity: .1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes arrive {
+  from { transform: translateX(-32%); }
+  to { transform: none; }
+}
+@keyframes crest {
+  0% { transform: translateY(1px) rotate(3deg); }
+  28% { transform: translateY(-3px) rotate(-6deg); }
+  55% { transform: translateY(1.5px) rotate(3deg); }
+  76% { transform: translateY(-1px) rotate(-2deg); }
+  to { transform: none; }
+}
+@keyframes daybreak {
+  from { transform: translateY(11px) scale(.8); opacity: .3; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes foam {
+  from { transform: translate(-6px, 1px); }
+  55% { transform: translate(4px, -1px); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .mark[data-tide-mark='correct'] { animation: press .35s ease-out var(--contact, .055s) backwards; }
+  .mark[data-pair-seal] { --contact: .15s; }
+  .mark[data-tide-mark='correct']::after { animation: wake .39s ease-out .2s; }
+  .check { animation: confirm .21s ease-out calc(var(--contact, .055s) + .12s) backwards; }
+  .returning { animation: recover .39s cubic-bezier(.23,.78,.24,1) .06s backwards; }
+  .landfall[data-underway] .sun { animation: daybreak .93s ease-out .15s backwards; }
+  .landfall[data-underway] .voyage { animation: arrive 1.52s cubic-bezier(.21,.58,.33,1) .1s backwards; }
+  .landfall[data-underway] .canoe { animation: crest 1.52s ease-in-out .1s backwards; }
+  .landfall[data-underway] .breaker { animation: foam .9s ease-in-out 2; }
+}
+@media (forced-colors: active) {
+  .landfall { display: none; }
+  .mark { color: CanvasText; }
+}

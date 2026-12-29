@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session.completed.v1.schema.json",
+  "title": "session.completed.v1",
+  "description": "NATS subject: evt.session.completed. Producer: session.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "session"
+    },
+    "type": {
+      "const": "session.completed.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "session_id",
+        "course_id",
+        "lesson_id",
+        "kind",
+        "correct",
+        "almost",
+        "incorrect",
+        "skipped",
+        "total_answered",
+        "accuracy",
+        "perfect",
+        "duration_ms",
+        "started_at",
+        "completed_at",
+        "client_tz",
+        "xp_preview"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "course_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lesson_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "lesson",
+            "review",
+            "practice"
+          ]
+        },
+        "correct": {
+          "type": "integer"
+        },
+        "almost": {
+          "type": "integer"
+        },
+        "incorrect": {
+          "type": "integer"
+        },
+        "skipped": {
+          "type": "integer"
+        },
+        "total_answered": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "perfect": {
+          "type": "boolean"
+        },
+        "duration_ms": {
+          "type": "integer"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "client_tz": {
+          "type": "string"
+        },
+        "xp_preview": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

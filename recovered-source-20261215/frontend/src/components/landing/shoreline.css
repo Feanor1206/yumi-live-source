@@ -1,0 +1,97 @@
+/* Same print at two scales: in the bottom margin of a spread, or between
+   the heading and the book on a narrow sheet. The centre crop holds the surf. */
+.type-hero .surf {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--shore-size);
+  pointer-events: none;
+  --sea-edge: clamp(.6rem, 2vw, 2rem);
+  --swell: 9.4s;
+}
+.surf-art {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: max(100%, calc(var(--shore-size) * 3.62));
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 38% 48% at 48% 39%, #ffc97e 1%, #ffdba78c 48%, transparent 80%),
+    linear-gradient(transparent 0%, #f9d7a9 38%);
+}
+.surf-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.surf-sun {
+  position: absolute;
+  height: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 5%;
+  left: 48.4%;
+  translate: -50% 0;
+  background: linear-gradient(#d34f34, #ee7745 50%, #ffc075);
+  box-shadow: 0 0 0 .42rem #fff2c847, 0 0 3rem .6rem #ffb35b55;
+}
+.surf-control, .surf [data-wave-pause] { display: none; }
+.surf-breaker, .surf-lip, .surf-spray { transform-origin: 890px 201px; }
+.surf-swash { transform-origin: 700px 210px; }
+.surf-reef { transform-origin: 183px 205px; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .surf[data-live-shore] .surf-control, .surf[data-live-shore] [data-wave-pause] {
+    position: absolute;
+    z-index: 2;
+    bottom: var(--sea-edge);
+    right: var(--sea-edge);
+    display: grid;
+    place-items: center;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .surf-control {
+    border: 1px solid #fff9e9;
+    color: #fff9e9;
+    background: #153e37;
+    box-shadow: 0 2px 6px #17433935;
+  }
+  .surf[data-live-shore] [data-wave-pause] { z-index: 3; opacity: 0; pointer-events: auto; cursor: pointer; }
+  .surf [data-wave-pause]:focus-visible + .surf-control { outline: 3px solid #112f2a; outline-offset: 2px; }
+  .surf [data-wave-pause]:hover + .surf-control { background: #286350; }
+  .surf [data-wave-pause]:checked + .surf-control path:last-child,
+  .surf [data-wave-pause]:not(:checked) + .surf-control path:first-child { display: none; }
+  .surf[data-live-shore] .surf-terns { animation: surf-flight 5s ease-out backwards; }
+  .surf[data-live-shore] .surf-glitter { animation: surf-sparkle 4.7s ease-in-out alternate infinite; }
+  .surf[data-live-shore] .surf-reef { animation: surf-bank 7.3s ease-in-out -1.6s infinite; }
+  .surf [data-wave-pause]:not(:checked) ~ .surf-art * { animation-play-state: paused; }
+}
+@keyframes surf-flight { from { transform: translate(78px, 14px); opacity: .56; } }
+@keyframes surf-sparkle { from { opacity: .78; } to { transform: translate(-9px, 1px); opacity: .96; } }
+@keyframes surf-bank {
+  0%,100% { transform: translate(-12px, -3px) scaleY(.92); }
+  39% { transform: translate(13px, 7px) scaleY(1.04); }
+  76% { transform: translate(20px, 12px) scaleY(.8); }
+}
+.surf-liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.surf[data-live-shore] .surf-liquid { opacity: 1; transition: opacity .24s ease-out; }
+.surf[data-live-shore] :is(.surf-breaker, .surf-swash, .surf-whitewater) { opacity: 0; transition: opacity .18s ease-out; }
+@media (min-width: 851px) {
+  .surf-headlands { transform-origin: 0 118px; transform: scaleY(.58); }
+}
+@media (max-width: 850px) {
+  .type-hero .surf { position: relative; inset: auto; }
+  .surf-art {
+    width: max(100vw, calc(var(--shore-size) * 3.62));
+    mask-image: linear-gradient(#000 94%, transparent);
+  }
+  .surf[data-live-shore] .surf-control, .surf[data-live-shore] [data-wave-pause] { right: 0; }
+}
+@media (forced-colors: active) {
+  .type-hero .surf { display: none; }
+}

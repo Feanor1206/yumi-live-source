@@ -1,0 +1,498 @@
+/* Yumi has seven poses.
+ * Animate transforms and opacity so the artwork stays in place.
+ * Show a static pose when the reader requests reduced motion.
+ * Keep looping animations inside prefers-reduced-motion: no-preference. */
+
+:where(.yumi-char) {
+  width: 100%;
+  height: 100%;
+}
+
+.yumi-char {
+  position: relative;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The outer element follows the pointer through its inline transform. */
+.yumi-char-rig {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 88%;
+}
+
+/* Animate the inner layer separately so the pointer can move the outer one. */
+.yumi-char-motion {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92%;
+}
+
+.yumi-char-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 4px 6px rgba(14, 58, 46, 0.2));
+}
+
+/* Decode the next sprite without disturbing the current one. */
+.yumi-char-buffer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Speech marks beside the beak */
+.yumi-char-chirp {
+  position: absolute;
+  top: 10%;
+  right: -7px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translate3d(-4px, 3px, 0) scale(0.72);
+  transform-origin: 18% 72%;
+  pointer-events: none;
+}
+
+.yumi-char-chirp svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Celebration sparkles */
+.yumi-char-sparkles {
+  position: absolute;
+  inset: -4px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yumi-char-sparkle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  clip-path: polygon(
+    50% 0%,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0% 50%,
+    37% 37%
+  );
+  pointer-events: none;
+}
+
+.yumi-char-sparkle-1 {
+  top: 2px;
+  right: 4px;
+  background: var(--sunlight);
+}
+
+.yumi-char-sparkle-2 {
+  top: 18%;
+  left: -2px;
+  width: 7px;
+  height: 7px;
+  background: var(--coral);
+}
+
+/* Sleep indicators */
+.yumi-char-zzz {
+  position: absolute;
+  top: -12px;
+  right: -2px;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yumi-char-z {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow:
+    0 1px 0 rgba(255, 253, 247, 0.95),
+    0 0 6px rgba(255, 253, 247, 0.9);
+  pointer-events: none;
+}
+
+.yumi-char-z-1 {
+  left: 2px;
+  bottom: 2px;
+  font-size: 0.68rem;
+  color: var(--accent);
+}
+
+.yumi-char-z-2 {
+  left: 11px;
+  bottom: 11px;
+  font-size: 0.84rem;
+  color: var(--accent-dark);
+}
+
+.yumi-char-z-3 {
+  left: 19px;
+  bottom: 21px;
+  font-size: 0.92rem;
+  color: var(--lagoon-ink);
+}
+
+/* Static poses also apply when motion is reduced. */
+.yumi-char[data-activity='flying'] .yumi-char-motion {
+  transform: translate3d(0, -4px, 0) scale(1.03);
+}
+
+.yumi-char[data-expression='curious'] .yumi-char-motion {
+  transform: rotate(3deg);
+}
+
+.yumi-char[data-expression='listening'] .yumi-char-motion {
+  transform: rotate(-3deg);
+}
+
+.yumi-char[data-expression='shy'] .yumi-char-motion {
+  transform: translate3d(0, 2px, 0) scale(0.98);
+}
+
+.yumi-char[data-talking='true'] .yumi-char-chirp {
+  opacity: 0.96;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.yumi-char[data-activity='petted'] .yumi-char-sparkles,
+.yumi-char[data-activity='celebrating'] .yumi-char-sparkles {
+  opacity: 1;
+}
+
+.yumi-char[data-expression='sleepy'] .yumi-char-motion,
+.yumi-char[data-activity='sleeping'] .yumi-char-motion {
+  transform: translate3d(0, 2px, 0) scale(1.02, 0.965);
+}
+
+.yumi-char[data-expression='sleepy'] .yumi-char-chirp,
+.yumi-char[data-activity='sleeping'] .yumi-char-chirp {
+  opacity: 0;
+}
+
+.yumi-char[data-expression='sleepy'] .yumi-char-zzz,
+.yumi-char[data-activity='sleeping'] .yumi-char-zzz {
+  opacity: 1;
+}
+
+.yumi-char[data-expression='sleepy'] .yumi-char-z-1,
+.yumi-char[data-activity='sleeping'] .yumi-char-z-1 {
+  opacity: 0.95;
+}
+
+.yumi-char[data-expression='sleepy'] .yumi-char-z-2,
+.yumi-char[data-activity='sleeping'] .yumi-char-z-2 {
+  opacity: 0.82;
+}
+
+.yumi-char[data-expression='sleepy'] .yumi-char-z-3,
+.yumi-char[data-activity='sleeping'] .yumi-char-z-3 {
+  opacity: 0.68;
+}
+
+/* Animate only when the viewer allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .yumi-char-rig {
+    transition: transform 140ms ease-out;
+  }
+
+  .yumi-char-motion {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .yumi-char-img {
+    transform-origin: 50% 60%;
+    transition: transform 70ms ease-out;
+  }
+
+  .yumi-char[data-blinking='true'] .yumi-char-img {
+    transform: scaleY(0.96);
+  }
+
+  .yumi-char-chirp,
+  .yumi-char-sparkles,
+  .yumi-char-zzz {
+    transition: opacity 160ms ease-out, transform 180ms ease-out;
+  }
+
+  @keyframes yumi-char-breathe {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1, 1) rotate(-0.8deg);
+    }
+    50% {
+      transform: translate3d(0, -1px, 0) scale(1.025, 0.98) rotate(1.1deg);
+    }
+  }
+
+  @keyframes yumi-char-talk-bounce {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+    }
+    35% {
+      transform: translate3d(0, -3.5px, 0) scale(0.98, 1.04) rotate(2.4deg);
+    }
+    70% {
+      transform: translate3d(0, 1px, 0) scale(1.03, 0.97) rotate(-1.6deg);
+    }
+  }
+
+  @keyframes yumi-char-walk-waddle {
+    0% {
+      transform: translate3d(0, -4.5px, 0) rotate(-7deg) scale(0.98, 1.03);
+    }
+    25% {
+      transform: translate3d(0, 1.5px, 0) rotate(0deg) scale(1.04, 0.95);
+    }
+    50% {
+      transform: translate3d(0, -4.5px, 0) rotate(7deg) scale(0.98, 1.03);
+    }
+    75% {
+      transform: translate3d(0, 1.5px, 0) rotate(0deg) scale(1.04, 0.95);
+    }
+    100% {
+      transform: translate3d(0, -4.5px, 0) rotate(-7deg) scale(0.98, 1.03);
+    }
+  }
+
+  @keyframes yumi-char-fly-glide {
+    from {
+      transform: translate3d(0, -6px, 0) scale(1.04, 0.97) rotate(-2.5deg);
+    }
+    to {
+      transform: translate3d(0, -1px, 0) scale(0.98, 1.04) rotate(2.5deg);
+    }
+  }
+
+  @keyframes yumi-char-pet-bounce {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+    }
+    35% {
+      transform: translate3d(0, -5px, 0) scale(0.96, 1.055) rotate(-4deg);
+    }
+    70% {
+      transform: translate3d(0, 1.5px, 0) scale(1.05, 0.95) rotate(3.5deg);
+    }
+  }
+
+  @keyframes yumi-char-celebrate-bounce {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+    }
+    30% {
+      transform: translate3d(0, -8px, 0) scale(0.95, 1.07) rotate(-5.5deg);
+    }
+    60% {
+      transform: translate3d(0, -4px, 0) scale(1.04, 0.98) rotate(5.5deg);
+    }
+    82% {
+      transform: translate3d(0, 2px, 0) scale(1.06, 0.94) rotate(0deg);
+    }
+  }
+
+  /* Cover Yumi’s eyes while the learner types a password. */
+  @keyframes yumi-char-shy-sway {
+    0%, 100% {
+      transform: translate3d(0, 2px, 0) scale(0.98, 0.99) rotate(-2deg);
+    }
+    50% {
+      transform: translate3d(0, 2px, 0) scale(1, 0.97) rotate(2deg);
+    }
+  }
+
+  @keyframes yumi-char-sleep-breathe {
+    0%, 100% {
+      transform: translate3d(0, 2px, 0) scale(1.015, 0.965);
+    }
+    50% {
+      transform: translate3d(0, 1px, 0) scale(1.045, 0.99);
+    }
+  }
+
+  @keyframes yumi-char-chirp-pop {
+    0%, 100% {
+      opacity: 0.72;
+      transform: translate3d(-1px, 1px, 0) scale(0.92);
+    }
+    50% {
+      opacity: 1;
+      transform: translate3d(2px, -2px, 0) scale(1.08);
+    }
+  }
+
+  @keyframes yumi-char-sparkle-twinkle {
+    from {
+      opacity: 0.45;
+      transform: scale(0.75) rotate(-12deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.18) rotate(18deg);
+    }
+  }
+
+  @keyframes yumi-char-z-float {
+    0% {
+      opacity: 0;
+      transform: translate3d(-3px, 7px, 0) scale(0.74);
+    }
+    25% {
+      opacity: 0.96;
+    }
+    75% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(3px, -11px, 0) scale(1.12);
+    }
+  }
+
+  .yumi-char[data-activity='perched'] .yumi-char-motion {
+    animation: yumi-char-breathe 3.4s ease-in-out infinite;
+  }
+
+  .yumi-char[data-activity='perched'][data-expression='shy'] .yumi-char-motion {
+    animation: yumi-char-shy-sway 2.8s ease-in-out infinite;
+  }
+
+  /* Keep the shy pose still while Yumi talks. */
+  .yumi-char[data-activity='perched'][data-talking='true']:not([data-expression='shy']) .yumi-char-motion {
+    animation: yumi-char-talk-bounce 420ms ease-in-out infinite;
+  }
+
+  .yumi-char[data-activity='walking'] .yumi-char-motion {
+    animation: yumi-char-walk-waddle 420ms ease-in-out infinite;
+  }
+
+  .yumi-char[data-activity='flying'] .yumi-char-motion {
+    animation: yumi-char-fly-glide 320ms ease-in-out infinite alternate;
+  }
+
+  .yumi-char[data-activity='petted'] .yumi-char-motion {
+    animation: yumi-char-pet-bounce 560ms ease-in-out infinite;
+  }
+
+  .yumi-char[data-activity='celebrating'] .yumi-char-motion {
+    animation: yumi-char-celebrate-bounce 480ms ease-in-out infinite;
+  }
+
+  .yumi-char[data-talking='true']:not([data-activity='sleeping']):not([data-expression='sleepy']) .yumi-char-chirp {
+    animation: yumi-char-chirp-pop 640ms ease-in-out infinite;
+  }
+
+  .yumi-char[data-activity='petted'] .yumi-char-sparkle-1,
+  .yumi-char[data-activity='celebrating'] .yumi-char-sparkle-1 {
+    animation: yumi-char-sparkle-twinkle 520ms ease-in-out infinite alternate;
+  }
+
+  .yumi-char[data-activity='petted'] .yumi-char-sparkle-2,
+  .yumi-char[data-activity='celebrating'] .yumi-char-sparkle-2 {
+    animation: yumi-char-sparkle-twinkle 520ms ease-in-out 240ms infinite alternate;
+  }
+
+  .yumi-char[data-expression='sleepy'] .yumi-char-motion,
+  .yumi-char[data-activity='sleeping'] .yumi-char-motion {
+    animation: yumi-char-sleep-breathe 4.2s ease-in-out infinite;
+  }
+
+  .yumi-char[data-expression='sleepy'] .yumi-char-z,
+  .yumi-char[data-activity='sleeping'] .yumi-char-z {
+    animation: yumi-char-z-float 2.6s ease-in-out infinite both;
+  }
+
+  .yumi-char[data-expression='sleepy'] .yumi-char-z-1,
+  .yumi-char[data-activity='sleeping'] .yumi-char-z-1 {
+    animation-delay: 0s;
+  }
+
+  .yumi-char[data-expression='sleepy'] .yumi-char-z-2,
+  .yumi-char[data-activity='sleeping'] .yumi-char-z-2 {
+    animation-delay: -0.85s;
+  }
+
+  .yumi-char[data-expression='sleepy'] .yumi-char-z-3,
+  .yumi-char[data-activity='sleeping'] .yumi-char-z-3 {
+    animation-delay: -1.7s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yumi-char-rig,
+  .yumi-char-motion,
+  .yumi-char-img,
+  .yumi-char-chirp,
+  .yumi-char-sparkles,
+  .yumi-char-zzz {
+    transition: none;
+  }
+
+  .yumi-char-motion,
+  .yumi-char-chirp,
+  .yumi-char-sparkle,
+  .yumi-char-z {
+    animation: none;
+  }
+}
+
+.yumi-char-flight-wing { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .yumi-char[data-flap="true"] .yumi-char-img {
+    clip-path: polygon(0 0, 78% 0, 78% 25%, 74% 35%, 74% 43%, 70% 51%, 70% 62%, 75% 70%, 100% 75%, 100% 100%, 0 100%);
+  }
+
+  /* The outer wing pivots independently of the body. */
+  .yumi-char-flight-wing {
+    position: absolute;
+    display: block;
+    inset: 0;
+    background: url('/images/yumi-art/yumi-flying.webp') center / contain no-repeat;
+    clip-path: polygon(76% 0, 100% 0, 100% 75%, 73% 70%, 68% 62%, 68% 51%, 72% 43%, 72% 35%, 76% 25%);
+    transform-origin: 72% 53%;
+    animation: yumi-wing-beat 300ms ease-in-out infinite;
+  }
+
+  .yumi-char[data-activity='perched'][data-expression='listening'][data-talking='false'] .yumi-char-motion {
+    animation: yumi-listening-tilt 2.3s ease-in-out infinite;
+  }
+
+  @keyframes yumi-wing-beat {
+    0%, 100% { transform: rotate(-4deg) scaleY(1.035); }
+    50% { transform: rotate(14deg) scaleY(.9); }
+  }
+
+  @keyframes yumi-listening-tilt {
+    0%, 100% { transform: rotate(-4deg); }
+    28%, 60% { transform: translateY(1px) rotate(3.5deg); }
+    43% { transform: rotate(-2deg); }
+  }
+}

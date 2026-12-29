@@ -1,0 +1,360 @@
+@import "./illustration-motion.css";
+
+/* Shared interactions */
+:root {
+  --ease-spring: cubic-bezier(.22, 1, .36, 1);
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+  --motion-tap: 110ms;
+  --motion-hover: 160ms;
+  --motion-stagger: 220ms;
+}
+
+@keyframes yumi-stagger-in {
+  from {
+    opacity: .01;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yumi-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yumi-day-pop {
+  from {
+    opacity: .4;
+    transform: scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes yumi-card-settle {
+  0% { transform: scale(.96); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes yumi-correct-pop {
+  0% { transform: scale(.97); }
+  55% { transform: scale(1.024); }
+  100% { transform: scale(1); }
+}
+
+@keyframes yumi-incorrect-nudge {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  22% { transform: translate3d(-5px, 0, 0); }
+  50% { transform: translate3d(4px, 0, 0); }
+  78% { transform: translate3d(-2px, 0, 0); }
+}
+
+@keyframes yumi-flame-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: .94; }
+  45% { transform: scale(1.075) rotate(-2.5deg); opacity: 1; }
+  75% { transform: scale(1.03) rotate(1.8deg); opacity: .97; }
+}
+
+@keyframes yumi-stamp-pop {
+  0% { opacity: .01; transform: scale(1.2) rotate(-8deg); }
+  65% { opacity: 1; transform: scale(.96) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes yumi-audio-bounce {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Use transforms on large cards to avoid repainting the entire surface. */
+  a.lesson-card,
+  .lesson-card:not(.lesson-locked),
+  .yumi-explore-card,
+  .yumi-explore-arrow,
+  .yumi-island-stop,
+  .yumi-practice-item {
+    transition: transform var(--motion-hover) ease-out;
+  }
+
+  /* Buttons and chips */
+  .button,
+  .yumi-btn,
+  .choice,
+  .yumi-nav-link,
+  .yumi-user-pill,
+  .yumi-icon-btn,
+  .concept-action-chip,
+  .yumi-word-flip-btn,
+  .lesson-ask-link,
+  .yumi-passport-link,
+  .game-navigation a,
+  .assistant-tabs [role='tab'],
+  .yumi-audio-btn,
+  .assistant-audio-btn,
+  .cloze-audio-btn,
+  .recall-audio-btn,
+  .memory-size label,
+  .recall-options label,
+  .recall-confidence label,
+  .words-segmented button,
+  .cloze-mode-switch button {
+    transition:
+      transform var(--motion-hover) ease-out,
+      background-color var(--motion-fast) ease-out,
+      border-color var(--motion-fast) ease-out,
+      color var(--motion-fast) ease-out;
+  }
+
+  /* Stagger the first six items by 30 ms. */
+  .panel:not(.yumi-inline-feedback),
+  .yumi-unit-card,
+  .score-grid > div,
+  .review-secondary-stats > div,
+  .panel.divide > li:nth-child(-n + 6),
+  .yumi-island-stop,
+  .assistant-turn,
+  .assistant-coach-card,
+  .memory-setup,
+  .memory-table {
+    animation: yumi-stagger-in var(--motion-stagger) ease-out backwards;
+  }
+
+  /* The Web Animations API already handles lesson and result transitions. */
+  .player-shell > form.panel,
+  .player-shell .score-grid > div {
+    animation: none;
+  }
+
+  .yumi-unit-card:nth-child(2),
+  .score-grid > div:nth-child(2),
+  .review-secondary-stats > div:nth-child(2),
+  .panel.divide > li:nth-child(2),
+  .yumi-island-stop:nth-child(2),
+  .assistant-coach-card:nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  .yumi-unit-card:nth-child(3),
+  .score-grid > div:nth-child(3),
+  .review-secondary-stats > div:nth-child(3),
+  .panel.divide > li:nth-child(3),
+  .yumi-island-stop:nth-child(3),
+  .assistant-coach-card:nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  .yumi-unit-card:nth-child(4),
+  .review-secondary-stats > div:nth-child(4),
+  .panel.divide > li:nth-child(4),
+  .yumi-island-stop:nth-child(4),
+  .assistant-coach-card:nth-child(4) {
+    animation-delay: 90ms;
+  }
+
+  .yumi-unit-card:nth-child(5),
+  .review-secondary-stats > div:nth-child(5),
+  .panel.divide > li:nth-child(5),
+  .yumi-island-stop:nth-child(5),
+  .assistant-coach-card:nth-child(5) {
+    animation-delay: 120ms;
+  }
+
+  .yumi-unit-card:nth-child(n + 6),
+  .review-secondary-stats > div:nth-child(n + 6),
+  .panel.divide > li:nth-child(6),
+  .yumi-island-stop:nth-child(n + 6),
+  .assistant-coach-card:nth-child(n + 6) {
+    animation-delay: 150ms;
+  }
+
+  /* Reveal the meaning and nod after 180 ms. */
+  .yumi-word-meaning {
+    animation: yumi-reveal 180ms ease-out both;
+  }
+
+  .yumi-word-parrot {
+    transform-origin: 50% 85%;
+    transition: transform 180ms ease-out;
+  }
+
+  .yumi-word-parrot[data-revealed='true'] {
+    transform: translate3d(0, -2px, 0) rotate(-3deg);
+  }
+
+  /* Mark a day complete */
+  .yumi-day-done {
+    animation: yumi-day-pop 180ms ease-out backwards;
+  }
+
+  /* Keep feedback under 200 ms. JavaScript animates .yumi-inline-feedback separately. */
+  .choice[data-state='correct'],
+  .feedback:not(.yumi-inline-feedback)[data-verdict='correct'],
+  .cloze-blank[data-state='correct'],
+  .compound-option[data-correct='true'] {
+    animation: yumi-correct-pop 190ms ease-out;
+  }
+
+  .choice[data-state='incorrect'],
+  .feedback:not(.yumi-inline-feedback)[data-verdict='incorrect'],
+  .cloze-blank[data-state='incorrect'] {
+    animation: yumi-incorrect-nudge 190ms ease-out;
+  }
+
+  .memory-board .memory-card[data-state='matched'] {
+    animation: yumi-card-settle 200ms ease-out 120ms both;
+  }
+
+  /* Animate once so the reader can concentrate on the text. */
+  .yumi-streak-flame {
+    transform-origin: 50% 80%;
+    animation: yumi-flame-pulse 2.8s ease-in-out;
+  }
+
+  .yumi-streak-card:has(.yumi-day-done) .yumi-streak-flame {
+    animation-duration: 2.1s;
+  }
+
+  .yumi-streak-card[data-in-view='false'] .yumi-streak-flame {
+    animation-play-state: paused;
+  }
+
+  /* Passport stamps */
+  .passport-stamps .passport-stop[data-earned='true'] .passport-stamp {
+    animation: yumi-stamp-pop 280ms ease-out backwards;
+  }
+
+  /* Active audio buttons */
+  .yumi-audio-btn[aria-pressed='true'],
+  .assistant-audio-btn[aria-pressed='true'],
+  .cloze-audio-btn[aria-pressed='true'],
+  .recall-audio-btn[aria-pressed='true'] {
+    animation: yumi-audio-bounce 920ms ease-in-out infinite;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:disabled):not([aria-disabled='true']),
+  .yumi-btn:hover:not(:disabled):not([aria-disabled='true']),
+  .yumi-practice-item:hover:not(:disabled):not([aria-disabled='true']),
+  a.lesson-card:hover:not([aria-disabled='true']),
+  .choice:hover:not(:disabled):not([aria-disabled='true']),
+  .yumi-nav-link:hover,
+  .yumi-user-pill:hover,
+  .yumi-icon-btn:hover,
+  .concept-action-chip:hover:not(:disabled),
+  .yumi-word-flip-btn:hover,
+  .lesson-ask-link:hover,
+  .yumi-passport-link:hover,
+  .yumi-audio-btn:hover,
+  .assistant-audio-btn:hover,
+  .cloze-audio-btn:hover,
+  .recall-audio-btn:hover,
+  .yumi-explore-card:hover,
+  .yumi-island-stop:hover:enabled,
+  .memory-size label:hover,
+  .recall-options label:hover,
+  .recall-confidence label:hover,
+  .words-segmented button:hover:not(:disabled),
+  .cloze-mode-switch button:hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .yumi-explore-card:hover .yumi-explore-arrow {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active:not(:disabled):not([aria-disabled='true']),
+  .yumi-btn:active:not(:disabled):not([aria-disabled='true']),
+  .yumi-practice-item:active:not(:disabled):not([aria-disabled='true']),
+  a.lesson-card:active:not([aria-disabled='true']),
+  .choice:active:not(:disabled):not([aria-disabled='true']),
+  .yumi-nav-link:active,
+  .yumi-user-pill:active,
+  .yumi-icon-btn:active,
+  .concept-action-chip:active:not(:disabled),
+  .yumi-word-flip-btn:active,
+  .lesson-ask-link:active,
+  .yumi-passport-link:active,
+  .game-navigation a:active,
+  .assistant-tabs [role='tab']:active,
+  .yumi-audio-btn:active,
+  .assistant-audio-btn:active,
+  .cloze-audio-btn:active,
+  .recall-audio-btn:active,
+  .yumi-explore-card:active,
+  .yumi-island-stop:active:enabled,
+  .memory-size label:active,
+  .recall-options label:active,
+  .recall-confidence label:active,
+  .words-segmented button:active:not(:disabled),
+  .cloze-mode-switch button:active:not(:disabled) {
+    transform: scale(.97);
+    transition-duration: var(--motion-tap);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .yumi-unit-card,
+  .score-grid > div,
+  .review-secondary-stats > div,
+  .panel.divide > li,
+  .yumi-word-meaning,
+  .yumi-word-parrot,
+  .yumi-day-done,
+  .yumi-island-stop,
+  .assistant-turn,
+  .assistant-coach-card,
+  .memory-setup,
+  .memory-table,
+  .memory-board .memory-card[data-state='matched'],
+  .choice,
+  .feedback,
+  .cloze-blank,
+  .compound-option,
+  .yumi-streak-flame,
+  .passport-stamp,
+  .passport-stamps .passport-stop[data-earned='true'] .passport-stamp,
+  .yumi-audio-btn,
+  .assistant-audio-btn,
+  .cloze-audio-btn,
+  .recall-audio-btn,
+  .button,
+  .yumi-btn,
+  .yumi-practice-item,
+  .lesson-card,
+  .yumi-nav-link,
+  .yumi-user-pill,
+  .yumi-icon-btn,
+  .concept-action-chip,
+  .yumi-word-flip-btn,
+  .lesson-ask-link,
+  .yumi-passport-link,
+  .game-navigation a,
+  .assistant-tabs [role='tab'],
+  .yumi-explore-card,
+  .yumi-explore-arrow,
+  .memory-size label,
+  .recall-options label,
+  .recall-confidence label,
+  .words-segmented button,
+  .cloze-mode-switch button {
+    animation: none;
+    transition: none;
+  }
+}

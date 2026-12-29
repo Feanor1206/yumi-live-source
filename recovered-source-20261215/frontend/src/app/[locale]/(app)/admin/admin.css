@@ -1,0 +1,23 @@
+.admin-localized-fieldset legend {
+  margin-block-end: .45rem;
+}
+
+.admin-concept-row {
+  gap: .5rem .85rem;
+}
+
+.admin-concept-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  min-width: 0;
+}
+
+.admin-concept-link {
+  min-width: 44px;
+}
+
+.admin-concept-meta {
+  flex-shrink: 0;
+}

@@ -1,0 +1,147 @@
+.desk {
+  container: practice / inline-size;
+  min-width: 0;
+}
+
+.sheet {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  color: #173d33;
+  border-radius: 1rem;
+  --gutter: clamp(.8rem, 5cqi, 1.2rem);
+}
+
+.review,
+.weak {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .9rem var(--gutter);
+  text-align: start;
+}
+
+.review {
+  min-height: 4.45rem;
+  margin: -1px -1px 0;
+  border-radius: 1rem 1rem 0 0;
+  background: #164536;
+  color: #fffdf7;
+  text-decoration: none;
+}
+
+.review > svg:first-child {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: #f2c587;
+}
+
+.reviewCopy,
+.weakCopy {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  gap: .17rem;
+  flex-direction: column;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.reviewCopy strong {
+  font: 700 1.35rem/1.1 var(--font-display);
+}
+
+.reviewCopy span { color: #dbebdd; font-size: .83rem; }
+.sheet svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.review > svg:last-child { width: 1.55rem; height: 1.55rem; }
+
+.weak {
+  width: 100%;
+  min-height: 3.4rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding-block: .72rem;
+}
+
+.weak:disabled { cursor: default; opacity: 1; }
+.weak > svg:first-child { color: #8d492a; }
+.weakCopy strong { font-size: .98rem; font-weight: 740; }
+.weakCopy span { font-size: .84rem; color: #455e54; text-wrap: pretty; }
+
+.error {
+  margin: 0 var(--gutter) .85rem;
+  color: var(--danger);
+  font-size: .875rem;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block: .25rem;
+  border-top: 1px solid #ded8c8;
+  margin-inline: var(--gutter);
+}
+
+.tools a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.875rem;
+  padding-block: .35rem;
+  min-width: 0;
+  color: #174b40;
+  font: 670 .9rem/1.3 var(--font-body);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tools svg { width: 1.14rem; height: 1.14rem; color: #2b7266; }
+.tools .games { grid-column: 1 / -1; }
+.tools .games svg { color: #a44c2c; }
+
+.sheet .review:hover { background: #0d382d; color: #fffdf7; }
+.tools a:hover, .weak:enabled:hover strong { color: #8e3e24; text-decoration: underline; text-underline-offset: .22em; }
+.sheet :is(a, button):focus-visible { outline: 3px solid #99502d; outline-offset: -3px; }
+.sheet .review:focus-visible { outline-color: #ffda9d; outline-offset: -6px; }
+
+@container practice (min-width: 19.5rem) {
+  .tools { grid-template-columns: .87fr 1.12fr 1.12fr; }
+  .tools .games {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: .18rem;
+    margin-block: .4rem;
+    border-right: 1px solid #ded8c8;
+    padding-right: .75rem;
+    text-align: center;
+  }
+  .tools .games svg { width: 1.8rem; height: 1.8rem; }
+  .tools a:not(.games) { padding-inline-start: .65rem; }
+}
+
+@container practice (min-width: 19.5rem) and (max-width: 23rem) {
+  .tools { grid-template-columns: .72fr 1.1fr 1.18fr; }
+  .tools a { gap: .36rem; font-size: .86rem; }
+  .tools .games { padding-right: .4rem; }
+  .tools a:not(.games) { padding-inline-start: .45rem; }
+}
+
+@container practice (min-width: 26rem) {
+  .reviewCopy { flex-direction: row; align-items: center; gap: 1rem; }
+  .reviewCopy span { border-left: 1px solid #ffffff50; padding-left: 1rem; }
+  .weakCopy { gap: .1rem; }
+  .tools a { font-size: .94rem; }
+  .tools a:not(.games) { padding-inline-start: 1rem; }
+}
+
+@container practice (max-width: 16.5rem) {
+  .tools a { flex-direction: column; justify-content: center; gap: .12rem; text-align: center; font-size: .85rem; }
+  .weak { gap: .5rem; }
+  .review { gap: .5rem; }
+  .review > svg:first-child { width: 1.55rem; height: 1.55rem; }
+}

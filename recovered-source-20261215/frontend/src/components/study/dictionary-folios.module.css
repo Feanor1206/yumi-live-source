@@ -1,0 +1,49 @@
+.guide { container-type: inline-size; }
+.strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.folio {
+  --folio-paper: #e0e9cc;
+  --folio-ink: #264737;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 7rem;
+  padding: .6rem .72rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--folio-ink) 45%, var(--folio-paper));
+  border-radius: .35rem;
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  text-align: start;
+}
+.folio[data-term='tankyu tumas'] { --folio-paper: #f4d4c1; --folio-ink: #69342d; }
+.folio[data-term='wota'] { --folio-paper: #c4e3e1; --folio-ink: #174e56; }
+.folio[data-term='kakae'] { --folio-paper: #f0dda8; --folio-ink: #584316; }
+.folio:focus-visible { outline-offset: 2px; }
+.serial { align-self: flex-start; font: 650 .64rem/1.2 ui-monospace, monospace; letter-spacing: .05em; }
+.print {
+  position: absolute;
+  z-index: -1;
+  top: 4%;
+  right: 3%;
+  width: 62%;
+  height: 73%;
+  pointer-events: none;
+}
+.footer { display: flex; align-items: flex-end; justify-content: space-between; gap: .3rem; }
+.footer strong { font: 750 clamp(.93rem, 1.25vw, 1.2rem)/1.16 var(--font-display); overflow-wrap: anywhere; }
+.footer svg { width: .95rem; height: .95rem; flex-shrink: 0; }
+@container (min-width: 36rem) {
+  .strip { display: flex; gap: .55rem; }
+  .folio { flex: 1 1 0%; min-height: clamp(8.5rem, 17cqi, 10.5rem); padding: .72rem .82rem; }
+  .print { top: 8%; width: 78%; height: 70%; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .folio { transition: flex-grow 360ms cubic-bezier(.22, 1, .36, 1); }
+    .folio:is(:hover, :focus-visible) { flex-grow: 1.8; }
+    .print { transition: transform 360ms cubic-bezier(.22, 1, .36, 1); }
+    .folio:is(:hover, :focus-visible) .print { transform: translateX(-4%) scale(1.07); }
+  }
+}
+@media (forced-colors: active) { .print { display: none; } }

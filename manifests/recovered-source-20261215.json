@@ -1,0 +1,3936 @@
+{
+  "schema": "yumi.recovered-historical-source.20261215.v1",
+  "status": "ISOLATED_SELECTED_SOURCE_FALSE_POSITIVES_REVIEWED_NOT_MERGED",
+  "archive": {
+    "name": "Yumi-source-20261215.tar.zst",
+    "bytes": 377183890,
+    "sha256": "eceb56328175a9f638c01db3c5121799009a3d11d9a009b2498a841bc7a0f4eb",
+    "headers": 51207,
+    "regular_files": 45230,
+    "directories": 5977,
+    "regular_bytes": 1060118262,
+    "archive_date": "2026-12-15",
+    "archive_not_copied_to_repo": true
+  },
+  "selection_counts": {
+    "session_source": 33,
+    "session_build": 1,
+    "progress_source": 31,
+    "progress_build": 1,
+    "content_source": 38,
+    "content_build": 1,
+    "frontend_build": 5,
+    "frontend_source": 437
+  },
+  "included": [
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/infra/SessionEventsTest.java",
+      "bytes": 3454,
+      "sha256": "cb632b9cfa56ac8592c8c0950c3251923ef7c5911af527be382d8fcb4de0d91a",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/infra/DependencyClientsTest.java",
+      "bytes": 3581,
+      "sha256": "51c845ea61c5d2d4a500713c3efd646de24998145cc672ac564801d659e82548",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/domain/TextGraderTest.java",
+      "bytes": 3943,
+      "sha256": "6ff2807b756b1b532c8e5d3ba5f00c53a3cf7f4fc646a1e0d1ba286a96af12b7",
+      "archive_mtime": 1796806341,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/domain/SessionRulesTest.java",
+      "bytes": 2433,
+      "sha256": "a4d6fd3ce889cb6b6c644afad93f8d179df5f789b379850136660d2aa585ee68",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/domain/SampleBundle.java",
+      "bytes": 2944,
+      "sha256": "fdc8e15cc5078d2b743529598c7204b566c799acea5a16b6caf439bbf511adf4",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/domain/ExerciseGraderTest.java",
+      "bytes": 1962,
+      "sha256": "b8a63780cbfe373f4ac05404107e23059747233ac0259474c8b27822f0ae6b72",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/domain/ExerciseFactoryTest.java",
+      "bytes": 4097,
+      "sha256": "0659497e3e8611aa1987a0d6832bd7dc0eb5ae244f0c3a9694d884dc51d855f4",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/resources/db/migration/V1__session.sql",
+      "bytes": 1769,
+      "sha256": "98198e2a502590f20d8d75d7300de71d7625460015836df50210bafd0c72d85a",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/resources/application.yaml",
+      "bytes": 1919,
+      "sha256": "d2d7478b90afd3f5f3fcb994eee7aa9063d1578073b8d1619c11339b8630ab79",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/SessionApplication.java",
+      "bytes": 622,
+      "sha256": "7c832554805740ea6598eb5681551f9bc277fb6cc03d193a05c47d4c05b45fdd",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/SessionHistory.java",
+      "bytes": 8673,
+      "sha256": "6ef296dd1c58fb217b007927d9763b63ce97a7724fe2546cd612d6e7dc1f6a18",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/SessionEvents.java",
+      "bytes": 3834,
+      "sha256": "879aa44e106ba112ae8fbc1c06baf9233df1c27657576085af47188fc1404a17",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/RedisSessionStore.java",
+      "bytes": 5192,
+      "sha256": "90148afe258fb96ae29c0fefe7b0bad020d2e58d083a25ea0de0ca367b70e4bb",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/NatsBus.java",
+      "bytes": 3191,
+      "sha256": "617ae4db5615d1679e69c0f80cd975f4976c7c9b4d74a65f45657cdc82de3216",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/DependencyClients.java",
+      "bytes": 6257,
+      "sha256": "7840a8bddae5ff67176ae0cc89c611e28a087954f888b315babfac3ebf81aeae",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/ContentEventWorker.java",
+      "bytes": 9757,
+      "sha256": "fbfe85d9e119c9bddd37008da49adb6cb24a0602d5e6d1e8085735ae46df0d41",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/BundleCache.java",
+      "bytes": 5663,
+      "sha256": "a21472f7bd7af63fe1f1a231c896f0798d8bad57b929ebe7760da917f8e014e3",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/infra/AnswerOutbox.java",
+      "bytes": 7160,
+      "sha256": "48148b60941f5128b74d101e95b998d6b9dff8934138f5cfd660429ded3c83c2",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/domain/TextGrader.java",
+      "bytes": 5704,
+      "sha256": "7fc6444898ff1b217d099a637444fc59bb91c9ee9ada8bc1e1c544bc1f805752",
+      "archive_mtime": 1796806321,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/domain/SessionRules.java",
+      "bytes": 2114,
+      "sha256": "de7d98ff0e3df2667f013eaeb1c31c0fcc3083439d6acfb6bdbd72e5dcb2a9e5",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/domain/SessionModels.java",
+      "bytes": 4639,
+      "sha256": "7075449a9ab6c76e550a9d2402925cb7246b75edb1c8aa83d254035727876386",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/domain/SessionFault.java",
+      "bytes": 1385,
+      "sha256": "aa6344bdf6c7ccecb17e89c48133c3edaa8c35805dd640c8c72def29827d8b3d",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/domain/LearningContent.java",
+      "bytes": 2626,
+      "sha256": "3c146bb04513259674e1d52f0fc81ab93e905e2331247483104cd07751179900",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/domain/ExerciseGrader.java",
+      "bytes": 7702,
+      "sha256": "c3504d32f805a6d5500112e56f775b323189883f86c063c763682f1da5ed0841",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/domain/ExerciseFactory.java",
+      "bytes": 17136,
+      "sha256": "9990282769f44ecd365e749f8436abe11bd2226253660bb81a9d247536443821",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/config/SessionSettings.java",
+      "bytes": 520,
+      "sha256": "3c8dc08d314aa2edd96f57e2a5c38462d4ebb96ff0304d499e6df80a9affb661",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/config/SecurityConfiguration.java",
+      "bytes": 3605,
+      "sha256": "8a5aac429eea336b4ebb35b94dcf624ae9778c06bf73f64e4162442a83a3da86",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/config/RequestTracing.java",
+      "bytes": 1750,
+      "sha256": "8bc6d5dee8f27a82588a4113a0a203b83fc5c3f9c99c6bdd13cb2bea3145e204",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/app/SessionService.java",
+      "bytes": 10893,
+      "sha256": "f958dad9e12987fb6406170419b3faf26ffc028d39e1ccbe96b1c923e3aa0359",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/api/SessionController.java",
+      "bytes": 5254,
+      "sha256": "b6229af9a11953886d4e185172e02903b307cc7e64267005a33b3eec7aa86fc1",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/api/Problems.java",
+      "bytes": 3337,
+      "sha256": "be629f1d600c124d4cc2ce0093a03972df5a6d7c889917eb418fb8cecdfc6b82",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/src/main/java/dev/bislamalearn/session/api/HealthController.java",
+      "bytes": 1573,
+      "sha256": "8a06194a06edb2b883f940fb7564e6daa36f3e5bb1502cc8e7be5aa1c1ba9e3d",
+      "archive_mtime": 1796412837,
+      "kind": "session_source"
+    },
+    {
+      "path": "services/session/pom.xml",
+      "bytes": 5447,
+      "sha256": "b1a038146ed22d0006aa823c669493c0c75d1daf3e6c8b42f27ccef473af0f44",
+      "archive_mtime": 1796412837,
+      "kind": "session_build"
+    },
+    {
+      "path": "services/progress/src/test/java/dev/bislamalearn/progress/ProgressServiceIT.java",
+      "bytes": 19089,
+      "sha256": "e8b71fcebd0dddbd8f0b1a0c317120be253c4cdf441745613379fd67228e5f41",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/test/java/dev/bislamalearn/progress/infra/ProgressEventsTest.java",
+      "bytes": 3026,
+      "sha256": "de89d5810d6f00b9fdf9a94268e5fa5f97438bef3d6468f1c4fa0f66472a4046",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/test/java/dev/bislamalearn/progress/infra/LeaderboardReadsTest.java",
+      "bytes": 3074,
+      "sha256": "495a272c61e3a15f863737e2142b1013dffc595d5d80ca495ec32f34250cf497",
+      "archive_mtime": 1796807169,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/test/java/dev/bislamalearn/progress/domain/ProgressRulesTest.java",
+      "bytes": 3691,
+      "sha256": "39fa29d664f8158c284051b2e3293f16869828579eb5cc8c816a488bed0ccfcd",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/session.completed.v1.schema.json",
+      "bytes": 2453,
+      "sha256": "cc0860c3ab4e9849733b299b90347c523659ad98f875e3e1e1693ac55455e72f",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/progress.xp.awarded.v1.schema.json",
+      "bytes": 1528,
+      "sha256": "00308574025240b75d7e26d6c6a4242f335b389b88df75b18d6963b85f73c6cf",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/progress.streak.changed.v1.schema.json",
+      "bytes": 1429,
+      "sha256": "f83b39aa57fa5db201f58dce0805a95adccb4f3f29ba7c724c69e857974ae9d8",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/identity.user.updated.v1.schema.json",
+      "bytes": 1524,
+      "sha256": "02a5b88a871802120d9374642f36cfb479ca626f729f7c327af3ec060ea843fd",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/identity.user.registered.v1.schema.json",
+      "bytes": 1542,
+      "sha256": "e9ff113fbada30109241deff8e6b87c197ba4ce861d5fb1905565e9099d8ce9e",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/envelope.schema.json",
+      "bytes": 1124,
+      "sha256": "0f04db0a47ac20558532bb0e13a22f097378a724f8577d589b0785e1551bea58",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/contribution.vote.cast.v1.schema.json",
+      "bytes": 1250,
+      "sha256": "c786c4be1f108c672032423db614e9f6b504864311945192103b7f39598ac4b5",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/progress-events/contribution.reviewed.v1.schema.json",
+      "bytes": 2373,
+      "sha256": "0638a1646e5643dc3d6c81aa558924cc259c07954d2c65397b47ee07148e48ee",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/db/migration/V1__progress.sql",
+      "bytes": 2484,
+      "sha256": "39cd50dc967492194b755b7583971da1ea2f5023576680fc41efa4cb05c851b5",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/resources/application.yaml",
+      "bytes": 1246,
+      "sha256": "ea66dcba2e2c6966e04e6efc54162beec291bae205d3a05aab7cb2f3a86441c5",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/ProgressApplication.java",
+      "bytes": 908,
+      "sha256": "16d1ba0e931af962f3f62fa1f6d02d1ee87448c67876dce8ee1d9dd951040de0",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/infra/ProgressEvents.java",
+      "bytes": 6924,
+      "sha256": "3167bccc7705b5607ff5287be21775894b222c1f4aaca18584b8e838a9afff37",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/infra/LeaderboardWorker.java",
+      "bytes": 1031,
+      "sha256": "190ed8e0121dadf741a16d0d7f1ad440afbb20ace6fdb05272f2d2d7ca6af26b",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/infra/Leaderboards.java",
+      "bytes": 9208,
+      "sha256": "53eb21c5df6241487e2007839d36b039889a320edefbe215f4d013e3413de6da",
+      "archive_mtime": 1796806611,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/infra/EventWorker.java",
+      "bytes": 9657,
+      "sha256": "ffde8d2cf030b4b15b6893753cce8339b44a4c21f0b4bc3ffa08f02c2d1a3c9b",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/domain/ProgressViews.java",
+      "bytes": 852,
+      "sha256": "1d18925a4822b23928d5917a9d48fadea53fd2fcd5304984f1158af96544e8f2",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/domain/ProgressRules.java",
+      "bytes": 3729,
+      "sha256": "2e594ca3a449c47af040866c07bf2f4c96f80fae3af2bdffea7bcaf62c7d787c",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/domain/ProgressEvent.java",
+      "bytes": 872,
+      "sha256": "8cd881235f3dee8db5172f1b7e40d477c381ef4aff338f6e9d7d3ce777393133",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/config/SecurityConfiguration.java",
+      "bytes": 3355,
+      "sha256": "c0902e802da04cd09aef63390478754351a2ebcafada009adcf0e0d29cd0fd53",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/config/RequestCorrelation.java",
+      "bytes": 1163,
+      "sha256": "3b75f720b0bb7db97f8d62b9d2c37cfdcbcb1cffb332fe468e3c01e03eba47ff",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/config/ProgressSettings.java",
+      "bytes": 916,
+      "sha256": "a2c5dbede2eb110af08c4b5e7a49c77b0f4a2e5a4c6dac3371b0d3db46a00c8f",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/config/DataSourceConfiguration.java",
+      "bytes": 2219,
+      "sha256": "215f39374bc1e0ffd0f001fe091515465cf2009cd236ed12abc0d907420059c4",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/app/ProgressQueries.java",
+      "bytes": 4507,
+      "sha256": "40b176e0470e710d24582ff4f30793087aa38045497e735318bf200bcabb3037",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/app/ProgressProjection.java",
+      "bytes": 8731,
+      "sha256": "56b9994ee7a9ce37d72116917c7e0ba83371cac9e030e14fe6e2aea84c717977",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/api/ProgressController.java",
+      "bytes": 3068,
+      "sha256": "05650dbef55c559794e7b525deaee251bec7c4fe9fd58a24541730bf66fed5e8",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/api/Problems.java",
+      "bytes": 2955,
+      "sha256": "af87cda0a8dca4d7a11411580639681e111a31eb194f605fc23dfd5fa089e308",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/src/main/java/dev/bislamalearn/progress/api/HealthController.java",
+      "bytes": 1861,
+      "sha256": "0cc6ffce3d62070908335c508ee847f76ee88be865add7536b38b8b56ff8a396",
+      "archive_mtime": 1796412837,
+      "kind": "progress_source"
+    },
+    {
+      "path": "services/progress/pom.xml",
+      "bytes": 4676,
+      "sha256": "c681fc16fb5582c0c85232be931e0c0a87ce05bffae278739d1a67c246a39eeb",
+      "archive_mtime": 1796412837,
+      "kind": "progress_build"
+    },
+    {
+      "path": "services/content/src/test/java/dev/bislamalearn/content/ContentTextTest.java",
+      "bytes": 877,
+      "sha256": "7ebd7254dbb56f33844ce932656b606d72fb4eec834c0174988a0b8d75d8cca3",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/test/java/dev/bislamalearn/content/ContentSchemasTest.java",
+      "bytes": 3945,
+      "sha256": "8237fea0a4cd063c011c56e989fead0b26cb4d0ca5d8f117764f338621fb6542",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/test/java/dev/bislamalearn/content/ContentIntegrationTest.java",
+      "bytes": 8440,
+      "sha256": "1f1543e5061c4f331830bc736b03517f12c07a80b7d345f171bb11d15a76164c",
+      "archive_mtime": 1796807211,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/test/java/dev/bislamalearn/content/ContentImportBatchTest.java",
+      "bytes": 3272,
+      "sha256": "cdd743c106eba89da967229008fd58d4692b3c999f927f139d2dfdce28e2f0be",
+      "archive_mtime": 1796979831,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/test/java/dev/bislamalearn/content/ContentDictionaryTest.java",
+      "bytes": 2206,
+      "sha256": "6df317510fceebd2b3c70f6547fbe4a1a7698ac3fb075d97d3508adcfa119497",
+      "archive_mtime": 1796806417,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/schemas/import-format.schema.json",
+      "bytes": 5319,
+      "sha256": "f52698a1beb82bd4ab1b6aaf2230cb2eff44070437ea545c560f4e1a6e6c4c4a",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/schemas/envelope.schema.json",
+      "bytes": 1067,
+      "sha256": "eea633ce335c3f6166669d0f12e6a858c5dd12bffccff8f1fc8f625c84883b69",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/schemas/contribution.reviewed.v1.schema.json",
+      "bytes": 2269,
+      "sha256": "53a9d1122047d6e5377378262d2f07f2aeb7f7fc88f732152697f7ac5af51ff0",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/schemas/content.openapi.yaml",
+      "bytes": 44170,
+      "sha256": "5e2198767a3b6c1e76d1e62c5c483feb75a63ea5374bdd510c1e8ccafbc8affb",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/schemas/content.lesson.published.v1.schema.json",
+      "bytes": 1366,
+      "sha256": "f8ae1f4a6059c218ccb3f88fb9b3532b131515f1701ebb7bc940ab469e613cf8",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/schemas/content.concept.updated.v1.schema.json",
+      "bytes": 1200,
+      "sha256": "0fc5e4d736fbb9ac2887601e409ad221047f3486733dcdb4e831e3522057c83b",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/schemas/common.openapi.yaml",
+      "bytes": 3717,
+      "sha256": "38380103003a416df2e7c676230f800b2c495d653d07df15d11c24b0361d2594",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/db/migration/V1__content.sql",
+      "bytes": 5114,
+      "sha256": "df576feb402b6269f5e64e2a1d1675bf0a247484a15c310658d0c7250ca7e467",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/resources/application.yml",
+      "bytes": 1193,
+      "sha256": "4182c21b51fda9326f186fdbc355f5e09b8b8057cb5af311205e6b48fc450993",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/CourseRow.java",
+      "bytes": 1344,
+      "sha256": "2ca69ad81fb895d1514f997a0c80b06c22a00c1ed1a7d2aa31a5c101b35120b8",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentValidation.java",
+      "bytes": 2385,
+      "sha256": "6d4c09ecf027f3c80e1d2efa9f8f178fd50f1f86ad528cbb9a079b475135c751",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentTrace.java",
+      "bytes": 2299,
+      "sha256": "dc0a072361c76ee4737d0a55755efb9ac6c270e0db7ea5949730891cc248e526",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentText.java",
+      "bytes": 2124,
+      "sha256": "a1986e8789760d67483f0b58d5727b873f1b4d186b984ebf2770e58b7e48a3aa",
+      "archive_mtime": 1796806295,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentStore.java",
+      "bytes": 3749,
+      "sha256": "20a34629a65536cdc2fa875a9a9ba180cae60aae3e98004011cddf8483e50ba8",
+      "archive_mtime": 1796979719,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentSecurity.java",
+      "bytes": 6675,
+      "sha256": "7c7c5b4e089dadecf38dc44e0b1e2cd54751c84f0697d655ac3241a1f520f52c",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentSchemas.java",
+      "bytes": 4671,
+      "sha256": "7d22ae47d54eb65fbe10ce88431c64b947d56b93f5f1a67d977b1c33c5a1bd29",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentRequestId.java",
+      "bytes": 1063,
+      "sha256": "45e31050791d00f0a87fa89d0f2455f530107469c4583c193d4acf8bba5ea46a",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentRecords.java",
+      "bytes": 3112,
+      "sha256": "9227c7eb43cea6a833740758809f0ba1b253c99868fd352302ec81582b920360",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentReads.java",
+      "bytes": 15041,
+      "sha256": "92d03617868a7ba1a6ae35bb6a47d15bb74ef88953c2b5f39cc9936d099af227",
+      "archive_mtime": 1796806322,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentReadHttp.java",
+      "bytes": 5442,
+      "sha256": "23d927b8f4a26983b410fe0ae060f085b1f013e6b3696b2d081ade8f706a8db3",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentPublishing.java",
+      "bytes": 7220,
+      "sha256": "bd255177f14b451ee1ac1ceed18863bec8b98774f142b62233c8a42c96834f42",
+      "archive_mtime": 1796980486,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentProblem.java",
+      "bytes": 2025,
+      "sha256": "348a74cbcfedc4431dabee894242bd0d6cad7ad75b3d2b146d727a37fec42c21",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentNats.java",
+      "bytes": 1553,
+      "sha256": "5d7e06f7950eb259fd72aa0c4f2ace7b2c6199f08a8f3282176ee52d1a8c91ab",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentJson.java",
+      "bytes": 2573,
+      "sha256": "f635eacf4435b801db347a5d43062734ddb54125964b719f5d6a39b589f7d4db",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentImport.java",
+      "bytes": 24957,
+      "sha256": "50e4845b8325fcdad96fff92bfb07cc25fe47826984edcb63edaf0be3f1ad4e9",
+      "archive_mtime": 1796979717,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentEvents.java",
+      "bytes": 5012,
+      "sha256": "5443b049b7c7984e9a0c6761229cb4435ea49a2ca79e87f49f4dab6b18e93fc2",
+      "archive_mtime": 1796979719,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentErrors.java",
+      "bytes": 2173,
+      "sha256": "655daa3b9e4b75b6d0ab5b47dc3ce5850406fccad5cbaa9b8dcbd9c72e1162ce",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentContribution.java",
+      "bytes": 6185,
+      "sha256": "02009c37012049741eb7bca68692dc31467cc8c5633a6514294a13e371921bc8",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentCms.java",
+      "bytes": 18815,
+      "sha256": "446fc1f6e40209236a8f5bdb15ce9954f262001d16b483b88d41c56686839344",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentCache.java",
+      "bytes": 3116,
+      "sha256": "a0d14a5e81dfdeef9e4ff9b12e1f68d0864e41c5ec21bca81c1671741608b95f",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentAudio.java",
+      "bytes": 8784,
+      "sha256": "1ef65fbfdcc592e4cecfbef6a1f79d606fbd3d50d48148ac357a31576f7469b7",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentApplication.java",
+      "bytes": 414,
+      "sha256": "f3254d1f0b8ceef032a77a313813e0808de22d3595fde9f89a809957924c6e91",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/src/main/java/dev/bislamalearn/content/ContentAdminHttp.java",
+      "bytes": 7620,
+      "sha256": "ef2fe8eb6ea46a25898ff591412fc61eed58aa7b7421e300b25b9d8d885ca4f0",
+      "archive_mtime": 1796412837,
+      "kind": "content_source"
+    },
+    {
+      "path": "services/content/pom.xml",
+      "bytes": 4117,
+      "sha256": "e441ac6039222eb1a82688253f79635ba6aae61612cbb2dffe88f190de0d5a40",
+      "archive_mtime": 1796412837,
+      "kind": "content_build"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 743,
+      "sha256": "fec2d9421b6aff646f81d2144b4397504e321facaea278700cbcc6473deb7d57",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_build"
+    },
+    {
+      "path": "frontend/src/tests/setup.ts",
+      "bytes": 44,
+      "sha256": "f71ca1cf640eac1977e9a2c151d989dbaebb2eaea41c87bfee752c8734520fc9",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/proxy.ts",
+      "bytes": 247,
+      "sha256": "7ce89b158dca30460a74b9d5c329d572c7f2b9ad152f5318189d8173e4c77c8a",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/tide-mark.tsx",
+      "bytes": 4059,
+      "sha256": "a5ed622ccce5d2c39c26ef4b77bcbf9a75a0d191dd24edca238eb3b4a8696ef4",
+      "archive_mtime": 1797182330,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/tide-mark.module.css",
+      "bytes": 2931,
+      "sha256": "35ae83eac4ca295ac2df08f7f84221872f282b922e9d76d1b29cd1c379d129c4",
+      "archive_mtime": 1797182330,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/store.ts",
+      "bytes": 1896,
+      "sha256": "30b25ac57a64e676d95200c4b146449a862d57c438d6c6055ddd01f062e61ad9",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/store.test.ts",
+      "bytes": 1870,
+      "sha256": "dd27ec84b811e0e4ceea5a6592504a8a33dc0849b247136a50845772453c50f3",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/settings.ts",
+      "bytes": 617,
+      "sha256": "c97dd06e10994538ebec32d2643f3ed87297be07e47c4d77f5812f40317156b1",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/motion.ts",
+      "bytes": 1576,
+      "sha256": "d84056c111881b4bd050b019e3b81840d8811f35c4509eab69f4dc666abb3770",
+      "archive_mtime": 1796423805,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/word-bank.tsx",
+      "bytes": 2258,
+      "sha256": "9d7afe89ae91004f4125f80be8a963c52d710586adfa433281a712566d56244d",
+      "archive_mtime": 1796449037,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/types.ts",
+      "bytes": 280,
+      "sha256": "c01624ef1ec21bcac9dcd287ca5f187fc6ca77db4429a4b43e4d56172fd6cfd9",
+      "archive_mtime": 1796415435,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/translate-typing.tsx",
+      "bytes": 549,
+      "sha256": "ecc0171b62f47bd70a6c7da13a35405e8a333e8c852a2271b9b7dd355739a2f9",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/speak.tsx",
+      "bytes": 1677,
+      "sha256": "56787bd85181a122850af43ce2da8be0b6d2e92fe370356c58987b19299f22fc",
+      "archive_mtime": 1796453654,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/registry.ts",
+      "bytes": 1384,
+      "sha256": "be3a9e4645bd7f244f856552ce209f1c423ee6a7f7148f50246e426e7f883243",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/multiple-choice.tsx",
+      "bytes": 1487,
+      "sha256": "d295e39e29b1408f219b392ee4403e9649b8463399df583c3ad31bdc635b63bf",
+      "archive_mtime": 1796415435,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/match-pairs.tsx",
+      "bytes": 2583,
+      "sha256": "cb4cfc365e07737ad9efed7738dad3f70ad9f6db56deacc7020a018b2d736095",
+      "archive_mtime": 1796449202,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/listen-type.tsx",
+      "bytes": 1353,
+      "sha256": "8f2549c502807c031b328b85725d2c361f0e4664326b27e5fd26329b7ec6b65c",
+      "archive_mtime": 1796453654,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/exercises/exercises.test.tsx",
+      "bytes": 6105,
+      "sha256": "695fe4566e5b3e2f3f3a50f68aaeaf2a9b4fb539fd9ad6d92c0352786960b90e",
+      "archive_mtime": 1796415645,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/corrections.ts",
+      "bytes": 1190,
+      "sha256": "a8b8b0d6a6d4243e3503d76f1788cd77898f429ac6738d2ef0e48b1f61e33e4d",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/player/audio.ts",
+      "bytes": 1042,
+      "sha256": "364dbf6074b60227bfb5477cdf1911e1aef21e2cf3ca3e51ebf92efd82be5ab3",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/unlock-consistency.test.ts",
+      "bytes": 7751,
+      "sha256": "e376f3d88f4fb7b6a16509668ffbcc55f16e33c610a1dea7ef6a4e1895ce7a21",
+      "archive_mtime": 1797177091,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/state.ts",
+      "bytes": 1377,
+      "sha256": "ecbee19bf5109ed860c22867cbb279aebe43d0d01cdb371dfb844fd180205460",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/start.ts",
+      "bytes": 367,
+      "sha256": "393809baabfb44c1d8fdaf1bcf216021b870ea9906e1e9deb69d2e58e86ad665",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/speech.ts",
+      "bytes": 1619,
+      "sha256": "9f0a8e4098244a0dc6833447c8c285e08ae430c4b7f2b29638946be298498387",
+      "archive_mtime": 1796415398,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/session.ts",
+      "bytes": 9392,
+      "sha256": "9d387bb433479c97d1f97b91b1c0a5eb90a7791087bea2698d7368e479cc1bca",
+      "archive_mtime": 1797177157,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/progress.ts",
+      "bytes": 11966,
+      "sha256": "0dad8be6131640cf38471670c8eb9557a4540b8457a1e1cde2bc90bbf89aedc0",
+      "archive_mtime": 1797177141,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/http.ts",
+      "bytes": 2456,
+      "sha256": "6cb7594516591cf00ab01aff491e429a8ca3b2b67db1078525abbdcdb90c9347",
+      "archive_mtime": 1796415398,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/handlers.ts",
+      "bytes": 7363,
+      "sha256": "b1332e90c83a5b5fa7a92da9e56e711df049d82d5bfa52ded91964ce9379222d",
+      "archive_mtime": 1796980627,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/data.ts",
+      "bytes": 3615,
+      "sha256": "990ae726f3819cce513f3d252f0e71947bb0f605db5b981af7da08e4ceaac672",
+      "archive_mtime": 1796417776,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/contributions.ts",
+      "bytes": 10368,
+      "sha256": "97671850523e3c81347a42d2be485675cb4994cc048b608529baad8237f695a6",
+      "archive_mtime": 1796415398,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/mocks/browser.ts",
+      "bytes": 135,
+      "sha256": "6efc0ddf57ab121c027386d4447b61f877cde7265328d19dac5eacd2dd713d34",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/i18n/routing.ts",
+      "bytes": 294,
+      "sha256": "34623127a8cc6959129ff58cdf1375bc2fedf41e6c2ada135f325ea6426db4ff",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/i18n/request.ts",
+      "bytes": 423,
+      "sha256": "3d7362f1554c9cd0275b878ab9d86f4f4f984829c86c232a6d06e8549f1cd70c",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/i18n/navigation.ts",
+      "bytes": 174,
+      "sha256": "bde67e1a8862565ba2f50c0f663d3693528751311fd482a8b94f6edf732bf01b",
+      "archive_mtime": 1796448775,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/i18n/messages.test.ts",
+      "bytes": 1626,
+      "sha256": "d883f5d62859f7d96972e863fe117f1372072e2f9edc3736343d3ceb4c704d18",
+      "archive_mtime": 1796413518,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/i18n/messages/vi.json",
+      "bytes": 56946,
+      "sha256": "ab366c3afed2fd07f2e599231fefff1ac554aafba05d6d585da04accb90f386d",
+      "archive_mtime": 1796979943,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/i18n/messages/en.json",
+      "bytes": 50753,
+      "sha256": "3eea401307753dd977926b8344a21c63468f6283bb39bf6b18b129086367f0ff",
+      "archive_mtime": 1796979943,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/yumi/pet-whispers.ts",
+      "bytes": 5902,
+      "sha256": "ef8e3c7b88f4bd7a399efc08bfd854df20a54c1ab527e6c27c6d8ccdf13b8280",
+      "archive_mtime": 1796429464,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/yumi/pet-storage.ts",
+      "bytes": 2157,
+      "sha256": "f835b495512192e4298f3445fd72260a30c3db64d2d59b47f48001ffb456ca51",
+      "archive_mtime": 1796448822,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/yumi/pet-state.ts",
+      "bytes": 9742,
+      "sha256": "229269ce5cc4294d1273f4871595826241182540a45bdb31ca2aebe452641de3",
+      "archive_mtime": 1796448822,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/yumi/pet-state.test.ts",
+      "bytes": 30998,
+      "sha256": "12ce6634c34bf7f4fabcb86aade150228f7ea55aed44461d0f62c7a0bc8dcfd0",
+      "archive_mtime": 1796449112,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/yumi/pet-geometry.ts",
+      "bytes": 9040,
+      "sha256": "40cff9761d345818d558c59f2c9835d9ceba0c9346f78a627923349e3235f6a2",
+      "archive_mtime": 1796448822,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/yumi/pet-events.ts",
+      "bytes": 4200,
+      "sha256": "0d6b7487081639eaf099c93d34b4c9095af3d5e14b477c0226109a830010f5b2",
+      "archive_mtime": 1796431988,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/videos/youtube.ts",
+      "bytes": 7518,
+      "sha256": "6751f14cf5b3b1b90331f3456622485bc96608c25d97919d4126615d7011f3d8",
+      "archive_mtime": 1796470468,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/videos/storage.ts",
+      "bytes": 12288,
+      "sha256": "93833753fc0344177865e3970e4aa27d8fbd8276ef2aa3450b5cd91350fa5d03",
+      "archive_mtime": 1796470435,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/videos/catalog.ts",
+      "bytes": 9543,
+      "sha256": "7ac06301f2f035eecb34f3726145bd3e1f63c187c7f248d4ae92051a795decaa",
+      "archive_mtime": 1796470435,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/word-queries.test.tsx",
+      "bytes": 4810,
+      "sha256": "ac1540451bc9ccca7335a31f93b57dfe2afd2c5c11b7b57f561cad458a5c5608",
+      "archive_mtime": 1796806460,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/notebook-db.ts",
+      "bytes": 3875,
+      "sha256": "c0de0b79d9af5c471815d329a4d6e367dde35e5abb49c6df1424575775f8ab3d",
+      "archive_mtime": 1796448775,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/notebook-db.test.ts",
+      "bytes": 11318,
+      "sha256": "207a15e73418e91d79eccce4e657040e7013409d778662fc87dff09aeb4c1b6b",
+      "archive_mtime": 1796417604,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/notebook-backup.ts",
+      "bytes": 21967,
+      "sha256": "96d5f66d0fc868baeed17e997768784b1c755d8e6d6b46bd61143c346b32b4fa",
+      "archive_mtime": 1796453543,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/notebook-backup.test.ts",
+      "bytes": 15761,
+      "sha256": "415154466e0a45b403727f59a42caf7988973b184f2e17ec9d352572aed68464",
+      "archive_mtime": 1796453792,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/mnemonics.ts",
+      "bytes": 6272,
+      "sha256": "7e3d7115f06935571150ba5f5654eebd885278214cc182b45ae04259f47e2c15",
+      "archive_mtime": 1796417568,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/mnemonic-hooks.ts",
+      "bytes": 2154,
+      "sha256": "eb2183af56568af5fdb300a4386cec2a10858fb16012b86c381d0786c9e2749c",
+      "archive_mtime": 1796417568,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/mastery.ts",
+      "bytes": 8631,
+      "sha256": "32a237c12201db95ab501cf849ede00d37df742d86a339d0e14b42ed16f20c1a",
+      "archive_mtime": 1796448775,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/mastery.test.ts",
+      "bytes": 7415,
+      "sha256": "9484746c5f1a9de55033f39f5ea16001fcf44c7ed781aec7d96a9dce7ee9d351",
+      "archive_mtime": 1796420586,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/hooks.ts",
+      "bytes": 5493,
+      "sha256": "3118ccb78fcaf8a2ab640b3937d540d070be6c98de3a362bd9f3ca5ffe57cfa2",
+      "archive_mtime": 1796979529,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/gloss-index.ts",
+      "bytes": 8180,
+      "sha256": "65280ff4e7f9c53bdd333225f54e1b4a59f97944ffdcb646e768f7ec4cf242cd",
+      "archive_mtime": 1796979633,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/gloss-index.test.ts",
+      "bytes": 6056,
+      "sha256": "7dbb199c4df5f9a0896e7deef61ed8cd82189a6918ff0eb22020ddbcf547479e",
+      "archive_mtime": 1796979586,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/dictionary-location.ts",
+      "bytes": 1004,
+      "sha256": "53aae3c9c2228a410d2b7fdb471e0005ffd93b8570a86f581618b00f41b4beb2",
+      "archive_mtime": 1796979529,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/dictionary-location.test.ts",
+      "bytes": 1226,
+      "sha256": "dc7005d21540d1b4f8e9a999e6daeab1a4bfd1165da692d8f54f0594d1a24571",
+      "archive_mtime": 1796979633,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/analytics.ts",
+      "bytes": 8690,
+      "sha256": "a03618b1bebb88f3c5f8495135bdbadcaf5db65e21140a9a6c24cde888127859",
+      "archive_mtime": 1796455740,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/study/analytics.test.ts",
+      "bytes": 8421,
+      "sha256": "b9afc90ff68bbb3b8e5f22658b30e56718c669428b45f4e91c15bf87818e724d",
+      "archive_mtime": 1796453792,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/speech/use-recording.ts",
+      "bytes": 1493,
+      "sha256": "186a33b163001d0614ee7e861931465bbf512fdd39554636ab2fffdca870f5aa",
+      "archive_mtime": 1796413419,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/speech/use-clip-audio.ts",
+      "bytes": 4692,
+      "sha256": "26076d04760f09a935bc315e2c587d623752d2d622ee18cc305100a6bed5e3f9",
+      "archive_mtime": 1796453544,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/speech/use-audio-capture.ts",
+      "bytes": 4205,
+      "sha256": "805c25d32e00e39186b99cdf4f013852bd80aa130120d100c6011fc73d034c8f",
+      "archive_mtime": 1796413419,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/speech/use-audio-capture.test.tsx",
+      "bytes": 3688,
+      "sha256": "1457b4d96a3ea24b124c2597ef9adf071abf8d704d6882ce7f2741db63b0ce53",
+      "archive_mtime": 1796413586,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/shortcuts/use-shortcuts.ts",
+      "bytes": 3995,
+      "sha256": "850e6074ea02cd558a7973fa0f4ece23ba644bb7f80aa8511dcbc5d346d5a60a",
+      "archive_mtime": 1796453386,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/shortcuts/use-shortcuts.test.ts",
+      "bytes": 7251,
+      "sha256": "f18b3e8aae4b0e86ed259f3fc946ef8d368a8f317f01b3bfdc0384c9c4d3588f",
+      "archive_mtime": 1796453682,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/voice-clips.ts",
+      "bytes": 1804,
+      "sha256": "2b144107b95fca37742ad8e40693c65c83b6ad3d1be21a98b33546e2970abe70",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/voice-analysis.ts",
+      "bytes": 6074,
+      "sha256": "6065c28d8c748269b7f7750167225e0bdb4ca1a8ff77a442850e1887f92e8ef5",
+      "archive_mtime": 1796806590,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/voice-analysis.test.ts",
+      "bytes": 4692,
+      "sha256": "68ca83082367d8432be2619752e6e9404f403ff88937bada4ab560704e278319",
+      "archive_mtime": 1796806591,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/tones.ts",
+      "bytes": 15903,
+      "sha256": "385651c50f14ecef589df5b0dc4030d04b644494f2dc85c056581fa7f7c16d45",
+      "archive_mtime": 1796455806,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/tones.test.ts",
+      "bytes": 5166,
+      "sha256": "80e3373a4c0813c1e8defa34560455a1b52a6ddaf10c7a5b0a3a88ff6424be37",
+      "archive_mtime": 1796455829,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/shuffle.ts",
+      "bytes": 307,
+      "sha256": "7ad455804b5a60650a9fe5e9a631420b6fa33aea541e630cfc487f35bfe10ae6",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/shadowing-clips.ts",
+      "bytes": 855,
+      "sha256": "cb422a51fa2925e26ab127ee1a9a6aad869b774ab17207f8f1314d337c35664e",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/scripted-call.ts",
+      "bytes": 1644,
+      "sha256": "ec287d4dd3961afff07c40b5e2ee426932b3c3321422e4497baac70e4d539a08",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/recall.ts",
+      "bytes": 8351,
+      "sha256": "f5c5951099f1f7a9584812f20401ae675299d625a2d1ac96d28517580786fae7",
+      "archive_mtime": 1796448771,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/recall.test.ts",
+      "bytes": 10804,
+      "sha256": "421ce75c9672624922ae4e9a92a009c6773459de10071fe48cf8e97ad2a482cf",
+      "archive_mtime": 1796979911,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/recall-storage.ts",
+      "bytes": 2512,
+      "sha256": "e97b84afffddbecd34863bf9a82d14b26ce62199c61e20530474764c4cb010f8",
+      "archive_mtime": 1796419285,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/recall-deck.ts",
+      "bytes": 13039,
+      "sha256": "84293780db0ec48f7ac05efcf873e2e4d24c980f9d7bb0968f6a0a2793d83614",
+      "archive_mtime": 1796979943,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/phrasebook.ts",
+      "bytes": 6051,
+      "sha256": "e31a8cfec4c93784044d546d50f19a1fdf47f93fe5edbcdd8ae8786c4c495c5a",
+      "archive_mtime": 1796453401,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/phrasebook.test.ts",
+      "bytes": 4162,
+      "sha256": "7f4af1fb2097bea5fdd26f39d85871eaced009382c503c9678a9af990999e0b7",
+      "archive_mtime": 1796453429,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/memory.ts",
+      "bytes": 2357,
+      "sha256": "bf6bbbe0d4df73b6b3058a3637a50412a33a3bfa114cc2c8d85a1a00200aa6a9",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/memory.test.ts",
+      "bytes": 1792,
+      "sha256": "0198612d94ce4b7c56bcc3a5157cb5926c29d8784e05512eaabfd3ff17eb5007",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/dictation.ts",
+      "bytes": 8796,
+      "sha256": "8bda805dcade89555ed11c663ebedd0342e0b104a8350e8ecab47095e58f0bcc",
+      "archive_mtime": 1796455806,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/dictation.test.ts",
+      "bytes": 5425,
+      "sha256": "d3174ed6dda607c0f9179a91bdf08b48991b4773b91320b06fab880c378a1aa9",
+      "archive_mtime": 1796453812,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/deck-utils.ts",
+      "bytes": 1464,
+      "sha256": "5008afd3019b70cef7d2cba9d2f5869a54db9239a2ab9513b3843c92740c5d09",
+      "archive_mtime": 1796448771,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/compounds.ts",
+      "bytes": 1191,
+      "sha256": "c594b3095c787eeffdcdb0a8a2ffd56ecb82feb2ca9ec66b84d137fd5d07505d",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/compounds.test.ts",
+      "bytes": 2068,
+      "sha256": "9897817caf8be1f7fc495d92fe3876fa96399b7441455339064d3d23f9564dea",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/compound-deck.ts",
+      "bytes": 4759,
+      "sha256": "c7707aaa1dba2bbe8c0af7190c9676160b7af8d0158b76a458f0d6cd7a7a184d",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/cloze.ts",
+      "bytes": 3367,
+      "sha256": "ea665347960fd07a0f40b155b7405d5b38819740f9a34720691e2037c1d5852d",
+      "archive_mtime": 1796419322,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/cloze.test.ts",
+      "bytes": 4306,
+      "sha256": "7fad1b28dcefc8efb6c82bfabea49b035c94ece52100c899f9ec80e4355af5d6",
+      "archive_mtime": 1796417967,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/cloze-deck.ts",
+      "bytes": 13616,
+      "sha256": "a9434e8d813ab4d560311f4a5395ec62eba954f509edf9185a845439287b6fa5",
+      "archive_mtime": 1796419322,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/builder.ts",
+      "bytes": 17431,
+      "sha256": "a9a512ead2558458a63cfafb8bedef9f03e312b4dea78701a63db807647e45a3",
+      "archive_mtime": 1796453401,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/play/builder.test.ts",
+      "bytes": 8442,
+      "sha256": "042674209753ce000905829bafc78552bd36b2e9cb52829b5a2c3fd5150d9ecd",
+      "archive_mtime": 1796453744,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/mistakes/storage.ts",
+      "bytes": 2908,
+      "sha256": "12d72a5bc2b2372951b5ff1d3dfeb42877292d26ce72ab3e3608b87da4e7d4de",
+      "archive_mtime": 1796417568,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/mistakes/mistakes.ts",
+      "bytes": 3745,
+      "sha256": "7a799a5ddb0ecd966ca558f1772ac9bd82fbcefe7aa127e36b0f4e6a959dd1b8",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/mistakes/mistakes.test.ts",
+      "bytes": 4234,
+      "sha256": "a19a02d239b392f74636b238f47164042504417646284752bc3d4780a2b8e90e",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/mistakes/hooks.ts",
+      "bytes": 327,
+      "sha256": "bab555cb0257ee75c8a132ee6115e6d3bcf9b67277a851cca1e1dc8dda0e4d9a",
+      "archive_mtime": 1796415226,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/unlocks.ts",
+      "bytes": 1979,
+      "sha256": "e93860507edbd2040f087826a03bb17f7ff8d8329e35c1a3bdd82b4ebf3974e9",
+      "archive_mtime": 1797177062,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/unlocks.test.ts",
+      "bytes": 4212,
+      "sha256": "5f865f6200ff309c613f91c6d1116114c433031cf1f5d60a54c64b81d01d74ff",
+      "archive_mtime": 1797177047,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/session-hooks.ts",
+      "bytes": 7799,
+      "sha256": "4693cda0ee11bcbca9f8ed0f974d2ee083e437a0a470d1dd61e91dcc76e9b4f5",
+      "archive_mtime": 1797182103,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/schedule.ts",
+      "bytes": 1417,
+      "sha256": "3fe177a38358a9117c14b675724b10bf33523e981600233a3409275163282ba1",
+      "archive_mtime": 1796415226,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/schedule.test.ts",
+      "bytes": 2329,
+      "sha256": "a99367854f925b883c0f40aa1e4fc4af1bacdde6a268a01b9b2f774d161cdd31",
+      "archive_mtime": 1796415432,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/progress-sync.ts",
+      "bytes": 864,
+      "sha256": "d24611c2aaed04aedb7ab71dc45356a31eed76cd57b6f25b7715a3dfb1333de4",
+      "archive_mtime": 1797177136,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/progress-sync.test.ts",
+      "bytes": 1297,
+      "sha256": "ab03465b8dac4cdff68a777c6bdf3db1619243ec0a4eaf0026ef8757f9d02e24",
+      "archive_mtime": 1797177059,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/pretest.ts",
+      "bytes": 5649,
+      "sha256": "f680c08bbf97c075495f3f2ab0ebc5170de8a38189b13d183f1aa3c75e8383f4",
+      "archive_mtime": 1796417617,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/pretest.test.ts",
+      "bytes": 2948,
+      "sha256": "8e472cb26c7b51d66abb5dda51d5fd85262ac4a466686f7767e079301a6ca448",
+      "archive_mtime": 1796417617,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/lesson-milestone.ts",
+      "bytes": 4093,
+      "sha256": "a9cc7a61fe0648273a16884b09b090d47c84c12a073670de56b9e0db2cf68c13",
+      "archive_mtime": 1797182101,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/lesson-milestone.test.ts",
+      "bytes": 5493,
+      "sha256": "98b59984e190178f360202a2e6fd5779d21cef2ddac818c584dbc6dc19329247",
+      "archive_mtime": 1797182201,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/hooks.ts",
+      "bytes": 2941,
+      "sha256": "4e6fe672e4bab89e03199ed21b294fd440787b1b39fa686e1590ef4837a1d27c",
+      "archive_mtime": 1796448775,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/grammar-guide.test.ts",
+      "bytes": 5186,
+      "sha256": "dec90a0a6ef2b32244f4a5e526908dcfce8679a340affda8908980f9c961119a",
+      "archive_mtime": 1796453794,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/daily-quests.ts",
+      "bytes": 9401,
+      "sha256": "ffcf5db1d1395060cd68dac8aa9b793e22dd3a184b2ff5775b7b47ca6b0192e2",
+      "archive_mtime": 1796455730,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/learn/daily-quests.test.ts",
+      "bytes": 4117,
+      "sha256": "890a36cdecf6898919f36abc2f973b89cc4274445581cb859d8579f4cec87c22",
+      "archive_mtime": 1796453305,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/grading/grade.ts",
+      "bytes": 10037,
+      "sha256": "eb6a5cfed0f4210616452b56420b358a172785dbab63f1a69b32f29971528e85",
+      "archive_mtime": 1796419169,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/grading/grade.test.ts",
+      "bytes": 4299,
+      "sha256": "0e1735970bb2ac4973b53c3743d0c043f66d4ea5d31de7b78f682ecc453665dc",
+      "archive_mtime": 1796419169,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/errors.ts",
+      "bytes": 3026,
+      "sha256": "1928fe4c816c9fc3f6195d04494ee6623b4d85bc1721cd54f00439be1a2097d0",
+      "archive_mtime": 1796415292,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/errors.test.ts",
+      "bytes": 2415,
+      "sha256": "8093c55e4d2e35126524c856aa258a46693950203032e05d24628d8591fab770",
+      "archive_mtime": 1796415432,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/seed.ts",
+      "bytes": 1655,
+      "sha256": "94d5d61ff1a5e32c0ca72fc2e69d621b7076bbad9fdaa94a4ed9841a247a42bb",
+      "archive_mtime": 1797168717,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/seed.test.ts",
+      "bytes": 1947,
+      "sha256": "02880ad41c03c6afc75261bf029c5f3782863c86bf6638dd270ffe69924a7d9d",
+      "archive_mtime": 1797168651,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/rounds.ts",
+      "bytes": 1669,
+      "sha256": "637822defde6774caa8a521095c2610ccbaa3b06c95865f6a57e55a4abbb56d8",
+      "archive_mtime": 1797168717,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/preview-corpus.ts",
+      "bytes": 8178,
+      "sha256": "0ba092d3b0ff616879329566520d2b4320a9853ffe4695554401c0653ca7a4fe",
+      "archive_mtime": 1797173121,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/preview-corpus.test.ts",
+      "bytes": 8326,
+      "sha256": "974b4a676170357a49f8fa18d71908c14f20f59b317213b7d59de0d3470a5b2f",
+      "archive_mtime": 1797173120,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/preview-corpus-request.ts",
+      "bytes": 1096,
+      "sha256": "3d2079ecf373b5f3b6eecb56baa3b482b46a15c58cd444e7715db579959a4336",
+      "archive_mtime": 1797172867,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/island-catalog.ts",
+      "bytes": 8520,
+      "sha256": "2253e1e473670026195c0d23118463ce1ad2be2fa438dcc89e62fd79efaa718f",
+      "archive_mtime": 1797174551,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/island-catalog.test.ts",
+      "bytes": 5628,
+      "sha256": "2b9ad36293e8abe4d18a089a606bd9b2989921ffd9016e8b277657ab4c9b1c34",
+      "archive_mtime": 1797174513,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/dialogue.ts",
+      "bytes": 3829,
+      "sha256": "15fda35d6dba8b7284512337d3ea6e1ca8bae036e3e0f3f00dd81dfae1221873",
+      "archive_mtime": 1797169162,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/corpus-progress.ts",
+      "bytes": 2318,
+      "sha256": "37bbfaf91bde1a3d5fedbf5a816e35589bda3703885939b86e9ec0017eb6b932",
+      "archive_mtime": 1797173269,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/corpus-progress.test.ts",
+      "bytes": 1690,
+      "sha256": "0aaa7a9a6547d1b6555e5b73a893dc8bf688de35ac9ec284c86c1e4786287476",
+      "archive_mtime": 1797173230,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/corpus-learning-server.ts",
+      "bytes": 540,
+      "sha256": "0062c5cbf3bc7cb242262ce4fb52e9ee062d95e36d6ecc4ce3856628e68a10dc",
+      "archive_mtime": 1797173026,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/corpus-learning-plan.ts",
+      "bytes": 8767,
+      "sha256": "8bb10fa31e02ff9f11a32a4d848ebc958835f0781ed358c661fb23388d25e833",
+      "archive_mtime": 1797173120,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/corpus-learning-plan.test.ts",
+      "bytes": 4959,
+      "sha256": "68610058cd76f3f24a4640289c0fd83cd24f5a9f4c0f3ba5be10b4917dad6f6b",
+      "archive_mtime": 1797173062,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/admission.ts",
+      "bytes": 4511,
+      "sha256": "673b0bef17cacb1d333d9b0f0722e6baba3a6e5332f3004f5db33e36c991b44f",
+      "archive_mtime": 1797168879,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/curriculum/admission.test.ts",
+      "bytes": 714,
+      "sha256": "b73905b11609864395093ae362ea79c33d00352c12fd43fd8195144e6b28920f",
+      "archive_mtime": 1797168841,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/contribute/weekly.ts",
+      "bytes": 1290,
+      "sha256": "3988300046407ca4efb4f273e32219df8592d0dc9f754fc7ba5f4c7445c60c97",
+      "archive_mtime": 1796415292,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/contribute/weekly.test.ts",
+      "bytes": 1437,
+      "sha256": "29db982a331b9663d43301e9df5417be8dd35c2799a6b82df549480e1b6b76a7",
+      "archive_mtime": 1796415432,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/contribute/hooks.ts",
+      "bytes": 4108,
+      "sha256": "d44d34527e718973416c775f56b2e9bdd9eb4baa160c177d4d9cc20ae553d1e3",
+      "archive_mtime": 1796413419,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/content/samples.test.ts",
+      "bytes": 1462,
+      "sha256": "f9970735424137173f363dadf98887d8b186e19ea0bb7a0fc256072d5bd56b19",
+      "archive_mtime": 1796417617,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/auth/hooks.ts",
+      "bytes": 2499,
+      "sha256": "73ea47d5c251576738e2a9daf191b4c085bbd9974258e53c9ec857104366ce78",
+      "archive_mtime": 1796413419,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/audio/tactile-chimes.ts",
+      "bytes": 5416,
+      "sha256": "9a5c696baf21aa9e8ee57b2ae837a9af43ec0622abbb509a0af6bdf00116e317",
+      "archive_mtime": 1796806592,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/audio/tactile-chimes.test.ts",
+      "bytes": 7414,
+      "sha256": "94946a82a30d7e2976349cd51ea794a8062b8af8f1710c49b80ae9fda0b20074",
+      "archive_mtime": 1796806401,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/types.ts",
+      "bytes": 1317,
+      "sha256": "2734904577d335d48fa544f99ee12768ffbd5d1db9002e28a8d07940b429c1c2",
+      "archive_mtime": 1796417670,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/text.ts",
+      "bytes": 185,
+      "sha256": "4dc762ae5c0b142472acd71e98ec9c1a46096542a0c7c654fee8478a06fd4a2c",
+      "archive_mtime": 1796448612,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/socratic.ts",
+      "bytes": 9772,
+      "sha256": "e2e73f0fb889102f7c85a3e5d4bfade9522f00d8372da4739da7e4ce6be6737e",
+      "archive_mtime": 1796419232,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/socratic.test.ts",
+      "bytes": 6840,
+      "sha256": "c0a7ad72afaf11724ef2a58974680d698b04e9a78c023fc484f9919f114af62d",
+      "archive_mtime": 1796417967,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/socratic-deck.ts",
+      "bytes": 8968,
+      "sha256": "4a838698bfe84a39ac3c1d28fc706db48b969461759e5a505b666424eed86463",
+      "archive_mtime": 1796419232,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/retrieval.ts",
+      "bytes": 11536,
+      "sha256": "995ee0eb92e3a69e497642ed5032ef6e9f0fb1ccea8396b6d9317088d727346b",
+      "archive_mtime": 1796448612,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/model.ts",
+      "bytes": 2883,
+      "sha256": "89ed1ffb30d724d1933822cb459d33460e663b11c6a133bc41f3c97d55a830ee",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/hooks.ts",
+      "bytes": 2797,
+      "sha256": "a1339afc9f13bbfd6f4c3d5bf8dcecd46c42153adc7eda6dd5f394c9e816d8d6",
+      "archive_mtime": 1796449151,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/guides.ts",
+      "bytes": 17418,
+      "sha256": "476aea8c621c7e040406c43d3a7a08dcb78c5e42d836a3ef922735498e4efd96",
+      "archive_mtime": 1796470468,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/coach.ts",
+      "bytes": 14471,
+      "sha256": "01c9980b49c3431cb1cbcfa6b158ea12f55a353d882318669b9ad0d649c7b5a7",
+      "archive_mtime": 1796448612,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/coach.test.ts",
+      "bytes": 7347,
+      "sha256": "72662685fc9e0cb9f4b4e8eeb6fb307b1dafef5962e5b4eba55c1ec5aae8b694",
+      "archive_mtime": 1796417967,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/actions.ts",
+      "bytes": 2240,
+      "sha256": "7c9eaee9c76f340c89f37df7fd9a9642b1e53396109cd80694a95488423b588b",
+      "archive_mtime": 1796453538,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/assistant/actions.test.ts",
+      "bytes": 9995,
+      "sha256": "88c75127a1570590125e8821c9ab52a869df5a8003c89c8f766248fdd5b4143f",
+      "archive_mtime": 1796417710,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/admin/workflow.ts",
+      "bytes": 858,
+      "sha256": "c2365e92c45c31cb8983832069e5305edb2920595b923a6fe03ba83e9fd1507f",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/admin/content.ts",
+      "bytes": 7054,
+      "sha256": "5dc179055b3850ac6a668559e7afa8f7fc0ee767712bfaac31cac26e39379ff9",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-rig-transform.ts",
+      "bytes": 294,
+      "sha256": "ad6fcb937370a487d17ae845ce146afb6bf4a7e5651daadd4a6c5e2760ba8c5f",
+      "archive_mtime": 1796806276,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-pose-art.ts",
+      "bytes": 784,
+      "sha256": "285dc1d242aa29da2ce75ad9f9310bfb29170e99c2656646115ae1853c05163c",
+      "archive_mtime": 1796805680,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-pet.tsx",
+      "bytes": 17656,
+      "sha256": "0518300eac56bec5bc9690179a6c5d26073cd9c1af23a6f021dacb5c44846c9b",
+      "archive_mtime": 1796806277,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-pet.test.tsx",
+      "bytes": 49095,
+      "sha256": "bdb040ce11de239004694247fcc3f5f9efff21ca38fc3aac02e1f8bcf66cff72",
+      "archive_mtime": 1796806323,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-pet-views.tsx",
+      "bytes": 10593,
+      "sha256": "7cdf23707a46b203a35ce5b288d32d8fc0ea11a37e4de664c18ba394da70bb7a",
+      "archive_mtime": 1796806598,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-pet-loader.tsx",
+      "bytes": 2305,
+      "sha256": "df753cb2b7785852fd7739d63712cffd621a567b7f1f8378b7b4712526fe92b8",
+      "archive_mtime": 1797173192,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-pet-loader.test.tsx",
+      "bytes": 2216,
+      "sha256": "2a5e94174af94ea76da2b33fe011866414bfc86f57b163c9e044c667d11af89a",
+      "archive_mtime": 1797168990,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-pet-chat.tsx",
+      "bytes": 5513,
+      "sha256": "6f2ae73ea2a0588976ede8015aa0f0eebc6f2bfa7f38a275fd7fa49669c9fda8",
+      "archive_mtime": 1796449069,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-chat-link.tsx",
+      "bytes": 1137,
+      "sha256": "7eefde688936560e8332614d2725c2e5898765b7d329997eb5fa7d00a16e094b",
+      "archive_mtime": 1796432196,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/yumi-character.tsx",
+      "bytes": 5895,
+      "sha256": "965e5617a71aa94fdd7803ed1468e5bc990874773d1a5879f0e625249bf308b2",
+      "archive_mtime": 1796806597,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/use-pet-timers.ts",
+      "bytes": 6858,
+      "sha256": "0b77cefc07ed9a9afac55305b87c8d7531ac892e8d761cae418f92e1661f9cbe",
+      "archive_mtime": 1796448889,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/use-pet-interactions.ts",
+      "bytes": 9210,
+      "sha256": "bc915cec0abd45cb99b6aeff88b15bd8280b0a77f854b64b968c863ab305f4af",
+      "archive_mtime": 1796806300,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/use-pet-drag.ts",
+      "bytes": 9631,
+      "sha256": "ba86fdd8120d7a7d4f95d76d82da077708234ac0c0ab89e716da2f0f8a5c1610",
+      "archive_mtime": 1796806274,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/motion-plate.tsx",
+      "bytes": 797,
+      "sha256": "16acbc62d0d4a5ba1695740cf502fc2065692f834ebbe791d79d06d71cb349b1",
+      "archive_mtime": 1797179212,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/yumi/art.tsx",
+      "bytes": 3228,
+      "sha256": "8bf187042c420bbbf82f2ec600940df17507aea6eab69da26b9c0aa7ae2e4188",
+      "archive_mtime": 1796805680,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/videos/videos-page.tsx",
+      "bytes": 16366,
+      "sha256": "ee1e0367b16849a238e45e1d728dd12731c0a77d5b108ff7817b0c17144cdbca",
+      "archive_mtime": 1797175889,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/videos/videos-page.test.tsx",
+      "bytes": 12406,
+      "sha256": "84074b95ab90a441bdb6eb0c8b0842d39c7759e2ba133eba06059ba7b3178689",
+      "archive_mtime": 1796470823,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/videos/video-player-panel.tsx",
+      "bytes": 9280,
+      "sha256": "ef1e484d8333db149d22af673978ebe937331edd5ed406e4dcf5c51260026841",
+      "archive_mtime": 1797175888,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/videos/video-discovery.module.css",
+      "bytes": 1263,
+      "sha256": "0297a42c999d4946185b438667ac3e70ab6f385b81b6d495f9e189878c1a3aad",
+      "archive_mtime": 1797175887,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/videos/video-cover.tsx",
+      "bytes": 1324,
+      "sha256": "4ed47394beb48107b0662b033871ad4a2f61c47ac2d5f88214bd7b38f24aeba2",
+      "archive_mtime": 1797175887,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/videos/custom-video-form.tsx",
+      "bytes": 8617,
+      "sha256": "1cfded4024014943c4d64cc9c854008aaf1ffd8863d605ad456e7906d6029d51",
+      "archive_mtime": 1796470706,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/use-disclosure.ts",
+      "bytes": 1140,
+      "sha256": "7936afa4744734d24d8bb370be56bc3b5733c93181e4ec9b9e19f8dc908241e7",
+      "archive_mtime": 1796415425,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/use-disclosure.test.tsx",
+      "bytes": 3542,
+      "sha256": "65b30b225a434b4e52539ae86530769885159e872d7a61a7f6ea5852a270526d",
+      "archive_mtime": 1796449167,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/use-confirm-dialog.ts",
+      "bytes": 906,
+      "sha256": "02c5de241a19a46c4ea879eeb77a9c7f9ec40dda2df5394483666d477866931c",
+      "archive_mtime": 1796416160,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/progress-bar.tsx",
+      "bytes": 692,
+      "sha256": "a6e462047c833a2cd1c8c52245f4775ea3bd647d7d6c0205524ed7d608941993",
+      "archive_mtime": 1796448871,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/locale-switch.tsx",
+      "bytes": 703,
+      "sha256": "e97ce911585bac7658ff7c81f2bc99c59e25509205784ce88c9e03f4fffaa1b9",
+      "archive_mtime": 1796415425,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/keyboard-shortcuts-modal.tsx",
+      "bytes": 4728,
+      "sha256": "d36ee1e07e6ec01f71854fc6943bbf84a0e43fd83451bbc4f3312abb702691cd",
+      "archive_mtime": 1796453386,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/icons.tsx",
+      "bytes": 13071,
+      "sha256": "3cf287ef9c8ebc4d6d04defe14f40759a802c1f0e1398101bd17a00c9d0c20ff",
+      "archive_mtime": 1796470296,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/clip-audio-controls.tsx",
+      "bytes": 4183,
+      "sha256": "8c3a7b2e0de84cea69c08e004a13eb99f3d419932b2e46af26bc997bdd04c8e5",
+      "archive_mtime": 1796453593,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/button.tsx",
+      "bytes": 675,
+      "sha256": "48992af43cda9866c7e09a2f22a9e62fdf5892e6592cea88c2c972956a6f3add",
+      "archive_mtime": 1796415425,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/ui/brand-mark.tsx",
+      "bytes": 372,
+      "sha256": "c4360d5334a33ce1bce47740d33fff81db25577540b61ab36050c8286abbdc9b",
+      "archive_mtime": 1796979666,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/words-pass3.test.tsx",
+      "bytes": 11653,
+      "sha256": "87efef4aa2cf247f9b4fd87f875dc0a39c4c06317dcf12897fd3cfd52a28921e",
+      "archive_mtime": 1796449029,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/words-page.tsx",
+      "bytes": 9888,
+      "sha256": "bacee58a89981a42aa801aed98c8868ae12212c9be087ceaeaa1de65642fae10",
+      "archive_mtime": 1797182078,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/study-ink.module.css",
+      "bytes": 1886,
+      "sha256": "0aea7c1e41bdfbdb3cbcece09045c441b8f02824dfb0440b17ba4c521360b2f3",
+      "archive_mtime": 1797182260,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/study-heatmap.tsx",
+      "bytes": 3049,
+      "sha256": "1da1e43c83c9f596f6a63788b085624de4853989a4ec3269dcaac7b8d74e7445",
+      "archive_mtime": 1796453543,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/study-heading.tsx",
+      "bytes": 507,
+      "sha256": "3b16c162ac02c94801de3b99b7843b0adca4b0ee5951e5821db85165e0a1093e",
+      "archive_mtime": 1796980206,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/study-heading.module.css",
+      "bytes": 946,
+      "sha256": "ec09c54c88dedaab91a956c787c1230ed0c8aaf4580ff3f4bc31b066e0e0706b",
+      "archive_mtime": 1796980206,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/study-components.test.tsx",
+      "bytes": 21905,
+      "sha256": "71398d38d4b11c80dbd9db9ea6c0befe0fa79420a301fcd8b4aa67da11253af4",
+      "archive_mtime": 1796980066,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/review-page.tsx",
+      "bytes": 4363,
+      "sha256": "c6c9866be444cd9b612f0201d1387f7981c05eb6d3dd285a899498fb24e053c4",
+      "archive_mtime": 1797175736,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/profile-page.tsx",
+      "bytes": 9056,
+      "sha256": "4dfb6972c6c386503786792aa399d1ee7d1fdc1906c6dc5f2ae07b0235062366",
+      "archive_mtime": 1796806372,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/notebook-prints.module.css",
+      "bytes": 1906,
+      "sha256": "25cf43c34b952d72a95982d02ac3df4051b009fd7945db72c94fb282c91d5354",
+      "archive_mtime": 1797175719,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/notebook-heading.tsx",
+      "bytes": 958,
+      "sha256": "cd047f7da740ecb8de48ed088cc57fbe993f987f728f25bbb5bb44335c1d632e",
+      "archive_mtime": 1797175720,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/notebook-backup-card.tsx",
+      "bytes": 6148,
+      "sha256": "8cf4c64d04be767863660874e3c44369a27722a19d38a4a09618e91cb9dbda42",
+      "archive_mtime": 1796453612,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/mnemonic-editor.tsx",
+      "bytes": 4088,
+      "sha256": "3e962d16fb220bad347a823d4e9238aa7c9c6962d1bf93937addc563f1b2645a",
+      "archive_mtime": 1796448904,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/mistakes-page.tsx",
+      "bytes": 6079,
+      "sha256": "7006dd782a2207acf9ad2b07acdb8110ac3bb1a4cb6f242d55a3a2424cd653f6",
+      "archive_mtime": 1797175736,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/mistake-round.tsx",
+      "bytes": 10087,
+      "sha256": "fef623cf09a756bfabcb141d25815db1e2db2ae3cdbe856b7590fd75737e337a",
+      "archive_mtime": 1796453687,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/leaderboard-page.tsx",
+      "bytes": 2922,
+      "sha256": "963e7ba2241245175cdfafb871c2e8d866ee934c42f0938320900930d200b509",
+      "archive_mtime": 1796453612,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/glossable-text.tsx",
+      "bytes": 10039,
+      "sha256": "216fb6793feabddb7bd60703370aff8adb49abc2254eb0dac2dafb8b376367a9",
+      "archive_mtime": 1796980066,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/glossable-text.test.tsx",
+      "bytes": 8803,
+      "sha256": "b58c58f041e1cd98bc80cc0af4205ca8e96d52549063d143dbc81d6161b40817",
+      "archive_mtime": 1796979586,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/fsrs-forecast-card.tsx",
+      "bytes": 5713,
+      "sha256": "dc8a547e41e144b17d70be4a50a4c02c0324adccc90eefdbc43788a495539856",
+      "archive_mtime": 1796453878,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/dictionary-readings.tsx",
+      "bytes": 1964,
+      "sha256": "5f07cfc2a0d20cb075b37313f4c440879e6473bb5c8f29874041a4fb5d0b7bce",
+      "archive_mtime": 1796979757,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/dictionary-readings.module.css",
+      "bytes": 705,
+      "sha256": "4757a13b438ff4ccd05308cb46623f5cf17264f0591020577d62679ed932f561",
+      "archive_mtime": 1796979757,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/dictionary-page.tsx",
+      "bytes": 13658,
+      "sha256": "296b77c3457696e8248397cd9fb55f81f0387b88efc7c30b65151edabfbe0471",
+      "archive_mtime": 1797182078,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/dictionary-folios.tsx",
+      "bytes": 3952,
+      "sha256": "f0f28001069f571576f86599cf9ed6ed11b7c5f9b24a1d84ec3fcbec4d67e12b",
+      "archive_mtime": 1796798155,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/dictionary-folios.module.css",
+      "bytes": 2022,
+      "sha256": "ee3d5f8b7173e3a459c31295b8dac95bfe449d50df1ba4af247c161568bb1abc",
+      "archive_mtime": 1796798155,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/study/concept-view.tsx",
+      "bytes": 2848,
+      "sha256": "c9258a7c376a28d323edb9f7728fc8fba340c8d1b419566bb1b875df4eea1415",
+      "archive_mtime": 1796448904,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/status.tsx",
+      "bytes": 5343,
+      "sha256": "66f8eb2d169ce325322b11f541eab8dc27bb70e371c2c7d293ec0c85903d9126",
+      "archive_mtime": 1796448871,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/site-header.tsx",
+      "bytes": 1001,
+      "sha256": "224bd3d253b9dd394526ec0ee34019e465ea9bc7128f11bae4484a245e5d9b08",
+      "archive_mtime": 1796979666,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/recording-control.tsx",
+      "bytes": 3211,
+      "sha256": "68ac0b82327a71a2d27e50642f137b620d982f3bb323f5662517cecfeb91d046",
+      "archive_mtime": 1796415475,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/recording-control.test.tsx",
+      "bytes": 3507,
+      "sha256": "6dca0280d02926be9466b1cae9ce408d81834a9d717c32b679d84df2853207b4",
+      "archive_mtime": 1796449167,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/voice-scene.tsx",
+      "bytes": 941,
+      "sha256": "e9e82dc0d08eb19ded610a19f29615de5029af23ac21e55d1385b8f0a7cba558",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/voice-intro.tsx",
+      "bytes": 409,
+      "sha256": "3027451666d9fff6c563b20290c88602b56360f66afc34d0a20d9cf7a5341c6f",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/voice-comparison.tsx",
+      "bytes": 4195,
+      "sha256": "93019c39051a35cad8e5acda6317204693562039aa4126ea86d8e4bcb801e565",
+      "archive_mtime": 1796415425,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/tone-trainer.tsx",
+      "bytes": 21782,
+      "sha256": "77552a962ec043c966c695791b8c0cb0e6f88ae669e18cfe185eb5a709b16533",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/shadowing.tsx",
+      "bytes": 7962,
+      "sha256": "dbde6100dedfb9ef885632112bbe64c91154520f3ce847882c6f788eed719d5f",
+      "archive_mtime": 1796455806,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/sentence-builder.tsx",
+      "bytes": 16707,
+      "sha256": "4d3c36b1a40efaacd9e2ae389cad0f343b5f5a831e7c56ad2814b201b3fafab5",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/scripted-call.tsx",
+      "bytes": 9888,
+      "sha256": "c796a59f949b36c83b66954bc2585b86a81c862632987978bd81821031827db8",
+      "archive_mtime": 1796453654,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/recall-views.tsx",
+      "bytes": 5533,
+      "sha256": "f949d3ec095a52fa94c4953040d4a724b51a039c1aae91d49c72c63d424c16e3",
+      "archive_mtime": 1796979943,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/recall-sprint.tsx",
+      "bytes": 12869,
+      "sha256": "59b35fa0d790f612d98265ce987f107d07a7dad01e93f72670283b5d70a1efd2",
+      "archive_mtime": 1796980206,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/recall-feedback.tsx",
+      "bytes": 8346,
+      "sha256": "9da29918e078c0853766a28caec2a9d0b04c8595436b5d2a572e2d4c42fde467",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/play-pass3.test.tsx",
+      "bytes": 9185,
+      "sha256": "e88087e22d916341a0461c5aadcd709201ac8813ecebbdf498a04f2b7ca6b3ef",
+      "archive_mtime": 1796448869,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/phrasebook.tsx",
+      "bytes": 12368,
+      "sha256": "18ffc19e4e95e81c0701ef13ad5baf98e557df1b3c0d30d37019cf981971a600",
+      "archive_mtime": 1796455747,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/memory-tide.module.css",
+      "bytes": 1436,
+      "sha256": "edf89b674d8e0f6f31a92ee3f75b6f496a240b442187618f4fa919ac1241917b",
+      "archive_mtime": 1797182330,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/memory-game.tsx",
+      "bytes": 9500,
+      "sha256": "96890bdea136efa869d754bf75f97a101bb0c48d8eacad45229922aa491be7be",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/game-navigation.tsx",
+      "bytes": 2841,
+      "sha256": "0820660d6ee227afd3f826016813080349ed7f5ed1bfd831e1caf11db357d9cb",
+      "archive_mtime": 1796453515,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/dictation-game.tsx",
+      "bytes": 18494,
+      "sha256": "da5e7f40b303f00ece671008f88a7784181c690521d88d36e51766047cb4710b",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/compound-game.tsx",
+      "bytes": 6354,
+      "sha256": "4ab5e33d3668f662f2700081dd10c1a047680ac755219d7102efe4de87412c03",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/cloze-views.tsx",
+      "bytes": 2663,
+      "sha256": "9b18ecc9410af18995cdb1d0955e2721db96d20da5a43bbc8cfc2b855c2011b3",
+      "archive_mtime": 1796448820,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/cloze-game.tsx",
+      "bytes": 9183,
+      "sha256": "d55a360fe522c5d31538e461102f98e19bd0a5ef13a042270c0ef56c9f9e04d3",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/play/activities.module.css",
+      "bytes": 2359,
+      "sha256": "4c7cd8b4f0dbf4d7800ae9b1228b0dbf3102c54a35c8c32e5e21144af4d4ed16",
+      "archive_mtime": 1797176074,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/word-of-day.tsx",
+      "bytes": 5063,
+      "sha256": "9a8a5450af6d20025e96782b832a53042f096a7a4deeaa9b2a1498d94575d7a5",
+      "archive_mtime": 1796798191,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/word-of-day.test.tsx",
+      "bytes": 6014,
+      "sha256": "c7866f305843f0474804d2ac2b815b2980ff830045bef751111ea519440efafd",
+      "archive_mtime": 1796798094,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/session-result.tsx",
+      "bytes": 2578,
+      "sha256": "049b16566cffee5a3c9863d5c6100c081aa3b4bd8189e0fbe4682a8dc3779a7a",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/result-feedback.tsx",
+      "bytes": 2093,
+      "sha256": "675c71cbd743847a4f46480866daff17c00696da4867991757eb2fc9d1e4a7e3",
+      "archive_mtime": 1797182125,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/result-feedback.test.tsx",
+      "bytes": 1835,
+      "sha256": "695b9c456e864fd0a7726386a35429e425087f518f7f71279c05d21fc4f72d65",
+      "archive_mtime": 1796449167,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/quick-practice.tsx",
+      "bytes": 4504,
+      "sha256": "5ed894a6faf711d5a240812c0301ac5dcde689c02050d3a5de25ab318ff76e75",
+      "archive_mtime": 1797177143,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/quick-practice.module.css",
+      "bytes": 3744,
+      "sha256": "c851adcc96d04fede810d29b6a71eaa568dcd5ad10b4eb30712abf1d605d5d87",
+      "archive_mtime": 1797177142,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/pretest-panel.test.tsx",
+      "bytes": 10250,
+      "sha256": "4905cbe6b159b0ae2d7ad155ee395f5d5981328085e307806af5f27d822160a4",
+      "archive_mtime": 1797179099,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/passport-page.tsx",
+      "bytes": 4216,
+      "sha256": "9529ef62140a9c6bb280111fb42888619b23ce5a021047220e8e263b277c060d",
+      "archive_mtime": 1797177045,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/passport-page.test.tsx",
+      "bytes": 2797,
+      "sha256": "3332cd542a45abff6d4c0bafcc202603ac26376993f2b8dda779911a95712dc9",
+      "archive_mtime": 1797177045,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/onboarding.tsx",
+      "bytes": 3316,
+      "sha256": "3adb197e2cae546dab7a1dcb734fa80bbf3e862386945f06be27d3226f84ba00",
+      "archive_mtime": 1796449002,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/lesson-preview.tsx",
+      "bytes": 10349,
+      "sha256": "48829bd67d602ca79cfad0264ed4274823cf503ae7477407d450bf41c98e903b",
+      "archive_mtime": 1797177191,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/lesson-preview.test.tsx",
+      "bytes": 15327,
+      "sha256": "9769d8677ad8259aa95b84207e569aa720a42a8f78ff720f7544a9be91aaaab6",
+      "archive_mtime": 1797177182,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/lesson-pretest-panel.tsx",
+      "bytes": 7312,
+      "sha256": "ee1ab21fed43f8b3c415d8576f7c30711229fad60c3459a8e5d9af172e8ccad5",
+      "archive_mtime": 1796448960,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/lesson-player.tsx",
+      "bytes": 9481,
+      "sha256": "c0508feacea9d6769e78aa73cee25a401005a352d5fc51fda838201d59d21a9a",
+      "archive_mtime": 1796448960,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/lesson-player.test.tsx",
+      "bytes": 4182,
+      "sha256": "3cb618f09f7669b00364e587f99b44c277871b4c789a13199c3a9355984a1e88",
+      "archive_mtime": 1796415801,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/learning-path.tsx",
+      "bytes": 12257,
+      "sha256": "c073ae6a13a3f78e5154b8b10e219a04d70ae3ca4b68ff9039c7b4ff6210d358",
+      "archive_mtime": 1797182105,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/island-practice-discovery.tsx",
+      "bytes": 2350,
+      "sha256": "428e06e210b48507704dee210ceb2fdddd0cca811146f83ef453eec21c410bad",
+      "archive_mtime": 1797178901,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/island-practice-discovery.module.css",
+      "bytes": 1980,
+      "sha256": "b53fd50836eb1311be8d8189f4dae6254d4a84f9fa72f93d672757ceadd1bc3b",
+      "archive_mtime": 1797175451,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/island-journey-map.tsx",
+      "bytes": 7807,
+      "sha256": "aed909f542af8ab71f2fc67de1a29b8bcf3c86b271e53b58626fb68b0cc1ee8e",
+      "archive_mtime": 1797182107,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/island-journey-map.test.tsx",
+      "bytes": 5229,
+      "sha256": "3b01a279db216a49c824263f96cc272dbaced3a3982489e96d9fbedd5cae58c7",
+      "archive_mtime": 1797178959,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/island-journey-map.module.css",
+      "bytes": 5425,
+      "sha256": "6d8194e44f21543c499c491ac21c26b814d8cb1f2781aecdba15eb13897e24c3",
+      "archive_mtime": 1797182106,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/grammar-guide-page.tsx",
+      "bytes": 9246,
+      "sha256": "3c830a6cd83bbe888d5d63fab6d7ee97fa8cdfe9453ea370f9c4f8631df9e685",
+      "archive_mtime": 1797175713,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/grammar-guide-page.test.tsx",
+      "bytes": 2723,
+      "sha256": "1450c51e8f56f4ec2f58175b017ffee72f886c963da5be1963563cdc203512c7",
+      "archive_mtime": 1796453794,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/dashboard-sidebar.tsx",
+      "bytes": 4488,
+      "sha256": "5f7021db58f173590bcf2d2e99d8026cf0cf680de4fca6782b2bc4f503734040",
+      "archive_mtime": 1796453592,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/daily-quests-card.tsx",
+      "bytes": 4838,
+      "sha256": "589d24b60342733e16952427371eada6d04eb2867f725876022e3afdc9981513",
+      "archive_mtime": 1796453851,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/daily-quests-card.test.tsx",
+      "bytes": 2852,
+      "sha256": "625a4316a236ccaf310c89e7d837c8981753b15ab1391c59ebb843899592f8bc",
+      "archive_mtime": 1796453832,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/learn/curriculum-grid.tsx",
+      "bytes": 4567,
+      "sha256": "1442fd1861b8e44b057db006cdcd39db507f05cad3b456c525305238925c8aef",
+      "archive_mtime": 1797178924,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/word-score.tsx",
+      "bytes": 4283,
+      "sha256": "73ff94fe53683c0b47ac284183662215e688a224980b4d57f9f82a06575cd72f",
+      "archive_mtime": 1796979562,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/word-notebook.tsx",
+      "bytes": 5284,
+      "sha256": "fa68540e2432fd2b3bfa68bbbacfa2246c08624468543f720f04d8bac723229f",
+      "archive_mtime": 1797168602,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/word-notebook.test.tsx",
+      "bytes": 3666,
+      "sha256": "161d929d68313a060de0b14256cb659e025ce37053afe582432d07f9e39c145e",
+      "archive_mtime": 1797168755,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/word-notebook.module.css",
+      "bytes": 8416,
+      "sha256": "70ac2545b600e912de488e8f7200dfdf71ce4eb7cd8c509dcd773915038cdbf3",
+      "archive_mtime": 1797185884,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/venom-accent.tsx",
+      "bytes": 2141,
+      "sha256": "9f729958b94aaee6697b40bd083f437ef35372148a10f298b90094e3b86f6afa",
+      "archive_mtime": 1796798712,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/tanna-tide.tsx",
+      "bytes": 8150,
+      "sha256": "5b255f05eb6ac6d2eaa3c6fa1c698ed12fea1ad9174d39c94066cd01d739ec85",
+      "archive_mtime": 1797184800,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/tanna-coast.tsx",
+      "bytes": 9397,
+      "sha256": "24c9397fa7a1a31aea53c3fb30a080a871705600e8f875773b4fc1f48d32f0db",
+      "archive_mtime": 1797188400,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/tanna-coast.css",
+      "bytes": 2442,
+      "sha256": "5b808c88f020b2270c133e78e14dc8f4ae7587dd4ab63fbaba8b5a784baf64f2",
+      "archive_mtime": 1797188400,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/tanna-cels.css",
+      "bytes": 940,
+      "sha256": "3599b3345ded5fd0970d4005b98f59398a72adba022a0afd170c2db5c9a375ce",
+      "archive_mtime": 1797188401,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/studio.css",
+      "bytes": 7649,
+      "sha256": "2798c391eb9113a3175940764cc6ea9cd9b1ce07decdedd267c082598fbb60d2",
+      "archive_mtime": 1796798718,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/studio-modes.ts",
+      "bytes": 781,
+      "sha256": "71a9f485e34a6ba172d5b4ecce2370272c5572b4a1e838148c6821d98c70f49f",
+      "archive_mtime": 1796798219,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/spiral-gallery.tsx",
+      "bytes": 2027,
+      "sha256": "03ce1045858b954e416e15b53186b7f1d520934d9ae4fc5e1a899557ecb11e7f",
+      "archive_mtime": 1796798299,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/shoreline.tsx",
+      "bytes": 14357,
+      "sha256": "0f26562ebf3235467e9852b7a41cc07e8a203a9a8710d8ec8e09c3da99396744",
+      "archive_mtime": 1797183665,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/shoreline.css",
+      "bytes": 3846,
+      "sha256": "fcef6ae48aa58a23248d0a9093fc48e6900b22f565dc7c4855ae1935f2818c4b",
+      "archive_mtime": 1797183665,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/print-plate.tsx",
+      "bytes": 3952,
+      "sha256": "eeeb3cec1a2f4588c8488d564092e64cc963c3af020b339b93ce4d9152ab016c",
+      "archive_mtime": 1796798299,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/print-engine.ts",
+      "bytes": 6975,
+      "sha256": "e8a2db9f2d3b1904724de255c36d135f753943cb64449cf8ba636cb32cb23a6f",
+      "archive_mtime": 1796798219,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/ocean-film.tsx",
+      "bytes": 3194,
+      "sha256": "05441e1e08fc87d0c004f3e7a9b25b819ac5e5e04184cadb4660aaeae4833c0f",
+      "archive_mtime": 1797184098,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/ocean-film.css",
+      "bytes": 1802,
+      "sha256": "dec14699799d6a15937f40070229bbacfe9f2888761c3bc9c9c272b3e2d5cf25",
+      "archive_mtime": 1797184142,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/live-shore.tsx",
+      "bytes": 11288,
+      "sha256": "bf5058209e4f4591a07d5875680103dd045a81e3a61fedd9af94811f0b3c2701",
+      "archive_mtime": 1797183759,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/landing-stage.tsx",
+      "bytes": 2957,
+      "sha256": "6bbf49ce4a88a926afcfb096514622692e61055d6f153d6bf6ebde65b7a563db",
+      "archive_mtime": 1796798464,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/hero-engraving.tsx",
+      "bytes": 1321,
+      "sha256": "10850f56b8c4671df2b1ead33e308ce9bfbcfefa3dcae05c6d306ae488170382",
+      "archive_mtime": 1797168649,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/guest-discovery.tsx",
+      "bytes": 2227,
+      "sha256": "83b0d19771dc0303eb046ff8da9b01b6fea944e47f2a02183bd4c3a477fd5815",
+      "archive_mtime": 1797175713,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/landing/guest-discovery.module.css",
+      "bytes": 4572,
+      "sha256": "0f57e46d1c2bc2628e538eeff6814ca518224f5d09b37563987ccfdf48c2e35c",
+      "archive_mtime": 1797185885,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/topic-practice.tsx",
+      "bytes": 4024,
+      "sha256": "741d843ba8fc3313a22f98868f09b024b853e31b27bc2a55bcf25167657e84f2",
+      "archive_mtime": 1797168717,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/topic-practice.test.tsx",
+      "bytes": 2133,
+      "sha256": "5bb5430d866d04380001bab5f96048bbce3ce9cba15a31a29a7cabdb0b131f24",
+      "archive_mtime": 1797168651,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/topic-practice.module.css",
+      "bytes": 1655,
+      "sha256": "0810f8431585799eadb6651ad140f86e4a5b53f20dfecebbb01da26e51e5dbce",
+      "archive_mtime": 1797168717,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/corpus-study-session.tsx",
+      "bytes": 7996,
+      "sha256": "6555c3287f17d76295c26eb4823ef3d3778f1e5d96e760f4abd0b9cd13d41e99",
+      "archive_mtime": 1797175531,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/corpus-study-session.module.css",
+      "bytes": 875,
+      "sha256": "47a0fdec6f3788836bc940fb0d12a10c141f3206942055ab0229108ec4240549",
+      "archive_mtime": 1797175531,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/conversation.tsx",
+      "bytes": 5377,
+      "sha256": "06069b8b8d4743b69fcd1a454a307dfc7acc0013cd805ad33f2eca6f4f1900b2",
+      "archive_mtime": 1797169162,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/conversation.test.tsx",
+      "bytes": 4050,
+      "sha256": "ae15de3fa9c6dec3050489643b8b131f2f09c927aa2febea306f20fc4ffcbf0e",
+      "archive_mtime": 1797169138,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/curriculum/conversation.module.css",
+      "bytes": 1918,
+      "sha256": "f4c9d14171e67aed772e2f31b8b16fbff1349e9461d64f7374b839481036afaa",
+      "archive_mtime": 1797168970,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/contribute/weekly-challenge.tsx",
+      "bytes": 1498,
+      "sha256": "8ba7bbd13c327ec85d65c0dab978d401a2ed36e2886f6a2351d0baf7c02542f1",
+      "archive_mtime": 1796415573,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/contribute/task-page.tsx",
+      "bytes": 6109,
+      "sha256": "68c8cc57f069eca974aa489df758c8c698d54b14555dbc07b5cb572fe9680046",
+      "archive_mtime": 1796415573,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/contribute/submission.tsx",
+      "bytes": 629,
+      "sha256": "ac9937916622c0276ea4e034cddda9710e7d637d9c5657efdf8e9ebcfaa77c27",
+      "archive_mtime": 1796415573,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/contribute/contributions-page.tsx",
+      "bytes": 6054,
+      "sha256": "043f6fcee8c39e61559af461728fce2ae1fdb844658de9534e8e7c373a8af163",
+      "archive_mtime": 1796415801,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/contribute/consent-form.tsx",
+      "bytes": 3987,
+      "sha256": "9039f78b03ba9cebb1cb966bd4cf89fb76297526b440f8474b485037428ee5a0",
+      "archive_mtime": 1796453712,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/auth/utility-bar.tsx",
+      "bytes": 7811,
+      "sha256": "6458d9a65a99c73266180e0c9c5fc5f360e8b1d1a0d9a9030530c52f19a9c07e",
+      "archive_mtime": 1796453522,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/auth/auth-page.tsx",
+      "bytes": 576,
+      "sha256": "023621e5eb50d00629ea3f8b61bce877ecefdbb527853dd70da5874a5e0b8301",
+      "archive_mtime": 1796413417,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/auth/auth-form.tsx",
+      "bytes": 4626,
+      "sha256": "5154bb3b628297f10573250f78f3d1830339e718b57f9b4c8d1e24c726a1fdfc",
+      "archive_mtime": 1796980627,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/auth/app-shell.tsx",
+      "bytes": 8680,
+      "sha256": "9292dc3acecd794e7ccfdbe89e71aae0cb4875df0717d5bac886f9df5babae89",
+      "archive_mtime": 1796979666,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/socratic-views.tsx",
+      "bytes": 4049,
+      "sha256": "b8c8dc6e84bad80c9aa1f597a4eb0d0c4b9a1a6833c10cdcf3976e2535884615",
+      "archive_mtime": 1796448873,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/socratic-quiz-panel.tsx",
+      "bytes": 11901,
+      "sha256": "4451d9a34ed2a8fe1ccb3f37fa76ffed56080afa5885f77ce878e9c2e006106d",
+      "archive_mtime": 1796448943,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/coach-panel.tsx",
+      "bytes": 7692,
+      "sha256": "59977495f2347ebe93fa9da040467cdea0f4a46de0280c690d6b674b6be9c4a2",
+      "archive_mtime": 1796431988,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/assistant-workspace.tsx",
+      "bytes": 10013,
+      "sha256": "efdbe7461211b3556424980ea63d937f1b357d1cf6fc4120ba93779fce14d522",
+      "archive_mtime": 1797175486,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/assistant-page.tsx",
+      "bytes": 1047,
+      "sha256": "7924ce33a026c49d1ed9c7d1a67ef96bdfeb2c01c6328f30288396c2fa8aa120",
+      "archive_mtime": 1796432057,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/assistant-page.test.tsx",
+      "bytes": 28566,
+      "sha256": "f372c3b7ec2608b373f549a79e63b046b51940b418b1339aad117806a49a6000",
+      "archive_mtime": 1796449024,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/ask-reply-card.tsx",
+      "bytes": 6150,
+      "sha256": "1bf2a0b4e097a216bb67403bd470d27eaf64f1c94d71f9d5fa3f447d6d2a9c8f",
+      "archive_mtime": 1796431988,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/assistant/ask-panel.tsx",
+      "bytes": 6532,
+      "sha256": "fea8708aa81adbd455f0ea1b8f3cfc666d6417ed5d736ebe354f256999335859",
+      "archive_mtime": 1796448873,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/app-providers.tsx",
+      "bytes": 612,
+      "sha256": "7cf79ded1640ca994b8b0bec5306bceb3fbeab0ca5b01b10f5881e16a199d049",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/orthography-page.tsx",
+      "bytes": 1911,
+      "sha256": "5d8cc5bd845e227bdde40c93a0ea22ff928588dc61b67832e418f6e8e808b7b4",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/moderation.tsx",
+      "bytes": 6230,
+      "sha256": "a8d86a3f5cf7b56b178f6bafa1178cef2dbc1d8b515b766b3183013dd023d3bf",
+      "archive_mtime": 1796415680,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/lesson-items.tsx",
+      "bytes": 3130,
+      "sha256": "325b348247deb67d1c32e191d9664560d2d427c7be6c65e9d092f334aafdd590",
+      "archive_mtime": 1796415680,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/lesson-editor.tsx",
+      "bytes": 4275,
+      "sha256": "162639d5b54ba625fe937df3f5f8d367992eb1698336183f201837f0870d854e",
+      "archive_mtime": 1796415680,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/import-page.tsx",
+      "bytes": 5050,
+      "sha256": "04d0be9404247e9e123e6615534d3ea947fb48549bbb6ba8a576df3b79c84884",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/fields.tsx",
+      "bytes": 2663,
+      "sha256": "d7200aa19dda215cd5fc02d9a57e8ea2c327e6a5fde265cbc8c5fe626e3b03d6",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/expression-form.tsx",
+      "bytes": 5542,
+      "sha256": "a269373579994678230a68f1c0c013e36a6f1ebbe2d435dc70e9914a13dd1f12",
+      "archive_mtime": 1796415742,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/expression-form.test.tsx",
+      "bytes": 2077,
+      "sha256": "04403f032e0a82d12b6199fb0d44799966dbb416f9461304445ff63a38e93386",
+      "archive_mtime": 1796416187,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/dataset-page.tsx",
+      "bytes": 4478,
+      "sha256": "5816a67516f8f1d68b5cf4196396a90da721deff7b2cba5a941ccfff0f19fcc7",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/data-tools.test.tsx",
+      "bytes": 4020,
+      "sha256": "3f6092debe1242b273665e41d873c588f92f23409ec5a6e453fa297cb17c229f",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/courses.tsx",
+      "bytes": 4393,
+      "sha256": "e1e242615ac06aaaf41e2d6ec4a5a8666961309e354776e3ffbc52c8e4b584a9",
+      "archive_mtime": 1796415680,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/course-structure.tsx",
+      "bytes": 5075,
+      "sha256": "5289c702952a0d9327254c6c1f814ddc0e1a83a5e8a7708d0ead27b53c88a0f9",
+      "archive_mtime": 1796415680,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/concepts.tsx",
+      "bytes": 4542,
+      "sha256": "6dda5a94a0ab60b1ace85600332183c3948dc3ab9761788b0082f51eb7bc7822",
+      "archive_mtime": 1796415624,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/concept-fields.tsx",
+      "bytes": 1969,
+      "sha256": "412ec0f15ec34b5fd2434e8e951bc04463b80280bce7ba8edd25d8ed3ead0ee7",
+      "archive_mtime": 1796415624,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/concept-detail-page.tsx",
+      "bytes": 2917,
+      "sha256": "230657978dc0180a9a3b7778b3ce33146caae614d1a75a0bb7ec65f41a50b8a5",
+      "archive_mtime": 1796415624,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/components/admin/admin-shell.tsx",
+      "bytes": 2300,
+      "sha256": "8c76fb05837ddae66d6b0c8b66ffb3f9696a879fe82db2f8765e17d5d155b180",
+      "archive_mtime": 1796415624,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/layout.tsx",
+      "bytes": 1634,
+      "sha256": "436aee1d1a2dbe392a9866c4888a3ece337d4edff87bd50051b92d325532cc9b",
+      "archive_mtime": 1796423971,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/videos/videos.css",
+      "bytes": 17396,
+      "sha256": "a7ab0b5a24ccee80a3690e0171c6355db6d7f072c0e679c280cf967c413568e7",
+      "archive_mtime": 1796472277,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/videos/page.tsx",
+      "bytes": 693,
+      "sha256": "f80fcfab4b9b6eb98e84ae489ffe4a2c5fc2ea24782df4f0580803e6341c8bdf",
+      "archive_mtime": 1796470421,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/study-home.css",
+      "bytes": 12389,
+      "sha256": "256ee2ddccfb89e91f34f4e6b75ed154c60fe5174954eefdb4dbc6cbddc87660",
+      "archive_mtime": 1797188401,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/studio/page.tsx",
+      "bytes": 1864,
+      "sha256": "e4786241506f29bc69512cefb13ca8e0eaca56c8ef0dadc3a83a502d1ebc0396",
+      "archive_mtime": 1796801362,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/register/page.tsx",
+      "bytes": 144,
+      "sha256": "764a022a9f6f71b35cb6f0733a3543853b9bf831a319691bbf80f5a98c82987c",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/voice.css",
+      "bytes": 8598,
+      "sha256": "5a0c531ea9ff0a8aba79166a01a7a2ca96b2ed1a4b1f8647b08494999b5e727c",
+      "archive_mtime": 1796805623,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/tones/tones.css",
+      "bytes": 6991,
+      "sha256": "eb7321979357051b77c8c60e392daf29b0d8dacf2ee02b6747b2b2d8d366b830",
+      "archive_mtime": 1796455829,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/tones/page.tsx",
+      "bytes": 151,
+      "sha256": "cf16285219801bced3dff547a097e6875bf6e4e40862f6425304338b251310e3",
+      "archive_mtime": 1796453768,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/shadowing/page.tsx",
+      "bytes": 155,
+      "sha256": "4cc135029a544d9c46416d18171f1a6c7b1e4c842047f3f962aea6297b1236ac",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/recall/recall.css",
+      "bytes": 4626,
+      "sha256": "55068132c43afce61723af512c1b74c8444ad1502e0bfa387260de2884140765",
+      "archive_mtime": 1796448820,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/recall/page.tsx",
+      "bytes": 687,
+      "sha256": "66ad09e80f11f3e0cb01d2274ac0778bf18c1f0176b5faecf818c449e18ec83d",
+      "archive_mtime": 1796448771,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/play.css",
+      "bytes": 7978,
+      "sha256": "ff8160792d919c7f6d3213d8b0e957196bc8ebf3efb0ed0363dd1dad38391095",
+      "archive_mtime": 1796453515,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/phrasebook/phrasebook.css",
+      "bytes": 4044,
+      "sha256": "ba4e418204a5dea799d3c6914eb7405e10fefd4822f980c680026fa3919c5cb9",
+      "archive_mtime": 1796453546,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/phrasebook/page.tsx",
+      "bytes": 157,
+      "sha256": "48982ecf84384da40c117b4706be3d47d386bf94813700d2c670aef718f355af",
+      "archive_mtime": 1796453546,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/page.tsx",
+      "bytes": 233,
+      "sha256": "1461fc0916121902deb5b3e1335b674653781299a77a2ab40799cc3f589fb05c",
+      "archive_mtime": 1796415425,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/layout.tsx",
+      "bytes": 497,
+      "sha256": "0ae3f6b1f2469b259a5245940fc7a35b2d326322431425661c3e1541ce40d0b2",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/dictation/page.tsx",
+      "bytes": 165,
+      "sha256": "c34dd663dc7461dd65ac90ba44d5704cadf678303bf43f9d2e414b8e061f945a",
+      "archive_mtime": 1796453768,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/dictation/dictation.css",
+      "bytes": 5802,
+      "sha256": "078a94affd2effcaf40d6987acb66f74aeceab667f8d5701d193ba2f387c944e",
+      "archive_mtime": 1796453768,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/compounds/page.tsx",
+      "bytes": 168,
+      "sha256": "23ff098b1f6a2831b0a2a6b83da9e8efded3e650be793346eccfd656e666e5d1",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/compounds/compounds.css",
+      "bytes": 1949,
+      "sha256": "62385829c24ea0fc8c02b7cdcb3eb5dcb213b71e32ed5d2e4a398bc94d8782b0",
+      "archive_mtime": 1796413365,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/cloze/page.tsx",
+      "bytes": 145,
+      "sha256": "e663f48cc1c0a723fc7671582594d26c7977573c3321a5dc470b4e5d6dcf17bf",
+      "archive_mtime": 1796418323,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/cloze/cloze.css",
+      "bytes": 3214,
+      "sha256": "4bcc637d59bdebcc03ff7d4c31c237b79b235393193369bc249197d3092e40ed",
+      "archive_mtime": 1796448820,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/call/page.tsx",
+      "bytes": 160,
+      "sha256": "69c9eeea657f959f007bad8c4e65af24494fd14e8dba36430fd01899c53b482e",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/builder/page.tsx",
+      "bytes": 175,
+      "sha256": "449b48a0adf34d770cd6a97e3cbaa9faf8289bc8632b6658ee56b0b7315ac9e2",
+      "archive_mtime": 1796453546,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/play/builder/builder.css",
+      "bytes": 3575,
+      "sha256": "fa73891601a5009437b12f64f1f79cd80e3a277826023c48158d5b30f1a966a4",
+      "archive_mtime": 1796453546,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/page.tsx",
+      "bytes": 3614,
+      "sha256": "2cd6b4ccb1f9da29bfb1a5d813c93d8d0a9585fe9433d97f213d9a1cf42cb69c",
+      "archive_mtime": 1797184516,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/login/page.tsx",
+      "bytes": 138,
+      "sha256": "1de7dac8c922f6a64038fa30fae7ef59f6f9b8d2a75f5d55da0072a51ee419ef",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/grammar/page.tsx",
+      "bytes": 387,
+      "sha256": "a1442b7fd0850a2746681525bdd5cd88f4055096bae4138ce92fcc8128abeb2e",
+      "archive_mtime": 1796453761,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/grammar/grammar.css",
+      "bytes": 6563,
+      "sha256": "1fd70413aa7ebfdd569878dd6a88049e37a830a60a13b616cc1d8bc94fda2280",
+      "archive_mtime": 1797175713,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/dictionary/study.css",
+      "bytes": 15190,
+      "sha256": "030ab71c89d54de11ca835f1b6779de185222835a6d30b897007133ec81b54ad",
+      "archive_mtime": 1796455740,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/dictionary/page.tsx",
+      "bytes": 1020,
+      "sha256": "373d8bf14946ba69c2a1644807702ecc2776e69e91db90c865e6ed500158cc33",
+      "archive_mtime": 1797172914,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/corpus/study/study.module.css",
+      "bytes": 6138,
+      "sha256": "90db82432ac95453053f366adc6d7a75975927de7a2421ae2289eb7e5c94476d",
+      "archive_mtime": 1797173250,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/corpus/study/page.tsx",
+      "bytes": 11648,
+      "sha256": "78706a417f9b88dfea71a7a939067e8c48828a935471faa0057f41824f0f3fd4",
+      "archive_mtime": 1797174686,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/corpus/review/route.ts",
+      "bytes": 1276,
+      "sha256": "94860479837d41504ec0be8465d3eb1ff0511938ef1893a06e33b3160deb3485",
+      "archive_mtime": 1797173154,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/corpus/page.tsx",
+      "bytes": 12220,
+      "sha256": "8785d63d5741d969718e3be99628ce136ff1c93ad93a973e602ed595049c9e3f",
+      "archive_mtime": 1797175531,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/corpus/expedition/[island]/page.tsx",
+      "bytes": 10368,
+      "sha256": "0557e2f4d4ed58c7afa14b6023f8ccba644c2fa315a824b32acaab87962fd84f",
+      "archive_mtime": 1797182135,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/corpus/expedition/[island]/expedition.module.css",
+      "bytes": 7660,
+      "sha256": "4bd2c7aa5bff2a037b100cd2fc55e63112932a9ea833c0d2f1f47514fcb033d5",
+      "archive_mtime": 1797182350,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/corpus/corpus.module.css",
+      "bytes": 7668,
+      "sha256": "120afa056fa2af0268591b04e0a06f65b1f95d4b43a7fcea60089b733bb55a16",
+      "archive_mtime": 1797175531,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/assistant/page.tsx",
+      "bytes": 1183,
+      "sha256": "18b8713d2ebf125957fb812429863717a29c21a124d3e1f1177bfc6be6c689b5",
+      "archive_mtime": 1796418243,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(public)/assistant/assistant.css",
+      "bytes": 6877,
+      "sha256": "c0b366b596ed9a2473e5ccec72d996359e3bace6d8eabd19c3abf1b4585a341a",
+      "archive_mtime": 1797175486,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/words/page.tsx",
+      "bytes": 126,
+      "sha256": "c23f68661eea7a9e79edce6f7af60dcbfec726476d82c740e58c3524df24abdc",
+      "archive_mtime": 1796415514,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/session/[sessionId]/page.tsx",
+      "bytes": 263,
+      "sha256": "6330c44daaa9c0a158ead649587ef874254a1b71e6764ee2f7491c04f5ab543a",
+      "archive_mtime": 1796415435,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/session/[sessionId]/done/page.tsx",
+      "bytes": 246,
+      "sha256": "060b031a7138f0caeaf1d2a24d89fd8217f612569473ec43b481a458993e576f",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/session/session.css",
+      "bytes": 791,
+      "sha256": "48c4cb1b184d24a3c07047d09be2270779512a1a04b61c7f7258d984ed321051",
+      "archive_mtime": 1796415579,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/review/page.tsx",
+      "bytes": 128,
+      "sha256": "a3117e331d499c7fd770f7c832941e642172deedec53a9706091e8981ce80d9d",
+      "archive_mtime": 1796417960,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/review/mistakes/page.tsx",
+      "bytes": 105,
+      "sha256": "6df91baab16aa6194b915389074c696dcfb489824e5d1ca733d5b0274941cfeb",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/review/mistakes/mistakes.css",
+      "bytes": 2026,
+      "sha256": "aaabd89db06994b96c305d7e8d9bb7d174d97fda10f9bd3d40270387b707436e",
+      "archive_mtime": 1796417462,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/profile/page.tsx",
+      "bytes": 130,
+      "sha256": "c9b526afa100b49b82ed6b25ffd7a671701717bcfb7e07cef9e791b06c8ebb3f",
+      "archive_mtime": 1796415514,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/onboarding/page.tsx",
+      "bytes": 132,
+      "sha256": "32e7c82ea579fcee42cb75ef5b28737abe34f4881b7497318b8dbd0bb86cc2b4",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/lesson/[lessonId]/page.tsx",
+      "bytes": 269,
+      "sha256": "4e5ac04696152d3d621ebfc24a2d278062f44db3894a2c075a9eccd3d6e35257",
+      "archive_mtime": 1796415475,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/lesson/lesson-preview.css",
+      "bytes": 2735,
+      "sha256": "85d7e449c60c9e08e800f6d435df99420164b11b20cabcc527abbb268e152e6c",
+      "archive_mtime": 1796453711,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/learn/word-of-day.css",
+      "bytes": 3510,
+      "sha256": "94e11203b4886a90542f482a78ad7ea0a48fe5d0ce76e3fcf7f223e3d01c94d8",
+      "archive_mtime": 1796798192,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/learn/passport/passport.css",
+      "bytes": 1478,
+      "sha256": "33aff001411b7cda3754a7fc93ff9689289d4da8aa2de147d65f0cc8614eed01",
+      "archive_mtime": 1796453711,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/learn/passport/page.tsx",
+      "bytes": 105,
+      "sha256": "913d3cc38925a2b14f56f0d9ae37400651ffd531574afdf0cdf59cd95db2ce04",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/learn/page.tsx",
+      "bytes": 1156,
+      "sha256": "6eaf10c1b7f743db05f63e8b338c33c0bc1697f69a7350c042090a250fc018fd",
+      "archive_mtime": 1797174430,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/leaderboard/page.tsx",
+      "bytes": 138,
+      "sha256": "ae3d69ca7a744d1eaf46028dfb215efef8c72167e744c6d1e90ea19fb4fc24d6",
+      "archive_mtime": 1796415514,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/layout.tsx",
+      "bytes": 315,
+      "sha256": "a1f1d8d787e4c657aa74f385fcbf386e64bace5bc8dbfa467100a0d802c3323f",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/curriculum/page.tsx",
+      "bytes": 2377,
+      "sha256": "4426212849ff0f45dd70483fb6a64e18dde9247c3c0e3ccd7797f7ca263b3c15",
+      "archive_mtime": 1797172876,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/contribute/[type]/page.tsx",
+      "bytes": 385,
+      "sha256": "3dd39b3bd844988039cddb3cf3fbfd960dbbfad90e52d406b3c6e84fa3d6bb73",
+      "archive_mtime": 1796415573,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/contribute/page.tsx",
+      "bytes": 119,
+      "sha256": "9205d931db615115b1b3b34c1cbb58f8d74a9118356210965b9def655589a83d",
+      "archive_mtime": 1796415573,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/contribute/contribute.css",
+      "bytes": 523,
+      "sha256": "2219321fdac4fcf641d64bd944329acfbc1ce710ff1fdd65977e33f2f5c1dcc1",
+      "archive_mtime": 1796453712,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/users/page.tsx",
+      "bytes": 71,
+      "sha256": "5e16e0917da53e21a7fc2979926e5ccd366d2b2e6529b051857742892676b3fe",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/review/page.tsx",
+      "bytes": 77,
+      "sha256": "d39f3be4b8bf6e7d275dce01fec62e055aa25b1f79f566c1dda2c768d2cb5e7b",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/layout.tsx",
+      "bytes": 249,
+      "sha256": "10b8779e05a8daf8e3a58564708e749352e1044f990116bbab76121ab0d458ca",
+      "archive_mtime": 1796415624,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/import/page.tsx",
+      "bytes": 73,
+      "sha256": "5efe7eb270fed503b937b2bdde84ecde852258bf18822b85a8c60550bd7bcd86",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/exports/page.tsx",
+      "bytes": 75,
+      "sha256": "89c04a47ff4c7d244d64d2ec20d19752b154fe90dc66eb912b0b70dcebfbb65c",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/content/[conceptId]/page.tsx",
+      "bytes": 236,
+      "sha256": "cc8393f0e5cd6ba20109cb189db675bb92f3e1c085f95f6f27859d5371b2b9c5",
+      "archive_mtime": 1796415624,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/content/page.tsx",
+      "bytes": 72,
+      "sha256": "9f92f6205fdd90b1fbf8964176c3c0a8f163e8881db322f4d1d1d57e23ac91a8",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/content/orthography/page.tsx",
+      "bytes": 83,
+      "sha256": "c28fc2d85297a5dd918b369ec5a0fc9d8431c93e1c718768972d3f07f4b08b63",
+      "archive_mtime": 1796416173,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/content/courses/page.tsx",
+      "bytes": 70,
+      "sha256": "9f11d805bc75018d4f888d1f0a5754f09c276ff0c06858416b747d2ccc021d56",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/[locale]/(app)/admin/admin.css",
+      "bytes": 321,
+      "sha256": "8925f1dd71278dc4925dac808378a10c4955943a18b90627e7d8bdcef430cb21",
+      "archive_mtime": 1796415624,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/yumi-art.css",
+      "bytes": 7112,
+      "sha256": "6086e09652ee076e09a9a8e15d3e14389dd11b75f30f316b719b86481cfc8681",
+      "archive_mtime": 1797178976,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/sw.ts",
+      "bytes": 1278,
+      "sha256": "d3358192f7cd71c5ee138801e4fdd0ed9de6086bb479a6ce6f57dda444479a6f",
+      "archive_mtime": 1796413734,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/yumi-pet.css",
+      "bytes": 17355,
+      "sha256": "484c57f47bd252bd7efbceaaaf6b2f7960ebbb705a41de906e6b0a6c39f36698",
+      "archive_mtime": 1797182244,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/yumi-pet-chat.css",
+      "bytes": 11257,
+      "sha256": "8b29eb7399faaede17419e59f681f2c38bc1c4acf39330f4e00412a9cd8d28d3",
+      "archive_mtime": 1796449002,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/yumi-character.css",
+      "bytes": 13041,
+      "sha256": "4b2f474c3d7b03f7209bb2c5555389fd0a584cbfcae7a6a828df6807ba09d15e",
+      "archive_mtime": 1796806599,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/surfaces.css",
+      "bytes": 12301,
+      "sha256": "72611e4894e71c7384597e09a6d82e4300377b6ee04f2c63e6ccc08c60850e2e",
+      "archive_mtime": 1796453687,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/shortcuts-modal.css",
+      "bytes": 4180,
+      "sha256": "7e530708a8adb29d59abb546891787cc0f25ebdf578d9a978f06564e92037b3d",
+      "archive_mtime": 1796453386,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/shell.css",
+      "bytes": 14962,
+      "sha256": "89ec361fa6c14167049be1092c91dec7ff28a8d79f39a6c2d8f0d4e3877e993f",
+      "archive_mtime": 1796453578,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/motion.css",
+      "bytes": 9911,
+      "sha256": "6c03b5ec973d6c7426f6b8f4427a44fbd015a892fab186b576947b65882dee8b",
+      "archive_mtime": 1797178953,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/illustration-motion.css",
+      "bytes": 2643,
+      "sha256": "ccc96a624a3906465e289d1798b47cc81c6df8e4434260360bcd436b85d8d48d",
+      "archive_mtime": 1797178975,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/dashboard.css",
+      "bytes": 24147,
+      "sha256": "5d0665a0870b9a394a51b0c3fec35d1df3d1143469337748b75ad3a3b51e68a3",
+      "archive_mtime": 1796472276,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/base.css",
+      "bytes": 9649,
+      "sha256": "b708d930e92e491c75776f34567de5cd2b63811b71f669b3b7ad36f68b8d427b",
+      "archive_mtime": 1797172508,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/styles/audio-controls.css",
+      "bytes": 6113,
+      "sha256": "3160fd7a5a27a8961042059a7fcacb5fff080bbc68c8aaa3a50396f0b1c38b16",
+      "archive_mtime": 1796453593,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/readyz/route.ts",
+      "bytes": 41,
+      "sha256": "f81f888544731aee3ea7fc414b985b8a31af599b202268eb06e57c5219366852",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/manifest.ts",
+      "bytes": 433,
+      "sha256": "e17c027f03fd55ebbf037f556f183f57f12bfdd1e2b932b29e6c72fc27dca710",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/landing.css",
+      "bytes": 7963,
+      "sha256": "e3e33cf3cb24a5097dde47c7375bb87d1b3ee2565531f1b4e31772dd5e9a7375",
+      "archive_mtime": 1796453424,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/healthz/route.ts",
+      "bytes": 117,
+      "sha256": "0180ca633b2401a9edc64bc168ef0062dd1124d92d36c90a1246ebe7f667fc87",
+      "archive_mtime": 1796413734,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/app/globals.css",
+      "bytes": 180,
+      "sha256": "0d25afc2a5d34605e36a7134703d3ef907361973b100a649cec58f4c926dd59b",
+      "archive_mtime": 1796423805,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/speech.d.ts",
+      "bytes": 15813,
+      "sha256": "769af304252b62846fee340779367b48aba4e30e94f12cac9085a87fc7f4801c",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/session.d.ts",
+      "bytes": 20272,
+      "sha256": "8a1a2091ac011d9d4fa07d200400369bee41fa940148f8a0de006682faa321c4",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/progress.d.ts",
+      "bytes": 9174,
+      "sha256": "564b616283f7b3ad4f638d6194306eaa4de3dc25b3a15041a4475562df035b6a",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/learner-model.d.ts",
+      "bytes": 11951,
+      "sha256": "8154a71f67c839e29214215a349cbe7b2f48ce20723e4302a7150edc9d75440c",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/contribution.d.ts",
+      "bytes": 31452,
+      "sha256": "0087e79256ddea099107ac70be7c6052856ef853b3230be64a2214c2c63008fc",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/content.d.ts",
+      "bytes": 61714,
+      "sha256": "6ff6eb73267ed4d977e449c344291a7bc4df1a3ce69f9d0a2b9d2e00225e2a96",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/common.d.ts",
+      "bytes": 4665,
+      "sha256": "91eb3339e39a2f7b1c5102ce59f4cd4b796327e552807f1fff9df692a3d40494",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/config.ts",
+      "bytes": 314,
+      "sha256": "4e6572f84cc84428c0a2aa50e553636c9c5874cbeff2588e82bee758154cbc66",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/client.ts",
+      "bytes": 2431,
+      "sha256": "c4d9ba6471d84fe0fb6301ea1b20b1a6f83bf33f30ede0b53a12984f1d8ee540",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/auth.ts",
+      "bytes": 2667,
+      "sha256": "ad55ed208f7398c6a361067fcc47a2198dc13be7b628a74d677a1975a4df74e1",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/postcss.config.mjs",
+      "bytes": 85,
+      "sha256": "99c98f96d95275de37a614757c65d632f85628fd5b8e9c5c71aa3c1378f188c6",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_build"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1587,
+      "sha256": "e6b1b688c7c2b5ac7593c3fca98d37739255ffee28243864b518a53cf9a309fa",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_build"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 431001,
+      "sha256": "a845890638e822c7e6f92b24cc08460195d009bd794224da90386952eb2f3115",
+      "archive_mtime": 1796412837,
+      "kind": "frontend_build"
+    },
+    {
+      "path": "frontend/next.config.ts",
+      "bytes": 2739,
+      "sha256": "8f8830a92a344b16fd1ecde7bbb4c0d435dc2e026b35c2bbfc0b86262e47dd42",
+      "archive_mtime": 1797177308,
+      "kind": "frontend_build"
+    },
+    {
+      "path": "frontend/src/mocks/admin.ts",
+      "bytes": 14447,
+      "sha256": "c65a70a0cf38f8b800665c4bc34ffc7babb6fc41d7bc7b375208ef7ce4d04dd2",
+      "archive_mtime": 1796415398,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/videos/videos.test.ts",
+      "bytes": 13694,
+      "sha256": "7a4afc04a33b19bb65fa64a2eafef0c1d889cfd43027ce50e87918c7dc503bc0",
+      "archive_mtime": 1796470516,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/features/admin/moderation.ts",
+      "bytes": 2951,
+      "sha256": "2af9d92cb4dc9b4758b0686a9bad7873a9659b7500b34f0bf3a3b22a1e896a62",
+      "archive_mtime": 1796415292,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/generated/identity.d.ts",
+      "bytes": 20110,
+      "sha256": "cca6b1de049ff0854a024d16282af01c00ed0988fcdf0e6bf043c733e15f134b",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source"
+    },
+    {
+      "path": "frontend/src/api/auth.test.ts",
+      "bytes": 3599,
+      "sha256": "5500c24a6cf1768cdb8e7a06e947a16c853345e4dbbf6404e7945c9e4b2a4c92",
+      "archive_mtime": 1796413586,
+      "kind": "frontend_source"
+    }
+  ],
+  "withheld": [
+    {
+      "path": "services/session/src/test/java/dev/bislamalearn/session/SessionServiceIT.java",
+      "bytes": 16964,
+      "sha256": "dcbdcc8872c7e5623aacec718b6afc66e6f590a4dfd20f6765999d2cf819df58",
+      "archive_mtime": 1796412837,
+      "kind": "session_source",
+      "reasons": [
+        "unverified_secret_config_literal"
+      ]
+    },
+    {
+      "path": "frontend/src/mocks/sample-import.json",
+      "bytes": 15355,
+      "sha256": "dd05e88d80d973d1a25866b8a1eb2d9bc9a5aa6dc99d0b4f08f37b90fceac0c3",
+      "archive_mtime": 1796420958,
+      "kind": "frontend_source",
+      "reasons": [
+        "content_fixture_redistribution_not_verified"
+      ]
+    },
+    {
+      "path": "frontend/src/mocks/contract.test.ts",
+      "bytes": 16737,
+      "sha256": "bf652e488fcba98f6dca6d84ff29253487c4ccf2e1097f127985fd3764b40e06",
+      "archive_mtime": 1796420582,
+      "kind": "frontend_source",
+      "reasons": [
+        "unverified_secret_config_literal"
+      ]
+    },
+    {
+      "path": "frontend/src/features/learn/grammar-guide.ts",
+      "bytes": 28376,
+      "sha256": "078c0c4514d3e4850a34beb23d844ef02067746e6dcadd5c77ec386395c8398c",
+      "archive_mtime": 1796453538,
+      "kind": "frontend_source",
+      "reasons": [
+        "linguistic_token_not_credential_but_educational_content_rights_review_pending"
+      ]
+    },
+    {
+      "path": "frontend/src/features/content/samples.ts",
+      "bytes": 5252,
+      "sha256": "cf06dc3f73172ef8b00c326c88c1d76726f528d087f97b2c60158451303bff9a",
+      "archive_mtime": 1796979750,
+      "kind": "frontend_source",
+      "reasons": [
+        "content_fixture_redistribution_not_verified"
+      ]
+    }
+  ],
+  "selected_total": 547,
+  "selected_total_bytes": 3435755,
+  "archived_content_jar_provenance": {
+    "path": "services/content/target/content-0.1.0.jar",
+    "size": 87924198,
+    "sha256": "72f004fbfc690faae22fa7716bef08c60ffd4dc73dceaeb268acd0427570bbb5",
+    "matches_deployed_runtime_jar": false,
+    "archive_mtime": 1796979863,
+    "bytes_not_extracted": true,
+    "latest_content_source_mtime": 1796980486,
+    "all_selected_content_source_mtimes_no_newer_than_jar": false
+  },
+  "other_deployed_jar_sha256": {
+    "content": "d95168ff9da56ae5ecd7e0f2e799a9039c3a61e0ac2669e28a0785b36bd81590",
+    "progress": "56e095d51bb9fbf58d02ca8824f39a9b3e6959bc45dca0382b6bb3ef453fda53",
+    "session": "5cb3c933447a00b5c7002078cca9af08c7a36efb3f9b120547d1a5fd46a5c334"
+  },
+  "proof_limits": [
+    "Historical source is not R16 TypeScript and not proven reproducibly built into all deployed JARs.",
+    "Matching archived content JAR bytes, if true, prove the artifact but not exact source-to-binary build equivalence.",
+    "Progress/session archive has no target JAR to compare; current artifacts remain compiled-only evidence until a clean reproducible build.",
+    "No old identity copy; current identity source retained separately.",
+    "No raw public assets, corpus, starter seed, user records, logs, private configuration, hidden Git history or caches extracted."
+  ],
+  "false_positive_review": [
+    {
+      "path": "frontend/src/api/auth.test.ts",
+      "reason": "short synthetic alpha-hyphen access_token values returned exclusively by vi-mocked Response.json",
+      "checks": {
+        "small_literal_tokens_in_mock_response": true,
+        "literal_count": 3
+      }
+    },
+    {
+      "path": "frontend/src/api/generated/identity.d.ts",
+      "reason": "generated OpenAPI route with user placeholder, not filesystem path",
+      "checks": {
+        "only_versioned_lowercase_parameterized_route": true
+      }
+    },
+    {
+      "path": "frontend/src/features/admin/moderation.ts",
+      "reason": "lowercase versioned API user route with placeholder, not filesystem path",
+      "checks": {
+        "only_versioned_lowercase_parameterized_route": true
+      }
+    },
+    {
+      "path": "frontend/src/features/videos/videos.test.ts",
+      "reason": "non-reserved email-like string is userinfo in invalid URL rejection array; exact parseYouTubeVideoId(input).toBeNull test, not contact",
+      "checks": {
+        "url_userinfo_in_null_rejection_array": true,
+        "no_personal_mail_provider": true
+      }
+    },
+    {
+      "path": "frontend/src/mocks/admin.ts",
+      "reason": "machine-path match is lowercase versioned API user route with placeholder, not filesystem path",
+      "checks": {
+        "only_versioned_lowercase_parameterized_route": true
+      }
+    }
+  ]
+}

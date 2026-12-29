@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contribution.vote.cast.v1.schema.json",
+  "title": "contribution.vote.cast.v1",
+  "description": "NATS subject: evt.contribution.vote.cast. Producer: contribution.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "contribution"
+    },
+    "type": {
+      "const": "contribution.vote.cast.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "vote_id",
+        "contribution_id",
+        "voter_id",
+        "vote",
+        "cast_at"
+      ],
+      "properties": {
+        "vote_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "contribution_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "voter_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "vote": {
+          "type": "string",
+          "enum": [
+            "up",
+            "down"
+          ]
+        },
+        "cast_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

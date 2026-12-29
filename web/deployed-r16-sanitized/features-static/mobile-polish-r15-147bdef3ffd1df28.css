@@ -1,0 +1,25 @@
+/* Mobile and 200% zoom layout polish: every filter stays visible and the opened
+   account menu paints above the mobile navigation, without changing motion. */
+@media (max-width: 640px) {
+  .words-page .words-segmented {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .words-page .words-segmented button {
+    flex: 0 1 auto;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    scroll-snap-align: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .yumi-sidebar-top:has(.yumi-dropdown) {
+    z-index: 3;
+  }
+}

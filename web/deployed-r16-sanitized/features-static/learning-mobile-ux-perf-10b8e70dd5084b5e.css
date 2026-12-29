@@ -1,0 +1,67 @@
+/* Scoped Yumi authenticated learning readability. No app logic, data, auth or animation timing changes. */
+@media (max-width:440px) {
+  .yumi-shell .yumi-hero .yumi-hero-art {
+    height:clamp(148px,42vw,180px);
+  }
+  .yumi-shell .yumi-hero .yumi-hero-art[data-yumi-scene="welcome"] .yumi-art-bird {
+    width:min(43%,11.3rem);left:39%;bottom:3%;
+  }
+  .yumi-shell .yumi-hero-content { padding-block-start:12px; }
+  .yumi-shell .dictionary-form { gap:.7rem; padding:.9rem; }
+}
+/* The map row deliberately scrolls inside its frame. Surface the gesture and
+   preserve keyboard scrolling instead of forcing five unreadably narrow cards. */
+@media (max-width:600px) {
+  .yumi-shell .yumi-journey-section .yumi-map-frame::before {
+    content:"Swipe to explore islands →";display:block;position:absolute;
+    top:.45rem;right:.45rem;z-index:4;pointer-events:none;
+    padding:.28rem .64rem;border-radius:999px;background:#fffdf7;color:#173d33;
+    font:650 .76rem/1.34 var(--font-body);box-shadow:0 2px 8px #173d3322;
+    max-width:calc(100% - .9rem);
+  }
+  html[lang="vi"] .yumi-shell .yumi-journey-section .yumi-map-frame::before {
+    content:"Vuốt ngang để xem các đảo →";
+  }
+  .yumi-shell .yumi-journey-section .yumi-map-scroll {
+    overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  }
+  .yumi-shell .yumi-journey-section .yumi-map-scroll [data-lesson-stop] {
+    scroll-snap-align:start;
+  }
+}
+/* Preserve the actual interactive pet, accessible tap/focus and chat. On the
+   dashboard the hero and word card already feature Yumi, so the floating pet
+   should not compete with those illustrations on large screens. */
+@media (min-width:861px) {
+  body:has(.yumi-shell .yumi-journey-section) .yumi-pet-mover .yumi-pet-trigger {
+    width:56px;height:56px;border-radius:15px;min-width:44px;min-height:44px;
+  }
+  body:has(.yumi-shell .yumi-journey-section) .yumi-pet-mover .yumi-pet-bird {
+    width:53px;height:49px;
+  }
+  body:has(.yumi-shell .yumi-journey-section) .yumi-pet-mover .yumi-pet-shadow {
+    width:32px;
+  }
+}
+/* Dictionary and question forms need the reading space. Keep a compact genuine
+   48x48 trigger, not a hidden/focusless control; collapse only the artwork size.
+   While a modal/chat is open its own backdrop/dialog stay unchanged. */
+@media (max-width:620px) {
+  body:has(.yumi-shell :is(.dictionary-form,.player-shell)) .yumi-pet-mover :is(.yumi-pet-trigger,.yumi-pet-rest-btn) {
+    width:48px;height:48px;min-width:44px;min-height:44px;border-radius:14px;
+  }
+  body:has(.yumi-shell :is(.dictionary-form,.player-shell)) .yumi-pet-mover :is(.yumi-pet-bird,.yumi-pet-rest-character) {
+    width:44px;height:41px;
+  }
+  body:has(.yumi-shell :is(.dictionary-form,.player-shell)) .yumi-pet-mover .yumi-pet-shadow {
+    width:29px;
+  }
+}
+
+/* Reserve the first result viewport while the verified corpus is loading.
+   Strictly scoped to the loading state; results, empty and error states use natural height.
+   Keep status and full-Wordbank fallback link visible, no animation or skeleton. */
+[data-yumi-full-reference="v1"]:has(>p[role="status"]:not(.sr-only)):not(:has(>.yumi-browse-modes)) {
+  min-block-size:max(12rem,calc(100svh - 15rem));
+  align-content:start;
+}

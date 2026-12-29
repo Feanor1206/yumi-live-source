@@ -1,0 +1,50 @@
+/* The global card entrance would animate both the list and every row.
+   Keep study text stationary so the ink can lead the eye immediately. */
+.matches :global(.panel.divide),
+.matches :global(.panel.divide) > li:global(.word-list-item),
+.recall:global(.panel.divide),
+.recall:global(.panel.divide) > li:global(.word-list-item) {
+  animation: none;
+}
+
+/* The two ink marks share a wave profile. Only the ink moves, never the
+   translation, reveal button, keyboard focus or player controls. */
+.matches :global(.word-list-item):first-child :global(.concept-headword),
+.recall :global(.concept-entry) > [lang]:has(+ button[aria-expanded='true']) {
+  position: relative;
+}
+
+.matches :global(.word-list-item):first-child :global(.concept-headword)::after,
+.recall :global(.concept-entry) > [lang]:has(+ button[aria-expanded='true'])::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(100% - 1px);
+  width: min(100%, 8em);
+  height: .27em;
+  pointer-events: none;
+  background: #2c827d;
+  clip-path: polygon(0 50%, 12% 12%, 26% 0, 54% 31%, 70% 37%, 85% 19%, 100% 0,
+    95% 45%, 81% 79%, 68% 90%, 54% 80%, 29% 52%, 17% 56%, 2% 95%);
+  transform-origin: left center;
+}
+
+.recall :global(.concept-entry) > [lang]:has(+ button[aria-expanded='true'])::after {
+  background: #c96045;
+}
+
+@keyframes drawInk {
+  from { transform: scaleX(.04); opacity: .3; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .matches :global(.word-list-item):first-child :global(.concept-headword)::after,
+  .recall :global(.concept-entry) > [lang]:has(+ button[aria-expanded='true'])::after {
+    animation: drawInk 350ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .recall :global(.concept-entry) > [lang]:has(+ button[aria-expanded='true'])::after {
+    animation-duration: 230ms;
+  }
+}

@@ -1,0 +1,8 @@
+.gloss { color: var(--ink); font-size: .91rem; overflow-wrap: anywhere; }
+.gloss > :first-child { color: var(--muted); font-size: .79rem; margin-inline-end: .4rem; }
+.variants { width: fit-content; max-width: 100%; color: var(--ink); font-size: .88rem; }
+.variants summary { cursor: pointer; min-height: 2.25rem; align-content: center; font-weight: 650; }
+.variants dl { display: grid; gap: .35rem; margin: .12rem 0 .3rem; padding-inline-start: .72rem; border-inline-start: 2px solid var(--line); }
+.variants dl > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; }
+.variants dt { color: var(--muted); font-size: .78rem; }
+.variants dd { margin: 0; overflow-wrap: anywhere; }

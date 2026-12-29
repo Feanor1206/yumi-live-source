@@ -1,0 +1,7 @@
+/* Reserve the first result viewport while the verified corpus is loading.
+   Strictly scoped to the loading state; results, empty and error states use natural height.
+   Keep status and full-Wordbank fallback link visible, no animation or skeleton. */
+[data-yumi-full-reference="v1"]:has(>p[role="status"]:not(.sr-only)):not(:has(>.yumi-browse-modes)) {
+  min-block-size:max(12rem,calc(100svh - 15rem));
+  align-content:start;
+}

@@ -1,0 +1,584 @@
+/* Floating chat
+ * Load the chat panel when the learner opens it.
+ * Keep tap targets at least 44px wide and fit the panel
+ * within the viewport down to 320px. */
+
+.yumi-pet-chat-backdrop {
+  display: none;
+}
+
+.yumi-pet-chat {
+  position: fixed;
+  z-index: 3;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 102px);
+  right: max(16px, env(safe-area-inset-right));
+  width: min(420px, calc(100vw - 32px));
+  height: min(600px, calc(100vh - 190px));
+  height: min(600px, calc(100dvh - 190px));
+  max-height: calc(100dvh - 190px);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 20px 48px rgba(12, 46, 37, 0.2),
+    0 4px 12px rgba(12, 46, 37, 0.1);
+  transform-origin: bottom right;
+}
+
+.yumi-pet-chat[data-side='left'] {
+  right: auto;
+  left: max(16px, env(safe-area-inset-left));
+  transform-origin: bottom left;
+}
+
+/* Chat header */
+.yumi-pet-chat-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 8px 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-warm);
+}
+
+.yumi-pet-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.yumi-pet-chat-badge {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 2px;
+  border-radius: 12px;
+  border: 1px solid rgba(14, 88, 68, 0.16);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(14, 58, 46, 0.1);
+}
+
+.yumi-pet-chat-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.yumi-pet-chat-titles {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.yumi-pet-chat-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 750;
+  line-height: 1.2;
+  color: var(--accent-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yumi-pet-chat-subtitle {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yumi-pet-chat-controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.yumi-pet-chat-icon-btn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 140ms ease-out, transform 140ms ease-out, color 140ms ease-out;
+}
+
+.yumi-pet-chat-icon-btn:hover {
+  background: rgba(14, 88, 68, 0.1);
+  color: var(--accent-dark);
+}
+
+.yumi-pet-chat-close {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* Scrollable conversation */
+.yumi-pet-chat-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 10px 12px 12px;
+}
+
+.yumi-pet-chat-body > *,
+.yumi-pet-chat .assistant-workspace-compact {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yumi-pet-chat .assistant-tabs {
+  flex: none;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--surface-warm);
+}
+
+.yumi-pet-chat .assistant-tabs [role='tab'] {
+  min-height: 44px;
+  padding: 6px 6px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  line-height: 1.18;
+}
+
+.yumi-pet-chat .assistant-tabs [role='tab'][aria-selected='true'] {
+  background: var(--surface);
+  color: var(--accent-dark);
+  box-shadow: 0 1px 3px rgba(14, 58, 46, 0.1);
+}
+
+.yumi-pet-chat [role='tabpanel'],
+.yumi-pet-chat .assistant-panel-compact {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.yumi-pet-chat .assistant-panel-compact:has(> .assistant-ask-compact) {
+  overflow: hidden;
+}
+
+/* Question form */
+.yumi-pet-chat .assistant-ask-compact {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.yumi-pet-chat .assistant-chat-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 2px 6px;
+}
+
+.yumi-pet-chat .assistant-chat-welcome {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-warm);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.yumi-pet-chat .assistant-typing {
+  align-self: flex-start;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-warm);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.yumi-pet-chat .assistant-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.yumi-pet-chat .assistant-examples .button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border-color: var(--line);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.yumi-pet-chat .assistant-transcript {
+  gap: 10px;
+  min-width: 0;
+}
+
+.yumi-pet-chat .assistant-turn {
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+.yumi-pet-chat .assistant-question {
+  max-width: 88%;
+  padding: 8px 12px;
+  border-radius: 14px 14px 4px 14px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.yumi-pet-chat .assistant-answer {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  gap: 8px;
+  box-shadow: none;
+}
+
+.yumi-pet-chat .assistant-parts {
+  gap: 6px;
+}
+
+.yumi-pet-chat .assistant-parts > div {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.yumi-pet-chat .assistant-parts dd {
+  font-size: 0.78rem;
+}
+
+.yumi-pet-chat .assistant-sources {
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.yumi-pet-chat .assistant-sources a {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.yumi-pet-chat .assistant-composer {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.yumi-pet-chat .assistant-composer textarea {
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  max-height: 112px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 22px;
+  resize: none;
+}
+
+.yumi-pet-chat .assistant-composer textarea:placeholder-shown {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yumi-pet-chat .assistant-composer .button {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Coach and quiz in the compact panel */
+.yumi-pet-chat .stack-large {
+  gap: 10px;
+  min-width: 0;
+}
+
+.yumi-pet-chat .stack {
+  gap: 8px;
+  min-width: 0;
+}
+
+.yumi-pet-chat .panel {
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.yumi-pet-chat .assistant-panel-compact .panel.stack {
+  gap: 0.55rem;
+  padding: 10px 12px;
+}
+
+.yumi-pet-chat .assistant-panel-compact .stack {
+  gap: 0.45rem;
+}
+
+.yumi-pet-chat .assistant-panel-compact .field {
+  gap: 0.25rem;
+}
+
+.yumi-pet-chat .panel h2 {
+  font-size: 1.04rem;
+}
+
+.yumi-pet-chat .panel h3 {
+  font-size: 0.94rem;
+}
+
+.yumi-pet-chat .assistant-coach-card {
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.yumi-pet-chat .score-grid {
+  gap: 6px;
+}
+
+.yumi-pet-chat .score-grid div {
+  padding: 8px 6px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.yumi-pet-chat .score-grid dt {
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.yumi-pet-chat .score-grid strong {
+  font-size: 1.1rem;
+}
+
+.yumi-pet-chat .assistant-socratic-prompt {
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+}
+
+.yumi-pet-chat .assistant-socratic-term {
+  font-size: 1.24rem;
+}
+
+.yumi-pet-chat .assistant-hint-ladder {
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.yumi-pet-chat .choice {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+.yumi-pet-chat .button {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+.yumi-pet-chat .line,
+.yumi-pet-chat .between {
+  gap: 6px;
+  min-width: 0;
+}
+
+.yumi-pet-chat .field {
+  font-size: 0.84rem;
+}
+
+.yumi-pet-chat .control {
+  max-width: 100%;
+  font-size: 0.88rem;
+}
+
+/* Screens below 640px */
+@media (max-width: 639px) {
+  .yumi-pet-chat-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(8, 54, 46, 0.24);
+    pointer-events: auto;
+  }
+
+  .yumi-pet-chat,
+  .yumi-pet-chat[data-side='left'] {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 82px);
+    width: auto;
+    height: min(540px, calc(100vh - 232px));
+    height: min(
+      540px,
+      calc(
+        100dvh
+        - max(134px, calc(env(safe-area-inset-top) + 134px))
+        - max(16px, env(safe-area-inset-bottom))
+        - 82px
+      )
+    );
+    max-height: calc(
+      100dvh
+      - max(134px, calc(env(safe-area-inset-top) + 134px))
+      - max(16px, env(safe-area-inset-bottom))
+      - 82px
+    );
+    border-radius: 18px;
+    transform-origin: bottom center;
+  }
+
+  .yumi-pet-chat-head {
+    padding: 8px 6px 8px 12px;
+  }
+
+  .yumi-pet-chat-brand {
+    gap: 8px;
+  }
+
+  .yumi-pet-chat-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .yumi-pet-chat-controls {
+    gap: 0;
+  }
+
+  .yumi-pet-chat-body {
+    padding: 8px 10px 10px;
+  }
+
+  .yumi-pet-chat .assistant-tabs [role='tab'] {
+    font-size: 0.76rem;
+    padding: 6px 4px;
+  }
+}
+
+@media (max-width: 359px) {
+  .yumi-pet-chat-badge {
+    display: none;
+  }
+}
+
+/* Panel entrance */
+@keyframes yumi-pet-chat-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yumi-pet-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yumi-pet-chat-backdrop {
+    animation: yumi-pet-backdrop-in 160ms ease-out both;
+  }
+
+  .yumi-pet-chat {
+    animation: yumi-pet-chat-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .yumi-pet-chat-icon-btn:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yumi-pet-chat,
+  .yumi-pet-chat-backdrop {
+    animation: none;
+  }
+
+  .yumi-pet-chat-icon-btn {
+    transition: none;
+  }
+}

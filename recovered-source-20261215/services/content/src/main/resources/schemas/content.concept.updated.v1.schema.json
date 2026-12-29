@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content.concept.updated.v1.schema.json",
+  "title": "content.concept.updated.v1",
+  "description": "NATS subject: evt.content.concept.updated. Producer: content.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "source": {
+      "const": "content"
+    },
+    "type": {
+      "const": "content.concept.updated.v1"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "concept_ids",
+        "reason",
+        "updated_at"
+      ],
+      "properties": {
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Empty when reason=orthography_changed (affects everything)"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "updated",
+            "archived",
+            "audio_changed",
+            "orthography_changed"
+          ]
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+:HL["/_next/static/css/837196c0ccc5b0d5.css","style"]
+:HL["/_next/static/css/760ad7b99e82f702.css","style"]
+:HL["/_next/static/css/0c58b1d072be9616.css","style"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":"dictionary","h":96,"c":"$Q4"}]]
+2:[["children",{"s":"(public)","h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"vi","s":["_not-found","_global-error","manifest.webmanifest"]},"h":48,"c":"$Q2"}]]
+0:{"b":"6yvmY0S6pRIt3fMcWNkW6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
